@@ -23,7 +23,7 @@ PrintSpark is a working single-page app. Pick a child's name, age, theme, pack t
 
 ## Checkout & validation mode
 
-- `CHECKOUT_CONFIG = { lemonSqueezyUrl: '' }` — paste a Lemon Squeezy checkout URL between the quotes to send visitors straight to live checkout. While empty, the validation modal runs.
+- `CHECKOUT_CONFIG = { lemonSqueezyUrl: '' }` — paste a Creem checkout URL between the quotes to send visitors straight to live checkout. While empty, the validation modal runs.
 - Validation checkout never asks for card details and processes no payment. Submitting an email stores a reservation in the visitor's browser (`localStorage: printspark_leads`), unlocks the 20-page workbook demo for the session, and shows a launch-alert confirmation with a free first-pack coupon code (`PRESPARK-FREE`). The footer's "Pre-launch admin" opens the local lead list with CSV export (`PrintSparkAdmin.exportCsv()`, `PrintSparkAdmin.getLeads()`).
 
 Pricing shown: Founder Pass **$1.99** (one-time, Early-Bird Launch Price · Lifetime Unlimited Template Workbooks · No Subscription).
