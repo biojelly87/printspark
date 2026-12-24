@@ -1,0 +1,2673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReadSpark — Turn Any Book Into a 5-Minute Bedtime Talk (Free Preview)</title>
+<meta name="description" content="ReadSpark turns any children’s book into 5 age-appropriate questions, 5 vocabulary flashcards, a 5-minute bedtime chat script and a printable 1-page reading sheet on US Letter or A4. Preview free — unlock unlimited guides with the $1.99 Founder Pass, one time, no subscription.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ReadSpark — design tokens & base (PrintSpark family palette)
+   ============================================================ */
+:root{
+  --cream:#FAF7F2; --cream-2:#F1EAE0; --paper:#FFFDF9;
+  --navy:#132338; --navy-2:#283A52; --muted:#5E6B7E;
+  --line:#E7DFD2; --line-2:#D8CDBC;
+  --coral:#E86F51; --coral-dark:#CB5237; --coral-soft:#FCE7E0;
+  --sage:#5F8F76; --sage-soft:#E6F0E9;
+  --butter:#EFC25C; --butter-soft:#FBF1D9; --butter-line:#EBD392;
+  --white:#fff;
+  --shadow-sm:0 1px 2px rgba(19,35,56,.06),0 4px 14px rgba(19,35,56,.06);
+  --shadow-md:0 2px 4px rgba(19,35,56,.05),0 14px 34px rgba(19,35,56,.10);
+  --shadow-lg:0 30px 70px rgba(19,35,56,.20);
+  --font-display:'Fraunces',Georgia,'Times New Roman',serif;
+  --font-body:'DM Sans',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --container:1160px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html.modal-open{overflow:hidden}
+body{
+  margin:0;color:var(--navy);font-family:var(--font-body);font-size:16px;line-height:1.6;
+  background-color:var(--cream);
+  background-image:radial-gradient(900px 480px at 92% -70px,#F8E2CD 0,transparent 62%),radial-gradient(740px 440px at -8% 24%,#E3EFE7 0,transparent 56%);
+  background-repeat:no-repeat;
+  -webkit-font-smoothing:antialiased;
+}
+[hidden]{display:none!important}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0;color:var(--navy)}
+p{margin:0}
+a{color:inherit}
+button{font-family:inherit}
+img,svg{display:block}
+img{max-width:100%}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:6px}
+.skip-link{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 14px;border-radius:10px;z-index:200}
+.skip-link:focus{left:12px}
+.container{max-width:var(--container);margin:0 auto;padding:0 24px}
+
+/* ============================================================
+   Buttons & small bits
+   ============================================================ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid transparent;border-radius:999px;
+  padding:13px 24px;font:600 15.5px/1.1 var(--font-body);cursor:pointer;text-decoration:none;white-space:nowrap;
+  transition:transform .15s ease,box-shadow .15s ease,background .15s ease,border-color .15s ease}
+.btn:active{transform:translateY(1px)}
+.btn svg{flex:none}
+.btn-coral{background:var(--coral);color:#fff;box-shadow:0 10px 24px rgba(232,111,81,.30)}
+.btn-coral:hover{background:var(--coral-dark);box-shadow:0 12px 28px rgba(203,82,55,.32)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:#0E1B2D}
+.btn-ghost{background:#fff;color:var(--navy);border-color:var(--line-2)}
+.btn-ghost:hover{border-color:var(--navy);background:#fff}
+.btn-light{background:#fff;color:var(--navy)}
+.btn-light:hover{background:#F1EAE0}
+.btn-lg{padding:16px 28px;font-size:16.5px}
+.btn-sm{padding:8px 14px;font-size:12.5px}
+.sec-eyebrow{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--coral)}
+.sec-eyebrow.light{color:var(--butter)}
+.sec-head{text-align:center;max-width:720px;margin:0 auto 44px}
+.sec-head h2{font-size:clamp(30px,3.5vw,45px);margin:10px 0 14px}
+.sec-head p{color:var(--muted);font-size:17px}
+
+/* ============================================================
+   Nav
+   ============================================================ */
+.nav{position:sticky;top:0;z-index:60;background:rgba(250,247,242,.90);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(231,223,210,.9)}
+.nav-in{max-width:var(--container);margin:0 auto;padding:13px 24px;display:flex;align-items:center;gap:24px}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--font-display);font-weight:700;font-size:23px;color:var(--navy);letter-spacing:-.02em}
+.logo-mark{width:36px;height:36px;border-radius:12px;background:var(--navy);color:var(--butter);display:grid;place-items:center;box-shadow:0 3px 0 rgba(19,35,56,.25);flex:none}
+.nav-links{display:flex;gap:26px;margin-left:10px}
+.nav-links a{color:var(--navy-2);text-decoration:none;font-weight:500;font-size:15px}
+.nav-links a:hover{color:var(--coral)}
+.nav-cta{margin-left:auto;display:flex;align-items:center;gap:12px}
+.nav-price{font-size:13.5px;color:var(--muted);font-weight:500;white-space:nowrap}
+.nav-price strong{color:var(--navy)}
+.founder-pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#2F5A43;background:var(--sage-soft);border:1px solid #C9DFCF;border-radius:999px;padding:4px 10px;white-space:nowrap}
+
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero{max-width:var(--container);margin:0 auto;padding:62px 24px 74px;display:grid;grid-template-columns:1.04fr .96fr;gap:46px;align-items:center}
+.hero-chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 10px;font-size:13px;font-weight:600;color:var(--navy-2);box-shadow:var(--shadow-sm)}
+.hero-chip .dot{width:22px;height:22px;border-radius:50%;background:var(--coral-soft);color:var(--coral);display:grid;place-items:center;flex:none}
+.hero h1{font-size:clamp(38px,4.5vw,60px);line-height:1.04;margin:22px 0 20px;letter-spacing:-.025em}
+.hero h1 em{font-style:italic;color:var(--coral)}
+.hero .lead{font-size:18px;color:var(--muted);max-width:560px;margin-bottom:28px}
+.hero .lead strong{color:var(--navy);font-weight:600}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;color:var(--navy-2)}
+.pill svg{color:var(--sage);flex:none}
+
+.hero-visual{position:relative;min-height:560px;display:flex;align-items:center;justify-content:center}
+.hv-back{position:absolute;width:326px;height:462px;border-radius:20px;box-shadow:var(--shadow-md)}
+.hv-back-1{background:#F6D1C4;transform:rotate(6deg) translate(36px,6px)}
+.hv-back-2{background:#D6E7DA;transform:rotate(-7deg) translate(-36px,14px)}
+.hv-main{position:relative;width:330px;background:#fff;border:1px solid #E9DECD;border-radius:20px;box-shadow:var(--shadow-lg);transform:rotate(-2deg);
+  padding:19px 19px 15px;display:flex;flex-direction:column;gap:9px;z-index:2;color:var(--navy)}
+.hv-top{display:flex;justify-content:space-between;align-items:center;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy-2)}
+.hv-brand{display:inline-flex;align-items:center;gap:4px;font-family:var(--font-display);font-size:14.5px;letter-spacing:0;text-transform:none;color:var(--navy)}
+.hv-brand svg{color:var(--coral)}
+.hv-eyebrow{align-self:flex-start;font-size:8.8px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--coral-soft);color:var(--coral-dark);padding:3px 8px;border-radius:999px}
+.hv-title{font-family:var(--font-display);font-weight:700;font-size:24px;line-height:1.06;margin:0;letter-spacing:-.02em}
+.hv-qlist{display:flex;flex-direction:column;gap:5px}
+.hv-q{display:flex;gap:7px;align-items:flex-start;background:#FBF8F2;border:1px solid #F0E7DA;border-radius:10px;padding:6px 8px;font-size:10px;line-height:1.3;color:var(--navy-2)}
+.hv-qn{flex:none;width:17px;height:17px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 9px var(--font-body)}
+.hv-qt b{display:inline-block;font-size:7.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--coral-dark);margin-right:4px}
+.hv-vocab{display:flex;gap:5px;flex-wrap:wrap}
+.hv-vocab span{font:600 9.2px var(--font-body);border:1px dashed #D8B9AB;color:var(--navy-2);border-radius:7px;padding:3px 7px;background:#FFF9F6}
+.hv-chat{display:flex;gap:8px;align-items:flex-start;background:var(--sage-soft);border:1px solid #CFE2D4;border-radius:12px;padding:8px 10px}
+.hv-chat-ic{flex:none;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--sage);display:grid;place-items:center}
+.hv-chat strong{display:block;font-size:9.8px;color:#2F5A43}
+.hv-quote{font-size:9.3px;line-height:1.35;color:#3F5A4A;display:block;margin-top:1px}
+.hv-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:8px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);border-top:1px dashed var(--line);padding-top:7px}
+.hv-badge{position:absolute;display:flex;align-items:center;gap:9px;background:#fff;border-radius:16px;box-shadow:var(--shadow-md);padding:10px 14px;font-size:12.5px;font-weight:600;color:var(--navy);z-index:3;border:1px solid rgba(231,223,210,.8)}
+.hv-badge svg{flex:none}
+.hv-badge-1{top:30px;right:0;transform:rotate(3deg)}
+.hv-badge-1 svg{color:var(--coral)}
+.hv-badge-2{bottom:22px;left:0;transform:rotate(-3deg);padding:9px 16px}
+.hv-price{font-family:var(--font-display);font-size:26px;font-weight:700;color:var(--coral);line-height:1}
+.hv-price-sub{font-size:10.5px;line-height:1.25;color:var(--muted);font-weight:600}
+
+/* strip */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper)}
+.strip-in{max-width:var(--container);margin:0 auto;padding:17px 24px;display:flex;gap:12px 28px;flex-wrap:wrap;justify-content:space-between;font-size:13.5px;font-weight:500;color:var(--navy-2)}
+.strip-item{display:inline-flex;align-items:center;gap:8px}
+.strip-item svg{color:var(--coral);flex:none}
+
+/* ============================================================
+   Sections
+   ============================================================ */
+.section{padding:86px 24px;scroll-margin-top:76px}
+.section-in{max-width:var(--container);margin:0 auto}
+
+/* ---------- Builder ---------- */
+.builder-card{background:var(--paper);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow-md);overflow:hidden;display:grid;grid-template-columns:408px minmax(0,1fr)}
+.builder-controls{padding:25px 25px 27px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:19px;background:linear-gradient(180deg,#FFFDF9,#FAF4EA);min-width:0}
+.field{min-width:0}
+.f-label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--navy-2);margin-bottom:8px}
+.f-label .opt{font-size:9.5px;font-weight:700;color:var(--muted);background:#EFE7DB;border-radius:999px;padding:2px 7px;letter-spacing:.06em}
+.text-input{width:100%;padding:12px 15px;border-radius:14px;border:1.5px solid var(--line-2);background:#fff;font:500 16.5px var(--font-body);color:var(--navy);transition:border-color .15s,box-shadow .15s}
+.text-input::placeholder{color:#98A2B3}
+.text-input:focus{outline:none;border-color:var(--coral);box-shadow:0 0 0 4px rgba(232,111,81,.15)}
+.text-area{resize:vertical;min-height:106px;font-size:14.5px;line-height:1.5;font-weight:500}
+.seg{display:flex;gap:5px;background:#EFE7DB;padding:5px;border-radius:14px}
+.seg button{flex:1;padding:10px 3px;border-radius:10px;border:0;background:transparent;font:600 14px var(--font-body);color:var(--navy-2);cursor:pointer;line-height:1.2;min-height:44px;white-space:nowrap;min-width:0}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--navy);box-shadow:var(--shadow-sm)}
+.seg-age button small{font-size:10px;font-weight:600;color:var(--muted);margin-left:1px}
+.seg-paper button{font-size:13px}
+.seg-paper button small{display:block;font-weight:500;font-size:11px;color:var(--muted);margin-top:2px}
+
+/* photo upload */
+.dropzone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;border:2px dashed var(--line-2);border-radius:16px;background:#fff;padding:17px 14px;cursor:pointer;min-height:116px;transition:border-color .15s,background .15s}
+.dropzone:hover,.dropzone.dragover{border-color:var(--coral);background:#FFF9F6}
+.dropzone:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.dz-ic{width:40px;height:40px;border-radius:12px;background:var(--coral-soft);color:var(--coral);display:grid;place-items:center}
+.dz-title{font-weight:700;font-size:14px;color:var(--navy)}
+.dz-sub{font-size:11.5px;color:var(--muted);line-height:1.4}
+.photo-preview{display:flex;gap:12px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px}
+.photo-preview img{width:64px;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#F4EFE7;flex:none}
+.photo-meta{min-width:0;display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+.photo-meta strong{font-size:12.5px;line-height:1.3;word-break:break-all;color:var(--navy)}
+.photo-meta span{font-size:11px;color:var(--muted)}
+.mini-link{background:none;border:0;padding:0;font:600 11.5px var(--font-body);color:var(--coral-dark);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.photo-note{display:flex;gap:7px;font-size:11.5px;line-height:1.5;color:var(--navy-2);background:var(--butter-soft);border:1px solid var(--butter-line);border-radius:12px;padding:9px 11px;margin-top:9px}
+.photo-note svg{flex:none;margin-top:2px;color:#9A6B10}
+
+/* quick samples */
+.sample-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sample-opt{display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:left;padding:10px 11px;border-radius:13px;border:1.5px solid var(--line-2);background:#fff;cursor:pointer;color:var(--navy);font:600 12.5px var(--font-body);line-height:1.25;min-height:86px;transition:border-color .15s,background .15s,box-shadow .15s}
+.sample-opt:hover{border-color:var(--coral)}
+.sample-opt[aria-pressed="true"]{border-color:var(--coral);background:#FFF8F5;box-shadow:0 0 0 3px rgba(232,111,81,.12)}
+.sample-opt .so-tag{font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--coral-dark)}
+.sample-opt strong{font-family:var(--font-display);font-weight:600;font-size:14px;line-height:1.15}
+.sample-opt small{font-weight:500;font-size:10.5px;color:var(--muted);line-height:1.3}
+
+.divider-label{display:flex;align-items:center;gap:10px;font-size:10px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin:1px 0 -5px}
+.divider-label::before,.divider-label::after{content:'';flex:1;height:1px;background:var(--line)}
+
+.focus-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.focus-opt{display:flex;flex-direction:column;gap:2px;text-align:left;padding:9px 11px;border-radius:12px;border:1.5px solid var(--line-2);background:#fff;cursor:pointer;color:var(--navy-2);font-family:var(--font-body);line-height:1.2;min-height:54px;transition:border-color .15s,background .15s,box-shadow .15s}
+.focus-opt strong{font-size:12.5px;font-weight:700;color:var(--navy)}
+.focus-opt small{font-size:10.5px;color:var(--muted)}
+.focus-opt[aria-pressed="true"]{border-color:var(--coral);background:#FFF8F5;box-shadow:0 0 0 3px rgba(232,111,81,.12)}
+.focus-opt[aria-pressed="true"] strong{color:var(--coral-dark)}
+.ctrl-actions{display:flex;flex-direction:column;gap:8px}
+.ctrl-actions .btn{width:100%}
+.form-err{color:#B93A2B;font-size:12.5px;font-weight:600;text-align:center}
+
+/* preview column */
+.builder-preview{padding:22px 24px 24px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.preview-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.preview-label{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--coral-dark)}
+.preview-label svg{flex:none}
+.spacer{flex:1}
+.guide-summary{display:flex;gap:14px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;transition:box-shadow .25s}
+.guide-summary.flash{box-shadow:0 0 0 3px rgba(232,111,81,.22)}
+.gs-text{min-width:0;flex:1 1 240px}
+.gs-eyebrow{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.gs-text h3{font-size:23px;line-height:1.15;margin:3px 0 4px;overflow-wrap:anywhere}
+.gs-text p{font-size:12.5px;color:var(--muted)}
+.gs-chips{display:flex;gap:6px;flex-wrap:wrap}
+.gs-chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--navy-2);background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:4px 9px;white-space:nowrap}
+.gs-chip b{color:var(--coral-dark)}
+
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;background:#EFE8DC;padding:5px;border-radius:16px}
+.tab{display:flex;align-items:center;justify-content:center;gap:6px;border:0;background:transparent;border-radius:11px;padding:10px 5px;font:600 13px var(--font-body);color:var(--navy-2);cursor:pointer;line-height:1.2;min-height:44px;white-space:nowrap;min-width:0}
+.tab svg{flex:none}
+.tab .tab-count{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:rgba(19,35,56,.08);color:var(--navy-2);font-size:10.5px;font-weight:700;flex:none}
+.tab[aria-selected="true"]{background:#fff;color:var(--navy);box-shadow:var(--shadow-sm)}
+.tab[aria-selected="true"] .tab-count{background:var(--coral);color:#fff}
+
+.tab-panel{display:flex;flex-direction:column;gap:12px;min-width:0}
+.panel-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.panel-head h3{font-size:21px;line-height:1.15}
+.panel-head p{font-size:12.5px;color:var(--muted);margin-top:3px}
+.panel-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--navy-2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap}
+
+/* questions */
+.q-list{display:flex;flex-direction:column;gap:9px}
+.q-card{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px;box-shadow:var(--shadow-sm);min-width:0}
+.q-num{flex:none;width:30px;height:30px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 14px var(--font-body)}
+.q-body{min-width:0;flex:1}
+.q-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.q-tag{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:2px 8px}
+.tag-literal{background:var(--sage-soft);color:#35604A}
+.tag-inference{background:var(--butter-soft);color:#7A5510}
+.tag-personal{background:var(--coral-soft);color:var(--coral-dark)}
+.q-stage{font-size:10.5px;color:var(--muted);font-weight:500}
+.q-text{font-size:15.5px;line-height:1.45;font-weight:500;color:var(--navy);overflow-wrap:anywhere}
+.q-tip{font-size:12px;line-height:1.45;color:var(--muted);margin-top:6px}
+.q-tip-label{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--navy-2);background:var(--cream);border-radius:5px;padding:1px 6px;margin-right:5px;vertical-align:1px}
+
+/* vocabulary flashcards */
+.vocab-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vocab-card{display:flex;flex-direction:column;gap:2px;background:#fff;border:2px dashed #CFC3B2;border-radius:16px;padding:11px 14px 12px;min-height:170px;box-shadow:var(--shadow-sm);min-width:0}
+.vc-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.vc-pos{font-size:9.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);background:var(--cream);border-radius:999px;padding:2px 8px}
+.vc-cut{font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.vc-word{font-family:var(--font-display);font-weight:700;font-size:27px;line-height:1.1;color:var(--navy);letter-spacing:-.01em;margin-top:4px;overflow-wrap:anywhere}
+.vc-trace{font-family:var(--font-display);font-weight:700;font-size:20px;line-height:1.2;color:#bfc6cf;letter-spacing:.02em;border-bottom:1.5px solid #DCE2E8;padding-bottom:2px;margin-bottom:6px;overflow-wrap:anywhere}
+.vc-meaning{font-size:14px;font-weight:600;line-height:1.4;color:var(--navy-2)}
+.vc-example{font-size:12.5px;line-height:1.45;color:var(--muted);margin-top:4px;font-style:italic}
+.vocab-card:nth-child(5){grid-column:1/-1;min-height:152px}
+
+/* bedtime chat */
+.timer-widget{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.timer-display{font-family:var(--font-display);font-weight:700;font-size:21px;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px 11px;min-width:86px;text-align:center;line-height:1.25}
+.timer-note{font-size:11px;font-weight:700;color:var(--sage);width:100%;text-align:right}
+.chat-list{display:flex;flex-direction:column;gap:10px}
+.chat-step{display:flex;gap:12px;align-items:stretch;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px;box-shadow:var(--shadow-sm);min-width:0}
+.cs-rail{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;width:76px}
+.cs-time{font-size:10px;font-weight:700;color:var(--coral-dark);background:var(--coral-soft);border-radius:999px;padding:2px 7px;white-space:nowrap}
+.cs-dot{flex:1;width:2px;background:repeating-linear-gradient(to bottom, var(--line-2) 0 4px, transparent 4px 8px);border-radius:2px;min-height:30px}
+.chat-step:last-child .cs-dot{display:none}
+.cs-body{min-width:0;flex:1}
+.cs-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:4px}
+.cs-head h4{font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--navy);line-height:1.2}
+.cs-min{font-size:10.5px;color:var(--muted);font-weight:600;white-space:nowrap}
+.cs-say,.cs-ask{font-size:13.5px;line-height:1.5;color:var(--navy);margin-top:4px;overflow-wrap:anywhere}
+.cs-ask{color:var(--navy-2)}
+.cs-label{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--coral-dark);background:var(--coral-soft);border-radius:5px;padding:1px 6px;margin-right:5px;vertical-align:1px}
+.cs-ask .cs-label{color:#35604A;background:var(--sage-soft)}
+.cs-tip{font-size:12px;line-height:1.45;color:var(--muted);margin-top:6px}
+
+/* printable sheet preview */
+.sheet-stage{background:#EDE6DA;border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;justify-content:center;align-items:flex-start;overflow:hidden;min-width:0}
+.sheet-frame{position:relative;overflow:hidden;border-radius:5px;box-shadow:0 10px 26px rgba(19,35,56,.18),0 2px 6px rgba(19,35,56,.10);background:#fff;flex:none}
+.sheet-frame .sheet-page{position:absolute;left:0;top:0;transform-origin:top left}
+.preview-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
+.preview-tip{font-weight:600;color:var(--navy-2)}
+
+/* unlock banner */
+.unlock-banner{margin-top:24px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(120deg,var(--navy) 0%,#1D3350 62%,#27435F 100%);color:#fff;border-radius:24px;padding:26px 28px;box-shadow:var(--shadow-md)}
+.unlock-banner h3{font-size:clamp(22px,2.2vw,28px);color:#fff;line-height:1.15;margin:4px 0 7px}
+.unlock-banner p{font-size:13.5px;line-height:1.55;color:#D7E0EC;max-width:640px}
+.ub-eyebrow{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--butter)}
+.ub-actions{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.ub-alt{font-size:11px;color:#BCC9D9;text-align:right}
+
+/* ============================================================
+   1-Page Reading Sheet (shared by preview and print)
+   ============================================================ */
+.sheet-page{width:8.5in;height:11in;background:#fff;color:#1D2A3A;padding:.4in .46in .32in;display:flex;flex-direction:column;gap:.13in;font-family:var(--font-body);overflow:hidden;box-sizing:border-box;--s-ink:#132338;--s-muted:#5E6B7E;--s-line:#BFC8D2;--s-soft:#F4F6F8;--s-trace:#bfc6cf}
+body[data-paper="a4"] .sheet-page{width:210mm;height:297mm;padding:.4in .44in .32in}
+.sheet-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex:none}
+.sheet-brand{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-display);font-weight:700;font-size:18px;color:var(--s-ink);letter-spacing:-.01em}
+.sheet-brand svg{color:var(--coral)}
+.sheet-tag{font-family:var(--font-body);font-size:7.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--coral-dark);background:var(--coral-soft);border-radius:999px;padding:2px 7px}
+.sheet-papertag{font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--s-muted);border:1px solid #D9E0E7;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.sheet-titlewrap{flex:none;border-bottom:2px solid var(--s-ink);padding-bottom:6px}
+.sheet-title{font-family:var(--font-display);font-weight:700;font-size:32px;line-height:1.05;letter-spacing:-.02em;color:var(--s-ink);margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.sheet-long-title .sheet-title{font-size:25px}
+.sheet-xlong-title .sheet-title{font-size:20px}
+.sheet-meta{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;font-size:9.5px;font-weight:600;color:var(--s-muted);margin-top:5px}
+.sheet-meta b{color:var(--s-ink);font-weight:700}
+.sheet-write{display:inline-block;min-width:.95in;border-bottom:1px solid var(--s-line);height:10px;vertical-align:-1px}
+.sheet-sec{flex:none;display:flex;flex-direction:column;gap:5px}
+.sheet-h{display:flex;align-items:center;gap:6px;font-family:var(--font-body);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--s-ink);margin:0;line-height:1.1}
+.sheet-num{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--coral);color:#fff;font-size:9px;font-weight:700;letter-spacing:0;flex:none}
+.sheet-hint{margin-left:auto;font-size:7.5px;font-weight:600;letter-spacing:.04em;text-transform:none;color:var(--s-muted)}
+.sheet-qlist{display:flex;flex-direction:column;gap:5px}
+.sheet-qitem{display:flex;gap:7px;align-items:flex-start}
+.sq-tag{flex:none;font-size:7px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:1.5px 6px;margin-top:1.5px;white-space:nowrap;background:#EDF3F0;color:#3A6650}
+.sheet-qitem:nth-child(n+3) .sq-tag{background:#FBF1D9;color:#75520F}
+.sheet-qitem:nth-child(5) .sq-tag{background:var(--coral-soft);color:#B04A32}
+.sq-body{min-width:0;flex:1}
+.sq-text{font-size:11.5px;font-weight:500;line-height:1.32;color:#223142;margin:0;overflow-wrap:anywhere}
+.sq-line{height:20px;border-bottom:1px solid var(--s-line);margin-top:1px}
+.sheet-vgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.sheet-vcard{border:1.2px dashed #AEB9C6;border-radius:6px;padding:6px 6px 4px;display:flex;flex-direction:column;gap:1px;min-height:86px;background:#fff;min-width:0}
+.sv-kicker{font-size:6.4px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8E9BAA;line-height:1}
+.sv-word{font-family:var(--font-display);font-weight:700;font-size:20px;line-height:1.08;color:#bfc6cf;letter-spacing:.01em;overflow-wrap:anywhere}
+.sv-meaning{font-size:7.8px;font-weight:500;line-height:1.25;color:#4A5868;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.sv-line{height:14px;border-bottom:1px solid #D2D9E1;margin-top:auto}
+.sheet-drawbox{flex:none;height:2.45in;border:1.4px solid #B9C3CE;border-radius:8px;background:#FCFDFE;padding:6px 8px;position:relative}
+.sdb-hint{font-size:9.5px;font-style:italic;color:#7D8A99;font-weight:500}
+.sheet-writelines{display:flex;flex-direction:column;margin-top:3px}
+.sheet-writeline{min-height:24px;border-bottom:1px solid var(--s-line);display:flex;align-items:flex-end;padding-bottom:1px}
+.sw-start{font-size:9.5px;font-weight:700;color:#33465A;line-height:1.2;padding-bottom:1px}
+.sheet-foot{margin-top:auto;display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid #E1E7ED;padding-top:5px;font-size:7.5px;line-height:1.3;color:var(--s-muted);flex:none}
+.sheet-foot b{color:var(--s-ink);font-weight:700}
+.sheet-compact{gap:.09in!important}
+.sheet-compact .sheet-title{font-size:26px}
+.sheet-compact .sq-text{font-size:10px}
+.sheet-compact .sq-line{height:15px}
+.sheet-compact .sheet-qlist{gap:3px}
+.sheet-compact .sheet-drawbox{height:1.85in}
+.sheet-compact .sheet-writeline{min-height:19px}
+.sheet-compact .sheet-vcard{min-height:68px}
+.sheet-compact-2{gap:.06in!important}
+.sheet-compact-2 .sheet-drawbox{height:1.35in}
+.sheet-compact-2 .sq-line{height:12px}
+.sheet-compact-2 .sheet-writeline{min-height:16px}
+.sheet-compact-2 .sv-meaning{-webkit-line-clamp:1}
+.sheet-compact-2 .sheet-foot{font-size:6.8px}
+
+/* ============================================================
+   Why / How / FAQ / CTA / Footer
+   ============================================================ */
+.why{background:var(--cream-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.why-card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px 22px;box-shadow:var(--shadow-sm);min-width:0}
+.why-ic{width:44px;height:44px;border-radius:13px;background:var(--coral-soft);color:var(--coral);display:grid;place-items:center;margin-bottom:14px}
+.why-card:nth-child(2) .why-ic{background:var(--sage-soft);color:var(--sage)}
+.why-card:nth-child(3) .why-ic{background:var(--butter-soft);color:#9A6B10}
+.why-card h3{font-size:21px;margin-bottom:12px}
+.vs{display:flex;gap:10px;align-items:flex-start;border-radius:12px;padding:9px 11px;font-size:12.5px;line-height:1.45;margin-top:7px}
+.vs-tag{flex:none;font-size:9px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;border-radius:999px;padding:2px 7px;margin-top:1px;white-space:nowrap}
+.vs-bad{background:#F6F2EB;color:var(--muted)}
+.vs-bad .vs-tag{background:#E9E1D5;color:#6B5C49}
+.vs-good{background:#FFF6F2;color:var(--navy-2);border:1px solid #F3D5CB}
+.vs-good .vs-tag{background:var(--coral);color:#fff}
+.why-foot{text-align:center;font-size:11.5px;color:var(--muted);margin-top:18px}
+
+.steps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:26px 22px 24px;box-shadow:var(--shadow-sm);min-width:0}
+.step-num{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--navy);color:var(--butter);font:700 17px var(--font-display);margin-bottom:12px}
+.step h3{font-size:20px;margin-bottom:7px}
+.step p{font-size:14px;line-height:1.55;color:var(--muted)}
+
+.faq-list{max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.faq{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:0 18px;box-shadow:var(--shadow-sm)}
+.faq summary{cursor:pointer;list-style:none;padding:16px 30px 16px 0;font-weight:700;font-size:15.5px;color:var(--navy);position:relative;line-height:1.4}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';position:absolute;right:2px;top:50%;transform:translateY(-50%);font-size:20px;font-weight:500;color:var(--coral);line-height:1}
+.faq[open] summary::after{content:'–'}
+.faq-a{font-size:14px;line-height:1.65;color:var(--muted);padding:0 0 16px}
+
+.cta-band{background:var(--navy);color:#fff;padding:76px 24px;text-align:center}
+.cta-in{max-width:740px;margin:0 auto}
+.cta-in h2{font-size:clamp(30px,3.6vw,44px);color:#fff;margin:10px 0 14px}
+.cta-in p{font-size:16.5px;color:#D4DEEB;margin-bottom:26px}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+footer{background:#0E1B2D;color:#C6D1DF;padding:52px 24px 32px}
+.foot-in{max-width:var(--container);margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:28px 40px;align-items:start}
+.foot-brand .logo{color:#fff}
+.foot-brand .logo-mark{background:var(--coral);color:#fff;box-shadow:none}
+.foot-brand p{font-size:13.5px;line-height:1.65;color:#9DAFC3;margin-top:10px;max-width:400px}
+.foot-brand p a{color:#E7B9A9;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.foot-links-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.foot-links{display:flex;gap:20px;flex-wrap:wrap}
+.foot-links a{font-size:13px;color:#C6D1DF;text-decoration:none}
+.foot-links a:hover{color:#fff}
+.foot-legal{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.foot-link-btn{background:none;border:0;padding:0;font:500 13px var(--font-body);color:#C6D1DF;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.foot-link-btn:hover{color:#fff}
+.foot-legal a{font-size:13px;color:#C6D1DF;text-decoration:none}
+.foot-legal a:hover{color:#fff}
+.foot-meta{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding-top:16px;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+.foot-meta p{font-size:11.5px;line-height:1.55;color:#8EA0B5;max-width:700px}
+.admin-link{background:none;border:1px solid rgba(255,255,255,.2);color:#A9B8CA;font:600 11.5px var(--font-body);border-radius:999px;padding:6px 12px;cursor:pointer}
+.admin-link:hover{color:#fff;border-color:rgba(255,255,255,.45)}
+
+/* ============================================================
+   Modals
+   ============================================================ */
+.modal-backdrop{position:fixed;inset:0;z-index:120;background:rgba(13,24,40,.48);-webkit-backdrop-filter:blur(2.5px);backdrop-filter:blur(2.5px);display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.modal{background:var(--paper);border-radius:26px;width:min(590px,100%);max-height:calc(100vh - 40px);overflow-y:auto;box-shadow:var(--shadow-lg);padding:30px 30px 26px;position:relative;animation:modal-pop .22s ease;margin:auto}
+.modal:focus,.modal:focus-visible{outline:none}
+@keyframes modal-pop{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+.modal-close{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;border:0;background:#F0E9DD;cursor:pointer;display:grid;place-items:center;color:var(--navy);z-index:2}
+.modal-close:hover{background:#E6DDCD}
+.modal-eyebrow{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--coral);padding-right:44px}
+.modal h2{font-size:28px;margin:6px 0 6px;padding-right:40px;line-height:1.12}
+.modal-sub{color:var(--muted);font-size:14.5px;margin-bottom:16px}
+.modal-sub strong{color:var(--navy)}
+.demo-note{display:flex;gap:10px;background:var(--butter-soft);border:1px solid var(--butter-line);color:#614610;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.5;margin-bottom:18px}
+.demo-note svg{flex:none;margin-top:2px;color:#A27212}
+.demo-note strong{color:#4A350A}
+.plan-options{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+.plan-opt{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line-2);border-radius:16px;padding:15px 16px 14px;cursor:pointer;position:relative;background:#fff;transition:border-color .15s,box-shadow .15s,background .15s}
+.plan-opt input{position:absolute;opacity:0;pointer-events:none}
+.plan-opt.selected{border-color:var(--coral);background:#FFF9F6;box-shadow:0 0 0 4px rgba(232,111,81,.10)}
+.plan-radio{width:22px;height:22px;border-radius:50%;border:2px solid var(--line-2);flex:none;margin-top:2px;display:grid;place-items:center;background:#fff}
+.plan-opt.selected .plan-radio{border-color:var(--coral)}
+.plan-opt.selected .plan-radio::after{content:'';width:11px;height:11px;border-radius:50%;background:var(--coral)}
+.plan-body{display:block;flex:1;min-width:0}
+.plan-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.plan-name{font-weight:700;font-size:16.5px}
+.plan-price{font-family:var(--font-display);font-weight:700;font-size:25px;line-height:1;text-align:right;flex:none}
+.plan-price small{display:block;font-family:var(--font-body);font-weight:500;font-size:11px;color:var(--muted);margin-top:3px}
+.plan-sub{display:block;font-size:13.5px;color:var(--muted);margin-top:4px;line-height:1.4}
+.plan-perk{display:inline-block;font-size:11.5px;font-weight:600;color:#3F6B51;background:var(--sage-soft);border-radius:999px;padding:2px 9px;margin-top:6px}
+.plan-flag{display:inline-block;font-family:var(--font-body);font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8A5A12;background:var(--butter-soft);border:1px solid var(--butter-line);border-radius:999px;padding:2px 7px;margin-left:6px;vertical-align:3px;white-space:nowrap}
+.founder-fine{margin:-6px 0 16px;font-size:12.5px;line-height:1.55;color:var(--navy-2);background:var(--sage-soft);border:1px solid #CBDFCF;border-radius:12px;padding:10px 12px}
+.founder-fine strong{color:#2F5A43}
+.form-err{color:#B93A2B;font-size:13px;font-weight:600;margin:6px 0 0}
+.co-submit{width:100%;margin-top:14px;white-space:normal;line-height:1.25}
+.co-fine{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5;text-align:center}
+.co-fine code,.admin-list code{background:#F0E9DD;border-radius:4px;padding:1px 5px;font-size:11.5px}
+
+.modal-policy{width:min(720px,100%)}
+.policy-updated{display:inline-block;font-size:12px;font-weight:600;color:var(--muted);background:#F0E9DD;border-radius:999px;padding:3px 10px;margin-top:2px}
+.policy-body{margin-top:14px;font-size:14px;line-height:1.65;color:var(--navy-2)}
+.policy-body h3{font-family:var(--font-body);font-size:14.5px;font-weight:700;letter-spacing:0;color:var(--navy);margin:18px 0 4px}
+.policy-body h3:first-child{margin-top:0}
+.policy-body p{margin:0 0 8px;color:var(--muted)}
+.policy-body ul{margin:4px 0 8px;padding-left:18px;color:var(--muted)}
+.policy-body li{margin-bottom:5px}
+.policy-body a,.text-link{color:var(--coral-dark);font-weight:600}
+.text-link{background:none;border:0;padding:0;font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.policy-body a{text-decoration:underline;text-underline-offset:2px}
+.policy-close-row{display:flex;justify-content:flex-end;margin-top:18px}
+
+#coSuccessView{text-align:left}
+.success-ic{width:56px;height:56px;border-radius:50%;background:var(--sage-soft);color:#3F6B51;display:grid;place-items:center;margin-bottom:12px}
+.success-email{font-weight:700;font-size:16px;color:var(--navy);margin:0 0 6px;word-break:break-all}
+.success-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 6px}
+.success-card{border:1.5px solid var(--line);border-radius:16px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.success-card strong{color:var(--navy);font-size:14.5px}
+.sc-ic{width:34px;height:34px;border-radius:10px;background:var(--coral-soft);color:var(--coral);display:grid;place-items:center;margin-bottom:4px}
+.success-card:nth-child(2) .sc-ic{background:var(--butter-soft);color:#9A6B10}
+#coCoupon{display:inline-block;font-family:var(--font-display);font-weight:700;font-size:16px;letter-spacing:.03em;color:var(--navy);background:var(--butter-soft);border:1.5px dashed #D9B665;border-radius:8px;padding:3px 9px;margin-top:3px}
+
+.modal.modal-admin{width:min(780px,100%)}
+.count-chip{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 9px;border-radius:999px;background:var(--coral);color:#fff;font:700 15px var(--font-body);vertical-align:middle;margin-left:6px}
+.admin-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.admin-toast{font-size:12.5px;font-weight:600;color:var(--sage);margin-left:4px}
+.btn-danger{color:#B93A2B;border-color:#EFC4BC}
+.btn-danger.armed{background:#B93A2B;color:#fff;border-color:#B93A2B}
+.admin-list{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;max-height:330px;overflow-y:auto}
+.admin-row{display:grid;grid-template-columns:1.5fr .75fr 1.65fr .9fr;gap:8px;padding:10px 14px;font-size:12.5px;border-bottom:1px solid var(--line);align-items:center;color:var(--navy-2)}
+.admin-row:last-child{border-bottom:0}
+.admin-row.admin-head{background:#F5EFE6;font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);position:sticky;top:0}
+.ad-email{font-weight:600;color:var(--navy);word-break:break-all}
+.admin-empty{padding:26px 18px;text-align:center;color:var(--muted);font-size:13.5px}
+
+/* ============================================================
+   Print area
+   ============================================================ */
+#printArea{display:none}
+@media print{
+  html,body{margin:0!important;padding:0!important;height:auto!important;overflow:visible!important;background:#fff!important;background-image:none!important}
+  body > *:not(#printArea){display:none!important}
+  #printArea{display:block!important}
+  body[data-paper="letter"] #printArea .sheet-page{width:8.5in!important;height:11in!important}
+  body[data-paper="a4"] #printArea .sheet-page{width:210mm!important;height:297mm!important}
+  #printArea .sheet-page{position:static!important;transform:none!important;box-shadow:none!important;margin:0!important;border-radius:0!important;break-after:auto;page-break-after:auto;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width:1060px){
+  .nav-links{display:none}
+  .hero{grid-template-columns:1fr;gap:42px;padding-top:42px}
+  .hero-visual{width:100%;max-width:520px;margin:0 auto}
+  .builder-card{grid-template-columns:1fr}
+  .builder-controls{border-right:0;border-bottom:1px solid var(--line)}
+  .why-grid,.steps-grid{grid-template-columns:1fr}
+  .foot-in{grid-template-columns:1fr}
+  .foot-links-wrap{align-items:flex-start}
+  .foot-legal{justify-content:flex-start}
+}
+@media (max-width:760px){
+  .nav-in{padding:11px 16px;gap:10px}
+  .nav-price{display:none}
+  .nav-cta{gap:8px}
+  .nav-cta .btn{padding:10px 14px;font-size:13px}
+  .section{padding:60px 16px}
+  .hero{padding:34px 16px 50px;gap:36px}
+  .hero h1{font-size:clamp(33px,9vw,46px)}
+  .hero .lead{font-size:16.5px}
+  .hero-visual{min-height:478px}
+  .hv-main{width:280px;padding:16px}
+  .hv-back{width:280px;height:432px}
+  .hv-title{font-size:21px}
+  .hv-q{padding:6px 7px;font-size:9.6px}
+  .hv-badge-1{top:4px;right:0;font-size:11px;padding:7px 10px}
+  .hv-badge-2{bottom:2px;left:0}
+  .strip-in{padding:14px 16px;justify-content:flex-start;gap:10px 20px;font-size:12.5px}
+  .sec-head{margin-bottom:32px}
+  .sec-head p{font-size:16px}
+  .builder-card{border-radius:22px}
+  .builder-controls{padding:18px 16px 20px;gap:18px}
+  .builder-preview{padding:14px 12px 18px}
+  .sample-grid{grid-template-columns:1fr}
+  .sample-opt{min-height:0}
+  .focus-grid{grid-template-columns:1fr 1fr}
+  .tabs{grid-template-columns:1fr 1fr}
+  .tab{font-size:12.5px;padding:9px 4px}
+  .guide-summary{padding:12px}
+  .gs-text h3{font-size:20px}
+  .vocab-grid{grid-template-columns:1fr}
+  .vocab-card:nth-child(5){grid-column:auto}
+  .sheet-stage{padding:10px;border-radius:14px}
+  .q-card{padding:12px;gap:10px}
+  .chat-step{flex-direction:column;gap:6px;padding:12px}
+  .cs-rail{flex-direction:row;width:auto;align-items:center}
+  .cs-dot{display:none}
+  .unlock-banner{padding:22px 18px;border-radius:20px}
+  .unlock-banner h3{font-size:22px}
+  .ub-actions{align-items:stretch;width:100%}
+  .ub-actions .btn{width:100%;white-space:normal}
+  .ub-alt{text-align:left}
+  .modal{padding:24px 18px 20px;border-radius:22px;max-height:calc(100vh - 24px)}
+  .modal-backdrop{padding:12px}
+  .modal h2{font-size:24px}
+  .success-grid{grid-template-columns:1fr}
+  .admin-row{grid-template-columns:1fr 1fr;gap:2px 10px}
+  .admin-row.admin-head{display:none}
+  .admin-row span:nth-child(3){grid-column:1/-1;color:var(--muted)}
+  .cta-band{padding:60px 16px}
+  .foot-meta{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:420px){
+  .founder-pill{display:none}
+  .hero-visual{min-height:452px}
+  .hv-main,.hv-back{width:258px}
+  .hv-back{height:410px}
+  .hv-back-1{transform:rotate(6deg) translate(18px,6px)}
+  .hv-back-2{transform:rotate(-7deg) translate(-18px,14px)}
+  .hv-badge-1{font-size:10.5px;padding:6px 9px}
+  .hv-badge-2{padding:8px 12px}
+  .hv-price{font-size:22px}
+  .seg button{font-size:12.5px;padding:9px 2px}
+  .seg-paper button{font-size:11.5px}
+  .seg-paper button small{font-size:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+<style id="pageRule">@page { size: 8.5in 11in; margin: 0; }</style>
+</head>
+<body id="top" data-paper="letter" data-tab="questions">
+<a class="skip-link" href="#generator">Skip to the guide generator</a>
+
+<!-- ============================ NAV ============================ -->
+<header class="nav">
+  <div class="nav-in">
+    <a class="logo" href="#top" aria-label="ReadSpark home">
+      <span class="logo-mark"><span data-ui="book" data-size="20"></span></span>
+      ReadSpark
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#generator">Generator</a>
+      <a href="#why">Why ReadSpark</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <span class="founder-pill" id="founderFlag" hidden><span data-ui="check" data-size="12"></span> Founder preview</span>
+      <span class="nav-price"><strong>$1.99</strong> Founder Pass · one-time</span>
+      <a class="btn btn-coral" href="#generator">Try free preview</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ============================ HERO ============================ -->
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="hero-chip"><span class="dot"><span data-ui="spark" data-size="13"></span></span> Book-to-bedtime guide generator · Ages 3–9</span>
+      <h1>Turn any book into a <em>5-minute bedtime talk.</em></h1>
+      <p class="lead">Snap a book cover or tap a sample story, and ReadSpark instantly builds <strong>5 age-appropriate questions, 5 vocabulary flashcards, a 5-minute bedtime chat script and a printable 1-page reading sheet</strong>. Preview free — unlock unlimited guides for <strong>$1.99, once.</strong></p>
+      <div class="hero-ctas">
+        <a class="btn btn-coral btn-lg" href="#generator">Build my free guide</a>
+        <a class="btn btn-ghost btn-lg" href="#how">See how it works</a>
+      </div>
+      <div class="hero-pills">
+        <span class="pill"><span data-ui="check" data-size="14"></span> $1.99 Founder Pass · one-time</span>
+        <span class="pill"><span data-ui="check" data-size="14"></span> No subscription</span>
+        <span class="pill"><span data-ui="check" data-size="14"></span> 5 questions + 5 vocab cards</span>
+        <span class="pill"><span data-ui="check" data-size="14"></span> US Letter &amp; A4</span>
+        <span class="pill"><span data-ui="check" data-size="14"></span> Ages 3–9 (Pre-K to Grade 3)</span>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hv-back hv-back-2"></div>
+      <div class="hv-back hv-back-1"></div>
+      <div class="hv-main">
+        <div class="hv-top"><span class="hv-brand"><span data-ui="book" data-size="13"></span> ReadSpark</span><span>Bedtime guide</span></div>
+        <span class="hv-eyebrow">Picture Book · Ages 3–4</span>
+        <h3 class="hv-title">The Bear Who Lost a Star</h3>
+        <div class="hv-qlist">
+          <div class="hv-q"><span class="hv-qn">1</span><span class="hv-qt"><b>Literal</b>What falls out of the sky on the windy night?</span></div>
+          <div class="hv-q"><span class="hv-qn">2</span><span class="hv-qt"><b>Literal</b>What does Bo pack to light his way?</span></div>
+          <div class="hv-q"><span class="hv-qn">3</span><span class="hv-qt"><b>Inference</b>Bo walks into the dark forest alone. How does he feel?</span></div>
+          <div class="hv-q"><span class="hv-qn">5</span><span class="hv-qt"><b>Connection</b>What would you bring on a nighttime adventure?</span></div>
+        </div>
+        <div class="hv-vocab"><span>wander</span><span>lantern</span><span>twinkle</span><span>whisper</span><span>brave</span></div>
+        <div class="hv-chat">
+          <span class="hv-chat-ic"><span data-ui="chat" data-size="13"></span></span>
+          <div><strong>5-Minute Bedtime Chat</strong><span class="hv-quote">“The trees whisper in the wind. What are they saying to Bo?”</span></div>
+        </div>
+        <div class="hv-foot"><span>5 questions · 5 cards · 1 sheet</span><span>★</span></div>
+      </div>
+      <div class="hv-badge hv-badge-1"><span data-ui="printer" data-size="17"></span> 1-page sheet · Letter &amp; A4</div>
+      <div class="hv-badge hv-badge-2">
+        <span class="hv-price">$1.99</span>
+        <span class="hv-price-sub">Founder Pass<br>one-time</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ STRIP ============================ -->
+  <div class="strip">
+    <div class="strip-in">
+      <span class="strip-item"><span data-ui="bolt" data-size="16"></span> Ready in seconds</span>
+      <span class="strip-item"><span data-ui="chat" data-size="16"></span> 5 questions + 5 vocab cards</span>
+      <span class="strip-item"><span data-ui="clock" data-size="16"></span> 5-minute bedtime chat script</span>
+      <span class="strip-item"><span data-ui="printer" data-size="16"></span> 1-page sheet · US Letter &amp; A4</span>
+      <span class="strip-item"><span data-ui="heart" data-size="16"></span> Ages 3–9 · 4 focus tracks</span>
+    </div>
+  </div>
+
+  <!-- ============================ GENERATOR ============================ -->
+  <section class="section" id="generator">
+    <div class="section-in">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Free live preview</span>
+        <h2>Build tonight’s reading guide</h2>
+        <p>Upload a cover or pick a sample story, choose an age and focus — every question, flashcard, chat line and the printable sheet rebuild instantly.</p>
+      </div>
+
+      <div class="builder-card">
+        <div class="builder-controls" role="form" aria-label="Reading guide inputs">
+          <div class="field">
+            <span class="f-label">Book photo</span>
+            <label class="dropzone" id="dropzone" for="bookPhoto" tabindex="0">
+              <span class="dz-ic"><span data-ui="book" data-size="22"></span></span>
+              <span class="dz-title">Upload or drop a book cover</span>
+              <span class="dz-sub">JPG, PNG or WebP — previews instantly on your page</span>
+              <input type="file" id="bookPhoto" accept="image/*" hidden>
+            </label>
+            <div class="photo-preview" id="photoPreview" hidden>
+              <img id="photoThumb" alt="Book photo preview">
+              <div class="photo-meta">
+                <strong id="photoName">book-cover.jpg</strong>
+                <span>Photo attached to this guide preview</span>
+                <button type="button" class="mini-link" id="removePhoto">Remove photo</button>
+              </div>
+            </div>
+            <p class="photo-note" id="photoNote"><span data-ui="info" data-size="15"></span><span>In this static preview, photo upload previews your page; type the book title &amp; 1–2 lines below or tap a sample story for an instant custom guide. Live OCR+AI launches with paid backend.</span></p>
+          </div>
+
+          <div class="field">
+            <span class="f-label" id="sampleLabel">Quick sample stories</span>
+            <div class="sample-grid" id="sampleGrid" role="group" aria-labelledby="sampleLabel"></div>
+          </div>
+
+          <div class="divider-label"><span>or build your own</span></div>
+
+          <div class="field">
+            <label class="f-label" for="bookTitle">Book title</label>
+            <input class="text-input" id="bookTitle" type="text" maxlength="90" placeholder="e.g., The Very Hungry Caterpillar" autocomplete="off" spellcheck="false">
+          </div>
+
+          <div class="field">
+            <label class="f-label" for="bookSnippet">Optional 1–2 sentence snippet <span class="opt">optional</span></label>
+            <textarea class="text-input text-area" id="bookSnippet" rows="3" maxlength="320" placeholder="e.g., A little fox follows a trail of lanterns through the snow to find her way home."></textarea>
+          </div>
+
+          <div class="field">
+            <label class="f-label" for="childName">Child’s name <span class="opt">optional</span></label>
+            <input class="text-input" id="childName" type="text" maxlength="16" value="Maya" placeholder="e.g., Maya or Leo" autocomplete="off" spellcheck="false">
+          </div>
+
+          <div class="field">
+            <span class="f-label" id="ageLabel">Age</span>
+            <div class="seg seg-age" role="group" aria-labelledby="ageLabel">
+              <button type="button" data-age="3-4" aria-pressed="true">3–4</button>
+              <button type="button" data-age="5-6" aria-pressed="false">5–6</button>
+              <button type="button" data-age="7-8" aria-pressed="false">7–8</button>
+              <button type="button" data-age="8-9" aria-pressed="false">8–9 <small>G3</small></button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="f-label" id="focusLabel">Focus</span>
+            <div class="focus-grid" role="group" aria-labelledby="focusLabel">
+              <button type="button" class="focus-opt" data-focus="comprehension" aria-pressed="true"><strong>Comprehension</strong><small>Recall &amp; meaning</small></button>
+              <button type="button" class="focus-opt" data-focus="vocabulary" aria-pressed="false"><strong>Vocabulary</strong><small>Words in context</small></button>
+              <button type="button" class="focus-opt" data-focus="empathy" aria-pressed="false"><strong>Empathy</strong><small>Feelings &amp; point of view</small></button>
+              <button type="button" class="focus-opt" data-focus="critical" aria-pressed="false"><strong>Critical Thinking</strong><small>Why, evidence &amp; choices</small></button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="f-label" id="paperLabel">Paper size</span>
+            <div class="seg seg-paper" role="group" aria-labelledby="paperLabel">
+              <button type="button" data-paper="letter" aria-pressed="true">US Letter<small>8.5 × 11 in</small></button>
+              <button type="button" data-paper="a4" aria-pressed="false">A4<small>210 × 297 mm</small></button>
+            </div>
+          </div>
+
+          <div class="ctrl-actions">
+            <button type="button" class="btn btn-coral btn-lg" id="generateBtn"><span data-ui="spark" data-size="18"></span> Generate my guide</button>
+            <p class="form-err" id="titleError" hidden>Add a book title (or pick a sample story) to build your guide.</p>
+          </div>
+        </div>
+
+        <div class="builder-preview">
+          <div class="preview-bar">
+            <span class="preview-label"><span data-ui="bolt" data-size="13"></span> Live guide</span>
+            <span class="spacer"></span>
+            <button type="button" class="btn btn-ghost btn-sm" id="printBtn"><span data-ui="printer" data-size="16"></span> Test Print 1-Page Guide</button>
+          </div>
+
+          <div class="guide-summary" id="guideSummary">
+            <div class="gs-text">
+              <span class="gs-eyebrow" id="modeLabel">Sample story · Picture Book</span>
+              <h3 id="guideTitle">The Bear Who Lost a Star</h3>
+              <p id="guideMeta">Maya · Ages 3–4 · Comprehension · US Letter</p>
+            </div>
+            <div class="gs-chips">
+              <span class="gs-chip"><b>5</b> Questions</span>
+              <span class="gs-chip"><b>5</b> Vocab cards</span>
+              <span class="gs-chip"><b>5-min</b> Chat script</span>
+              <span class="gs-chip"><b>1</b> Printable sheet</span>
+            </div>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Guide sections">
+            <button type="button" class="tab" role="tab" id="tab-questions" data-tab="questions" aria-controls="panel-questions" aria-selected="true"><span class="tab-count">5</span> Questions</button>
+            <button type="button" class="tab" role="tab" id="tab-vocab" data-tab="vocab" aria-controls="panel-vocab" aria-selected="false" tabindex="-1"><span class="tab-count">5</span> Vocabulary</button>
+            <button type="button" class="tab" role="tab" id="tab-chat" data-tab="chat" aria-controls="panel-chat" aria-selected="false" tabindex="-1"><span data-ui="clock" data-size="14"></span> Bedtime Chat</button>
+            <button type="button" class="tab" role="tab" id="tab-sheet" data-tab="sheet" aria-controls="panel-sheet" aria-selected="false" tabindex="-1"><span data-ui="printer" data-size="14"></span> Printable Sheet</button>
+          </div>
+
+          <div class="tab-panels">
+            <div class="tab-panel" id="panel-questions" role="tabpanel" aria-labelledby="tab-questions">
+              <div class="panel-head">
+                <div>
+                  <h3>5 Age-Appropriate Questions</h3>
+                  <p id="levelNote">Ages 3–4 · Short, concrete questions — pointing, showing and one-word answers are perfect.</p>
+                </div>
+                <span class="panel-badge">Literal → Inference → Connection</span>
+              </div>
+              <div class="q-list" id="questionsList"></div>
+            </div>
+
+            <div class="tab-panel" id="panel-vocab" role="tabpanel" aria-labelledby="tab-vocab" hidden>
+              <div class="panel-head">
+                <div>
+                  <h3>5 Vocabulary Flashcards</h3>
+                  <p>Word, simple meaning and an example — the dashed borders are ready to cut out.</p>
+                </div>
+                <span class="panel-badge"><span data-ui="scissors" data-size="12"></span> Cut &amp; play</span>
+              </div>
+              <div class="vocab-grid" id="vocabGrid"></div>
+            </div>
+
+            <div class="tab-panel" id="panel-chat" role="tabpanel" aria-labelledby="tab-chat" hidden>
+              <div class="panel-head">
+                <div>
+                  <h3>5-Minute Bedtime Chat Script</h3>
+                  <p>Read it aloud, line by line — no prep needed.</p>
+                </div>
+                <div class="timer-widget">
+                  <span class="timer-display" id="timerDisplay" aria-live="off">05:00</span>
+                  <button type="button" class="btn btn-coral btn-sm" id="timerBtn">Start 5-min timer</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="timerReset">Reset</button>
+                  <span class="timer-note" id="timerNote" aria-live="polite"></span>
+                </div>
+              </div>
+              <div class="chat-list" id="chatList"></div>
+            </div>
+
+            <div class="tab-panel" id="panel-sheet" role="tabpanel" aria-labelledby="tab-sheet" hidden>
+              <div class="panel-head">
+                <div>
+                  <h3>Printable 1-Page Reading Sheet</h3>
+                  <p>Light-gray solid tracing words (#bfc6cf) — no dotted letters. Everything fits on one page.</p>
+                </div>
+                <span class="panel-badge" id="sheetPaperBadge">US Letter · 8.5 × 11 in</span>
+              </div>
+              <div class="sheet-stage" id="sheetStage">
+                <div class="sheet-frame" id="sheetFrame"><div class="sheet-page" id="sheetPage" aria-label="Live preview of the printable 1-page reading sheet"></div></div>
+              </div>
+              <div class="preview-foot">
+                <span id="sheetSummary">The Bear Who Lost a Star · Ages 3–4 · Comprehension · US Letter 8.5 × 11 in</span>
+                <span class="preview-tip">Prints on exactly one sheet — test it on your printer.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="unlock-banner">
+        <div>
+          <span class="ub-eyebrow">Founder Pass · Early-Bird Launch Price</span>
+          <h3>Unlimited bedtime guides — $1.99, once.</h3>
+          <p id="unlockLine">Lifetime unlimited guides · No subscription · US Letter &amp; A4 printable sheets. Every new book becomes a 5-minute conversation.</p>
+        </div>
+        <div class="ub-actions">
+          <button type="button" class="btn btn-coral btn-lg js-open-checkout">Get the Founder Pass — $1.99</button>
+          <span class="ub-alt" id="founderStatus">Early-Bird Launch Price · Lifetime Unlimited Guides · No Subscription</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ WHY ============================ -->
+  <section class="section why" id="why">
+    <div class="section-in">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Why ReadSpark</span>
+        <h2>Why parents choose ReadSpark over asking a chatbot</h2>
+        <p>Asking a chatbot for questions can work — until they’re too hard for your child, don’t match the book, or you’re paying every month. ReadSpark fixes all three.</p>
+      </div>
+      <div class="why-grid">
+        <article class="why-card">
+          <div class="why-ic"><span data-ui="users" data-size="22"></span></div>
+          <h3>Truly age-appropriate</h3>
+          <div class="vs vs-bad"><span class="vs-tag">Generic chatbot</span><p>Hands a 4-year-old questions about “the author’s theme.”</p></div>
+          <div class="vs vs-good"><span class="vs-tag">ReadSpark</span><p>Ages 3–4 get pointing, feelings and one-word play; Grade 3 gets evidence and two-sided opinions — all in literal → inference → connection order.</p></div>
+        </article>
+        <article class="why-card">
+          <div class="why-ic"><span data-ui="printer" data-size="22"></span></div>
+          <h3>One clean printable page</h3>
+          <div class="vs vs-bad"><span class="vs-tag">Generic chatbot</span><p>A wall of text that spills onto three pages and breaks on A4.</p></div>
+          <div class="vs vs-good"><span class="vs-tag">ReadSpark</span><p>Every guide ends in a real 1-page reading sheet on US Letter or A4 — 5 questions, 5 trace-and-say word cards and a draw-and-write box.</p></div>
+        </article>
+        <article class="why-card">
+          <div class="why-ic"><span data-ui="clock" data-size="22"></span></div>
+          <h3>A 5-minute ritual, not homework</h3>
+          <div class="vs vs-bad"><span class="vs-tag">Generic chatbot</span><p>Gives you a long list and leaves you to plan the conversation.</p></div>
+          <div class="vs vs-good"><span class="vs-tag">ReadSpark</span><p>A timed bedtime chat script walks you from “cozy up” to “heart-to-heart” in five minutes — no prep, no pressure.</p></div>
+        </article>
+      </div>
+      <p class="why-foot">ReadSpark is a sister tool to PrintSpark, the printable workbook maker for ages 3–9.</p>
+    </div>
+  </section>
+
+  <!-- ============================ HOW ============================ -->
+  <section class="section" id="how">
+    <div class="section-in">
+      <div class="sec-head">
+        <span class="sec-eyebrow">How it works</span>
+        <h2>From book to bedtime talk in 3 steps</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step">
+          <span class="step-num">1</span>
+          <h3>Pick a book or type a title</h3>
+          <p>Tap one of the four sample stories, upload a cover photo for the preview, or type the book title and a 1–2 sentence snippet you remember.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <h3>Choose age &amp; focus</h3>
+          <p>Pick Ages 3–4 to 8–9 (Grade 3) and a focus — Comprehension, Vocabulary, Empathy or Critical Thinking. The whole guide rewrites live.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <h3>Talk for 5 minutes &amp; print one sheet</h3>
+          <p>Read the bedtime script aloud, then print the 1-page reading sheet on US Letter or A4 for a calm, screen-free follow-up activity.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FAQ ============================ -->
+  <section class="section" id="faq" style="padding-top:24px">
+    <div class="section-in">
+      <div class="sec-head">
+        <span class="sec-eyebrow">FAQ</span>
+        <h2>Simple questions, straight answers</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>Is ReadSpark a subscription?</summary>
+          <p class="faq-a">No. The Founder Pass is a one-time $1.99 early-bird launch price for lifetime unlimited guide generations — 5 questions, 5 vocabulary flashcards, a 5-minute bedtime chat script and a printable 1-page reading sheet, for every book you read together. There is no recurring charge and nothing to cancel.</p>
+        </details>
+        <details class="faq">
+          <summary>What do I get for $1.99?</summary>
+          <p class="faq-a">Unlimited ReadSpark guides across all ages (3–4, 5–6, 7–8, 8–9 Grade 3) and all four focus tracks, with custom child names and book titles, plus US Letter and A4 printable reading sheets. Early-bird founders lock in lifetime access to current and future template guide features.</p>
+        </details>
+        <details class="faq">
+          <summary>Does the photo upload read my book automatically?</summary>
+          <p class="faq-a">Not yet. In this static preview, photo upload previews your cover on the page; type the book title and 1–2 lines yourself or tap a sample story for an instant custom guide. Live photo OCR + AI generation launches with a paid backend.</p>
+        </details>
+        <details class="faq">
+          <summary>What ages is ReadSpark for?</summary>
+          <p class="faq-a">Ages 3–9 (Pre-K to Grade 3). The age you choose genuinely changes the questions and sheet: 3–4 gets short, concrete questions and pointing answers; 5–6 gets simple why/how questions and story order; 7–8 gets details, predictions and “because” answers; 8–9 (Grade 3) gets theme, point of view, evidence and opinion with two reasons.</p>
+        </details>
+        <details class="faq">
+          <summary>Can I print it at home?</summary>
+          <p class="faq-a">Yes. Every guide includes a print-tested 1-page reading sheet sized exactly for US Letter (8.5 × 11 in) or A4 (210 × 297 mm). Tracing words use solid light-gray letters (#bfc6cf) — no dotted letters — so young readers can trace right over each letter.</p>
+        </details>
+        <details class="faq">
+          <summary>Is my child’s name or photo stored?</summary>
+          <p class="faq-a">No. Your child’s name, book title, snippet and the photo you select stay in your browser to build the live preview. Nothing is sent to a server in this static preview. We recommend using a first name only.</p>
+        </details>
+        <details class="faq">
+          <summary>What happens after I reserve my Founder Pass today?</summary>
+          <p class="faq-a">Today’s checkout is in validation mode — no payment is taken and we never ask for card details. Leave your email and you’ll get one launch alert when live checkout (Creem) opens, plus a free first-guide coupon for being early. You can also test Founder preview mode anytime with <code>?founder=1</code>.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CTA BAND ============================ -->
+  <section class="cta-band">
+    <div class="cta-in">
+      <span class="sec-eyebrow light">Ready in seconds</span>
+      <h2>Make tonight’s book a conversation they remember.</h2>
+      <p>Preview the full guide free — no email needed. Unlock unlimited bedtime guides with the $1.99 Founder Pass, once.</p>
+      <div class="cta-btns">
+        <a class="btn btn-coral btn-lg" href="#generator">Build my free guide</a>
+        <button type="button" class="btn btn-light btn-lg js-open-checkout">Get the Founder Pass — $1.99</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer>
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a class="logo" href="#top" aria-label="ReadSpark home">
+        <span class="logo-mark"><span data-ui="book" data-size="18"></span></span>
+        ReadSpark
+      </a>
+      <p>Turn any book into a 5-minute bedtime talk — questions, vocabulary cards and a printable sheet, ready in seconds. ReadSpark is part of the PrintSpark family of printable tools for families.</p>
+    </div>
+    <div class="foot-links-wrap">
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#generator">Generator</a>
+        <a href="#why">Why ReadSpark</a>
+        <a href="#how">How it works</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <nav class="foot-legal" aria-label="Legal and support">
+        <button type="button" class="foot-link-btn js-open-policy" data-policy="privacy">Privacy Policy</button>
+        <button type="button" class="foot-link-btn js-open-policy" data-policy="terms">Terms of Service</button>
+        <a href="mailto:kkrpost87@gmail.com">Support: kkrpost87@gmail.com</a>
+      </nav>
+    </div>
+    <div class="foot-meta">
+      <p>ReadSpark is in pre-launch. Checkout runs in validation mode — no payment is collected and no card details are ever requested.</p>
+      <button type="button" class="admin-link" id="adminToggle">Pre-launch admin</button>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================ CHECKOUT MODAL ============================ -->
+<div class="modal-backdrop" id="checkoutBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="coTitle" id="checkoutModal" tabindex="-1">
+    <button type="button" class="modal-close" data-close-checkout aria-label="Close checkout"><span data-ui="x" data-size="18"></span></button>
+
+    <div id="coFormView">
+      <span class="modal-eyebrow">Founder Pass · Early-Bird Launch Price</span>
+      <h2 id="coTitle">Unlock unlimited ReadSpark guides</h2>
+      <p class="modal-sub" id="coSubtitle">The Bear Who Lost a Star · Ages 3–4 · Comprehension · US Letter</p>
+
+      <div class="demo-note">
+        <span data-ui="info" data-size="18"></span>
+        <div><strong>Validation mode — pre-launch demo.</strong> No payment is processed and we never ask for card details. When live checkout is connected (Creem), this button opens secure checkout right away — otherwise reserve below for the launch alert and a free first-guide coupon.</div>
+      </div>
+
+      <div class="plan-options" role="radiogroup" aria-label="Choose a plan">
+        <label class="plan-opt selected" data-plan="founder">
+          <input type="radio" name="plan" value="founder" checked>
+          <span class="plan-radio" aria-hidden="true"></span>
+          <span class="plan-body">
+            <span class="plan-top"><span class="plan-name">Founder Pass <span class="plan-flag">Early-Bird Launch Price</span></span><span class="plan-price">$1.99<small>one-time · lifetime</small></span></span>
+            <span class="plan-sub">Unlimited guides · 5 questions, 5 vocabulary flashcards, 5-minute bedtime chat &amp; printable 1-page sheets</span>
+            <span class="plan-perk">Lifetime Unlimited Guides · No Subscription</span>
+          </span>
+        </label>
+      </div>
+      <p class="founder-fine"><strong>Founder Pass includes</strong> unlimited ReadSpark guides for every book you read together — 5 age-appropriate questions, 5 vocabulary flashcards, a 5-minute bedtime chat script and a printable 1-page reading sheet (US Letter or A4), across all ages 3–9 and all four focus tracks. One-time early-bird launch price, no subscription.</p>
+
+      <form id="coForm" novalidate>
+        <label class="f-label" for="coEmail">Email for launch alert &amp; free first-guide coupon</label>
+        <input class="text-input" type="email" id="coEmail" placeholder="you@example.com" autocomplete="email" inputmode="email" required>
+        <p class="form-err" id="coError" hidden>Please enter a valid email address.</p>
+        <button type="submit" class="btn btn-coral btn-lg co-submit" id="coSubmit">Reserve my Founder Pass &amp; get the free coupon</button>
+        <p class="co-fine">Nothing is charged today. We’ll email you once at launch with your checkout link and coupon. No spam.</p>
+        <p class="co-fine">By reserving, you agree to our <button type="button" class="text-link js-open-policy" data-policy="privacy">Privacy Policy</button> and <button type="button" class="text-link js-open-policy" data-policy="terms">Terms of Service</button>.</p>
+      </form>
+    </div>
+
+    <div id="coSuccessView" hidden>
+      <div class="success-ic"><span data-ui="check" data-size="26"></span></div>
+      <span class="modal-eyebrow">Saved · you’re on the list</span>
+      <h2>Your Founder Pass preview is ready!</h2>
+      <p class="success-email" id="coSuccessEmail">you@example.com</p>
+      <p class="modal-sub" id="coSuccessLine">We saved your interest in the <strong>Founder Pass</strong> ($1.99, one-time). Nothing was charged today.</p>
+      <div class="success-grid">
+        <div class="success-card">
+          <span class="sc-ic"><span data-ui="mail" data-size="18"></span></span>
+          <strong>Launch alert</strong>
+          <span>We’ll email you the moment live checkout opens.</span>
+        </div>
+        <div class="success-card">
+          <span class="sc-ic"><span data-ui="ticket" data-size="18"></span></span>
+          <strong>Free first-guide coupon</strong>
+          <span>Your code: <code id="coCoupon">READSPARK-FREE</code></span>
+        </div>
+      </div>
+      <button type="button" class="btn btn-coral btn-lg co-submit" id="openGuideBtn"><span data-ui="spark" data-size="18"></span> Back to my guide (preview unlocked)</button>
+      <button type="button" class="btn btn-navy btn-lg co-submit" data-close-checkout style="margin-top:10px">Close</button>
+      <p class="co-fine">Demo only — no email was sent and no payment was taken. Your reservation is stored in this browser (localStorage: <code>readspark_leads</code>).</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ ADMIN MODAL ============================ -->
+<div class="modal-backdrop" id="adminBackdrop" hidden>
+  <div class="modal modal-admin" role="dialog" aria-modal="true" aria-labelledby="adminTitle" tabindex="-1">
+    <button type="button" class="modal-close" data-close-admin aria-label="Close admin"><span data-ui="x" data-size="18"></span></button>
+    <span class="modal-eyebrow">Pre-launch admin</span>
+    <h2 id="adminTitle">Validation leads <span class="count-chip" id="adminCount">0</span></h2>
+    <p class="modal-sub">Every reservation from the checkout modal is stored only in this browser under <code>readspark_leads</code>. Nothing is sent to a server.</p>
+    <div class="admin-actions">
+      <button type="button" class="btn btn-navy btn-sm" id="csvBtn"><span data-ui="download" data-size="15"></span> Export CSV</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="copyEmailsBtn"><span data-ui="copy" data-size="15"></span> Copy emails</button>
+      <button type="button" class="btn btn-ghost btn-sm btn-danger" id="clearLeadsBtn">Clear</button>
+      <span class="admin-toast" id="adminToast" aria-live="polite"></span>
+    </div>
+    <div class="admin-list" id="adminList"></div>
+    <p class="co-fine">Console shortcut: <code>ReadSparkAdmin.exportCsv()</code> · <code>ReadSparkAdmin.getLeads()</code></p>
+  </div>
+</div>
+
+<!-- ============================ PRIVACY POLICY MODAL ============================ -->
+<div class="modal-backdrop" id="privacyBackdrop" hidden>
+  <div class="modal modal-policy" role="dialog" aria-modal="true" aria-labelledby="privacyTitle" id="privacyModal" tabindex="-1">
+    <button type="button" class="modal-close" data-close-policy aria-label="Close Privacy Policy"><span data-ui="x" data-size="18"></span></button>
+    <span class="modal-eyebrow">Legal</span>
+    <h2 id="privacyTitle">Privacy Policy</h2>
+    <span class="policy-updated">Last updated: December 24, 2026</span>
+    <div class="policy-body">
+      <p>ReadSpark (“we”, “us”, “our”) provides book-based reading guides for families — age-appropriate questions, vocabulary flashcards, bedtime chat scripts and printable reading sheets. ReadSpark is part of the PrintSpark family of printable tools for families. This Privacy Policy explains what information we collect when you use this website, how we use it, and how you can ask us to delete it.</p>
+
+      <h3>1. Information we collect</h3>
+      <ul>
+        <li><strong>Pre-launch reservation email.</strong> While ReadSpark is in pre-launch validation mode, the email address you enter is saved only in your own browser (browser localStorage: <code>readspark_leads</code>, <code>readspark_last_email</code>). It is not sent to a server. When live checkout opens, the email you provide is used only to send your launch alert and free first-guide coupon.</li>
+        <li><strong>Guide details.</strong> The book title, snippet, child’s first name, age, focus and paper size you enter are used only in your browser to generate your live guide and printable sheet. No account is required. We recommend using a first name only.</li>
+        <li><strong>Book photos.</strong> A photo you select for the upload preview stays in your browser and is not uploaded to a server in this static preview. Live photo OCR + AI generation is not active yet; if it launches, photos will be processed only to generate your guide and this policy will be updated.</li>
+        <li><strong>Payment information (live checkout).</strong> When live checkout is available, payments are processed by <strong>Creem</strong>, our third-party payment provider and Merchant of Record (MoR). Creem collects and processes your payment and billing details (such as card information and billing address) directly under Creem’s own privacy policy. We do not receive or store your full card number.</li>
+        <li><strong>Cookies and local storage.</strong> ReadSpark uses browser local storage to remember your reservation and email on your device. We do not use advertising or cross-site tracking cookies. You can clear this data at any time from your browser settings.</li>
+        <li><strong>Hosting logs.</strong> This site is hosted on GitHub Pages. GitHub may process standard technical information (such as IP address and browser type) to deliver and secure the site.</li>
+      </ul>
+
+      <h3>2. How we use information</h3>
+      <p>We use the information described above to generate and display your guides and printable sheets, send the launch alert and coupon you asked for, process your purchase through Creem, respond to your support requests, and meet our legal obligations. We do not sell or rent personal information.</p>
+
+      <h3>3. Sharing</h3>
+      <p>We share information only with service providers who help us run ReadSpark — Creem (payments, as Merchant of Record) and GitHub Pages (hosting) — and where required by law.</p>
+
+      <h3>4. Children’s privacy</h3>
+      <p>ReadSpark is designed for parents, teachers and guardians. We do not knowingly collect personal information from children under 13. A child’s first name entered by an adult is used only to personalize the guide and stays in the browser.</p>
+
+      <h3>5. Data retention and deletion</h3>
+      <p>Reservation data stored in your browser remains on your device until you clear it. To request access to, correction of, or deletion of any personal information you have provided (such as an email address for launch alerts), email <a href="mailto:kkrpost87@gmail.com">kkrpost87@gmail.com</a>. We will act on deletion requests within 30 days.</p>
+
+      <h3>6. Contact</h3>
+      <p>Questions about this Privacy Policy or your data: <a href="mailto:kkrpost87@gmail.com">kkrpost87@gmail.com</a>.</p>
+
+      <h3>7. Changes to this policy</h3>
+      <p>We may update this Privacy Policy from time to time. The updated version will be posted on this page with a new “Last updated” date.</p>
+    </div>
+    <div class="policy-close-row"><button type="button" class="btn btn-navy" data-close-policy>Close</button></div>
+  </div>
+</div>
+
+<!-- ============================ TERMS OF SERVICE MODAL ============================ -->
+<div class="modal-backdrop" id="termsBackdrop" hidden>
+  <div class="modal modal-policy" role="dialog" aria-modal="true" aria-labelledby="termsTitle" id="termsModal" tabindex="-1">
+    <button type="button" class="modal-close" data-close-policy aria-label="Close Terms of Service"><span data-ui="x" data-size="18"></span></button>
+    <span class="modal-eyebrow">Legal</span>
+    <h2 id="termsTitle">Terms of Service</h2>
+    <span class="policy-updated">Last updated: December 24, 2026</span>
+    <div class="policy-body">
+      <p>By accessing or using ReadSpark (the “Service”), you agree to these Terms of Service. If you do not agree, please do not use the Service. ReadSpark is part of the PrintSpark family of printable tools for families.</p>
+
+      <h3>1. The Service</h3>
+      <p>ReadSpark provides digital, printable reading guides for children’s books: 5 age-appropriate questions, 5 vocabulary flashcards, a 5-minute bedtime chat script and a printable 1-page reading sheet. Every guide is a digital product — pages are generated in your browser and ready to print on US Letter or A4. No physical product is shipped.</p>
+
+      <h3>2. Founder Pass — what you get</h3>
+      <p>The Founder Pass is a one-time <strong>$1.99</strong> purchase (early-bird launch price, no subscription). It grants you a lifetime, unlimited license to generate and print template-based ReadSpark guides: all ages (3–4, 5–6, 7–8, 8–9 Grade 3), all four focus tracks (Comprehension, Vocabulary, Empathy, Critical Thinking), unlimited custom child names and book titles, and printable sheets on US Letter and A4, across all current and future template guide features. Live photo OCR + AI generation is a planned paid-backend feature that is not active in this static preview; its availability and terms will be announced at launch.</p>
+
+      <h3>3. Personal and classroom use (non-commercial)</h3>
+      <p>You may print unlimited copies for your own child or family and for the students in your own classroom, as many times as you like. You may not resell, redistribute, share, publish or sublicense the guides, templates or files, or use them for any commercial purpose.</p>
+
+      <h3>4. Payments</h3>
+      <p>When live checkout is open, payments are securely processed by <strong>Creem</strong> as our Merchant of Record (MoR). Creem handles your payment method and applicable taxes, and your purchase is also subject to Creem’s terms and policies. During pre-launch validation mode, no payment is taken and no card details are requested.</p>
+
+      <h3>5. Refunds</h3>
+      <p>Because guides are digital products delivered instantly, all sales are generally final. However, if you have any problem with your purchase — a payment issue, a guide or sheet that will not open or print, or anything that is not working as described — email <a href="mailto:kkrpost87@gmail.com">kkrpost87@gmail.com</a> within 14 days of purchase and we will fix the issue or issue a refund.</p>
+
+      <h3>6. Intellectual property</h3>
+      <p>All ReadSpark guide content, templates, designs and website materials are owned by ReadSpark and are licensed to you, not sold. Your license is subject to these Terms.</p>
+
+      <h3>7. Acceptable use</h3>
+      <p>Do not misuse the Service, interfere with its operation, attempt to copy or reverse engineer the templates for redistribution, or use the Service for unlawful purposes.</p>
+
+      <h3>8. Disclaimer</h3>
+      <p>ReadSpark guides are supplementary educational materials provided “as is”, without warranties of any kind. They are not a substitute for professional teaching, literacy or therapy advice. We aim to keep the Service available and accurate but do not guarantee uninterrupted or error-free operation.</p>
+
+      <h3>9. Limitation of liability</h3>
+      <p>To the fullest extent permitted by law, ReadSpark’s total liability arising from your use of the Service is limited to the amount you paid for the Founder Pass.</p>
+
+      <h3>10. Changes and governing law</h3>
+      <p>We may update these Terms from time to time; the updated version takes effect when posted on this page. These Terms are governed by the laws of the Republic of Korea.</p>
+
+      <h3>11. Contact</h3>
+      <p>Questions about these Terms: <a href="mailto:kkrpost87@gmail.com">kkrpost87@gmail.com</a>.</p>
+    </div>
+    <div class="policy-close-row"><button type="button" class="btn btn-navy" data-close-policy>Close</button></div>
+  </div>
+</div>
+
+<!-- print-only copy of the 1-page reading sheet -->
+<div id="printArea" aria-hidden="true"><div class="sheet-page" id="printSheet"></div></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   Config — paste a Creem checkout URL to switch from demo mode
+   ============================================================ */
+var CHECKOUT_CONFIG = { creemUrl: '' };
+window.CHECKOUT_CONFIG = CHECKOUT_CONFIG;
+
+var COUPON = 'READSPARK-FREE';
+var STORAGE = { leads: 'readspark_leads', lastEmail: 'readspark_last_email', founder: 'readspark_founder' };
+
+var $ = function(id){ return document.getElementById(id); };
+var $$ = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(ch){
+    return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[ch];
+  });
+}
+function clean(s){ return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+function capFirst(s){ s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+
+/* ============================================================
+   Inline line-art icons (24×24)
+   ============================================================ */
+var ICONS = {
+  book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/><path d="M8.5 7.5h7"/>',
+  spark: '<path d="M12 2.8l1.9 5.1 5.1 1.9-5.1 1.9L12 16.8l-1.9-5.1L5 9.8l5.1-1.9z"/><path d="M18.5 15.5l.7 2 2 0.7-2 0.7-0.7 2-0.7-2-2-0.7 2-0.7z"/>',
+  check: '<path d="M5 12.5l4.2 4.2L19 7"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  printer: '<path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="9" rx="2"/><path d="M7 14h10v7H7z"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>',
+  heart: '<path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.7a4.3 4.3 0 0 1 7.5 2.6C19.5 15.9 12 20.5 12 20.5z"/>',
+  chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+  download: '<path d="M12 4v11M7.5 11.5L12 16l4.5-4.5M5 20h14"/>',
+  copy: '<rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>',
+  ticket: '<path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M10 7v10"/>',
+  bolt: '<path d="M13 2L5 13h6l-1 9 8-11h-6z"/>',
+  scissors: '<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 8l11 10M8 16L19 6"/>',
+  users: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5c2.8.3 5 2.6 5 5.5"/>'
+};
+function iconSvg(name, size){
+  var s = size || 16;
+  return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || '') + '</svg>';
+}
+function hydrateIcons(root){
+  $$('[data-ui]', root || document).forEach(function(el){
+    if (el.getAttribute('data-hydrated') === '1') return;
+    el.innerHTML = iconSvg(el.getAttribute('data-ui'), parseInt(el.getAttribute('data-size') || '16', 10));
+    el.setAttribute('data-hydrated', '1');
+  });
+}
+
+/* ============================================================
+   Labels & metadata
+   ============================================================ */
+var PAPER = {
+  letter: { label: 'US Letter', dims: '8.5 × 11 in', page: '8.5in 11in' },
+  a4: { label: 'A4', dims: '210 × 297 mm', page: '210mm 297mm' }
+};
+var AGE = {
+  '3-4': { label: 'Ages 3–4', short: '3–4', levelNote: 'Ages 3–4 · Short, concrete questions — pointing, showing and one-word answers are perfect.' },
+  '5-6': { label: 'Ages 5–6', short: '5–6', levelNote: 'Ages 5–6 · Simple why & how questions, feelings and story order.' },
+  '7-8': { label: 'Ages 7–8', short: '7–8', levelNote: 'Ages 7–8 · Details, predictions and “because” answers with story evidence.' },
+  '8-9': { label: 'Ages 8–9 (Grade 3)', short: '8–9 (G3)', levelNote: 'Ages 8–9 (Grade 3) · Theme, point of view, evidence and opinion with two reasons.' }
+};
+var FOCUS = {
+  comprehension: { label: 'Comprehension' },
+  vocabulary: { label: 'Vocabulary' },
+  empathy: { label: 'Empathy' },
+  critical: { label: 'Critical Thinking' }
+};
+
+/* ============================================================
+   Sample stories — fully authored guides (4 samples)
+   ============================================================ */
+var SAMPLES = [
+  {
+    id: 'bear',
+    label: 'Picture Book',
+    ageTag: 'Ages 3–4',
+    age: '3-4',
+    title: 'The Bear Who Lost a Star',
+    short: 'Friendly bear & a lost star story',
+    snippet: 'One windy night, a little bear named Bo notices that the smallest star has fallen out of the sky. He packs his red lantern and sets off through the whispering forest to help it find its way home.',
+    vocab: [
+      { word: 'wander', pos: 'verb', meaning: 'to walk slowly without a plan', example: 'Bo will wander through the dark forest.' },
+      { word: 'lantern', pos: 'noun', meaning: 'a small light you carry with you', example: 'Bo holds his red lantern high.' },
+      { word: 'twinkle', pos: 'verb', meaning: 'to shine with little flashes of light', example: 'The little star can still twinkle.' },
+      { word: 'whisper', pos: 'verb', meaning: 'to speak in a very soft voice', example: 'The trees whisper in the wind.' },
+      { word: 'brave', pos: 'adjective', meaning: 'doing something even when you feel a little scared', example: 'Bo is brave on his night walk.' }
+    ],
+    questions: {
+      comprehension: [
+        ['Literal', 'What falls out of the sky on the windy night in “{title}”?', 'Pointing to the star in the picture is a perfect answer.'],
+        ['Literal', 'What does Bo pack to light his way through the forest?', 'Look for “the red lantern.”'],
+        ['Inference', 'Bo walks into the dark forest all by himself. How do you think he feels?', 'Naming “scared” and “brave” together is a great answer.'],
+        ['Inference', 'What do you think the little star needs from Bo?', 'Accept any idea — “help getting home” or “a friend” are both right.'],
+        ['Personal Connection', '{NameLead}what is something you would bring on a nighttime adventure?', 'A flashlight, a blanket or a favorite stuffed toy all count.']
+      ],
+      vocabulary: [
+        ['Literal', 'In “{title},” what does Bo carry to light up the dark forest? It starts like this: l-a-n-t-e-r-n.', 'Say the word together: lantern.'],
+        ['Literal', 'What are the trees doing in the forest at night?', 'The trees “whisper” in the wind.'],
+        ['Inference', 'The trees “whisper.” What does that sound like — loud shouting or very soft voices? Show me!', 'Try a tiny whisper voice together.'],
+        ['Inference', 'Bo feels “brave” in the dark. Does brave mean never feeling scared, or doing something even when you are a little scared?', 'Brave means trying even when it feels a little scary — give a nod if they need help.'],
+        ['Personal Connection', '{NameLead}can you say one story word in a tiny sentence? Try “The star goes ___” or “I see a ___.”', 'Celebrate any attempt — twinkle, lantern, brave or whisper.']
+      ],
+      empathy: [
+        ['Literal', 'Who falls out of the sky in “{title}”?', 'Accept a point to the star.'],
+        ['Literal', 'Who goes to help the little star find its way home?', 'Bo, the little bear.'],
+        ['Inference', 'When the star falls into the forest, how do you think the star feels? Show me a face.', 'Try a worried face together and name it: “Maybe the star feels scared.”'],
+        ['Inference', 'Bo carries his lantern all the way into the dark forest. What does that tell you about Bo?', 'Look for “kind,” “helpful” or “brave.”'],
+        ['Personal Connection', '{NameLead}when someone is lost or sad, what is something kind you can do?', 'A hug, a gentle voice or holding a hand are wonderful answers.']
+      ],
+      critical: [
+        ['Literal', 'What is Bo looking for in the dark forest?', 'The smallest star.'],
+        ['Literal', 'What lights Bo’s way as he walks?', 'His red lantern.'],
+        ['Inference', 'Does Bo turn back when the forest gets dark, or does he keep going? Why do you think he keeps going?', 'Accept “because the star needs help” or “because he is brave.”'],
+        ['Inference', 'What might happen to the little star if Bo did not help?', 'Any thoughtful guess counts — it might stay lost or feel lonely.'],
+        ['Personal Connection', '{NameLead}if you were Bo, what would you do next after you found the star? Show me!', 'Act it out together — maybe Bo lifts the star back up to the sky.']
+      ]
+    },
+    chat: [
+      { time: '0:00–0:45', label: 'Cozy up', say: '{NameLead}let’s talk about “{title}” for five minutes. No right or wrong answers — just imagine!', ask: 'Look at the cover. Who do you see, and what do you think they are looking for?', tip: 'Warm, silly answers are welcome — this is play, not a test.' },
+      { time: '0:45–1:45', label: 'Story recall', say: 'Tell me what happened. Who fell out of the sky?', ask: 'What did Bo pack, and where did he go?', tip: 'Let them point to pictures or use one word. Retelling out loud builds memory.' },
+      { time: '1:45–2:45', label: 'Wonder', say: 'The trees whisper in the wind. What do you think they are saying to Bo?', ask: 'Can you say it in a tiny whisper voice?', tip: 'Try the whisper together — it makes the story come alive.' },
+      { time: '2:45–4:00', label: 'Feelings & focus', say: '', ask: '', tip: '' },
+      { time: '4:00–5:00', label: 'Heart-to-heart', say: 'Let’s send the little star a good-night wish. What do you want to tell it?', ask: 'My favorite thing tonight was listening to you.', tip: 'End with a hug — the last minute is about connection, not answers.' }
+    ],
+    chatFocus: {
+      comprehension: { say: 'Bo walks into the dark forest to help the star. Was he a little scared? We can feel scared and brave at the same time!', ask: 'What do you think Bo did first to help the star?', tip: 'Naming two feelings at once helps build emotional vocabulary.' },
+      vocabulary: { say: 'Let’s stretch a story word: “brave.” Say it with me — brave, brave, brave!', ask: 'What is something you do that is brave?', tip: 'Use the word again tomorrow morning: “You were brave at the park.”' },
+      empathy: { say: 'Bo feels brave walking in the dark. Can you show me a brave face?', ask: 'When do you feel brave?', tip: 'Copy their brave face and celebrate it.' },
+      critical: { say: 'Bo carried a lantern so he could see. What would you bring to help the little star?', ask: 'Why would you choose that?', tip: 'There is no wrong answer — praise the reason behind it.' }
+    },
+    sheet: {
+      drawHeading: 'Draw Bo and the Little Star',
+      drawPrompt: 'Draw Bo holding his red lantern with the little star beside him.',
+      writingPrompt: 'My favorite part was...',
+      chatStarter: 'Look at the cover — who do you see, and what do you think they are looking for?'
+    }
+  },
+  {
+    id: 'rabbit',
+    label: 'Classic Read-Aloud',
+    ageTag: 'Ages 5–6',
+    age: '5-6',
+    title: 'Rabbit’s Curious Garden',
+    short: 'Curious rabbit garden adventure',
+    snippet: 'When a curious rabbit named Rosie finds a tiny green sprout beside the garden gate, she decides to discover where it came from. With a watering can and a notebook, she follows a trail of clues past the pumpkins and under the old oak tree.',
+    vocab: [
+      { word: 'curious', pos: 'adjective', meaning: 'wanting to know or learn more', example: 'Rosie is curious about the tiny sprout.' },
+      { word: 'sprout', pos: 'noun', meaning: 'a young plant that has just started to grow', example: 'A tiny green sprout pushed out of the soil.' },
+      { word: 'notebook', pos: 'noun', meaning: 'a small book for writing notes or drawing pictures', example: 'Rosie draws the sprout in her notebook.' },
+      { word: 'trail', pos: 'noun', meaning: 'marks or clues that show where something went', example: 'She followed a trail of footprints.' },
+      { word: 'bloom', pos: 'verb', meaning: 'to open into a flower', example: 'The sunflower will bloom by morning.' }
+    ],
+    questions: {
+      comprehension: [
+        ['Literal', 'What tiny thing does Rosie find beside the garden gate in “{title}”?', 'Look for “a tiny green sprout.”'],
+        ['Literal', 'What two things does Rosie bring to help her explore?', 'A watering can and a notebook.'],
+        ['Inference', 'Rosie follows a “trail of clues.” What clues do you think she notices in the garden?', 'Accept any picture-based guess — footprints, leaves, water drops.'],
+        ['Inference', 'Why do you think the sprout grew right beside the gate?', 'Encourage a guess such as “someone watered it” or “seeds fell from a basket.”'],
+        ['Personal Connection', '{NameLead}if you found a surprise sprout, what would you do to take care of it?', 'Watering it, measuring it or drawing it in a notebook are all great ideas.']
+      ],
+      vocabulary: [
+        ['Literal', 'Which word describes Rosie — a rabbit who always wants to know more?', 'The word is “curious.”'],
+        ['Literal', 'Is Rosie’s tiny plant called a seed, a sprout, or a flower?', 'It is a “sprout” — a young plant just starting to grow.'],
+        ['Inference', 'Rosie writes in her notebook. Why do you think she wants to remember what she sees?', 'Because what she notices matters — notes help her think.'],
+        ['Inference', 'The story says the sunflower will “bloom.” What do you think bloom means?', 'Accept “open into a flower” or “blossom.”'],
+        ['Personal Connection', '{NameLead}which story word would you like to use today — curious, sprout, notebook, trail or bloom? Try it in a sentence.', 'Model one first: “I am curious about the moon.”']
+      ],
+      empathy: [
+        ['Literal', 'Who finds the tiny green sprout in “{title}”?', 'Rosie, the curious rabbit.'],
+        ['Literal', 'What does Rosie carry with her as she explores?', 'A watering can and a notebook.'],
+        ['Inference', 'How does Rosie feel when she finds the sprout? What tells you so?', 'Look for words or pictures showing she is excited and curious.'],
+        ['Inference', 'Rosie follows clues all the way past the pumpkins. What does that show about how she cares for the sprout?', 'She is patient and careful — she really wants to help it grow.'],
+        ['Personal Connection', '{NameLead}if a new friend joined your class today, how would you help them feel welcome?', 'Connect it: like Rosie with the sprout, a little kindness helps someone grow.']
+      ],
+      critical: [
+        ['Literal', 'Where does Rosie search for clues?', 'Past the pumpkins and under the old oak tree.'],
+        ['Literal', 'What tool does Rosie take to water the plant?', 'Her watering can.'],
+        ['Inference', 'Rosie follows the clues herself instead of asking an adult right away. What might she learn by doing it herself?', 'Accept “how to solve a problem,” “to be brave” or “to look closely.”'],
+        ['Inference', 'What would happen to the sprout if Rosie forgot about it?', 'It might dry out or never bloom.'],
+        ['Personal Connection', '{NameLead}what clue would you look for first if a mystery plant appeared in your yard? Why?', 'Praise their reasoning — “Why do you think that would be a clue?”']
+      ]
+    },
+    chat: [
+      { time: '0:00–0:45', label: 'Cozy up', say: '{NameLead}let’s have a garden chat about “{title}” — five minutes, big imaginations.', ask: 'If a tiny sprout appeared by our gate tonight, what would you do first?', tip: 'Start with a “what would you do” question to wake up imagination.' },
+      { time: '0:45–1:45', label: 'Story recall', say: 'Tell me the story in your own words. Who is Rosie, and what did she find?', ask: 'What was the first clue she followed?', tip: 'Let them use the pictures for support.' },
+      { time: '1:45–2:45', label: 'Wonder', say: 'Rosie brought a watering can and a notebook. Why do you think she packed each one?', ask: 'What would you pack for a garden adventure?', tip: 'Connect each tool to a purpose: water helps it grow, notes help her remember.' },
+      { time: '2:45–4:00', label: 'Feelings & focus', say: '', ask: '', tip: '' },
+      { time: '4:00–5:00', label: 'Heart-to-heart', say: 'Before bed, tell me one thing you are curious about for tomorrow. Our “wonder of the night”!', ask: 'I’ll go first: I’m curious about what grows in our garden this spring.', tip: 'Write their “wonder” down and look it up together tomorrow.' }
+    ],
+    chatFocus: {
+      comprehension: { say: 'What was Rosie’s big question at the start of “{title}”? Did she find the answer?', ask: 'What is the big idea of the story?', tip: 'Big idea: being curious and careful helps living things grow.' },
+      vocabulary: { say: 'Let’s play with the word “sprout.” Say: “The seed began to sprout.”', ask: 'What other things sprout — ideas, friendships, plants?', tip: 'Try using “sprout” at breakfast tomorrow.' },
+      empathy: { say: 'When Rosie sees the little sprout, how do you think she feels?', ask: 'Have you ever felt that way about something small and special?', tip: 'Share your own story too — modeling feelings makes it safe for them.' },
+      critical: { say: 'Rosie follows the clues past the pumpkins and under the old oak tree. What should she do next to solve the mystery?', ask: 'Why do you think that would work?', tip: 'Praise the plan and the reason behind it.' }
+    },
+    sheet: {
+      drawHeading: 'Draw What Grows from the Sprout',
+      drawPrompt: 'Draw what you think grew from Rosie’s tiny sprout.',
+      writingPrompt: 'I am curious about...',
+      chatStarter: 'If a tiny sprout appeared by our gate tonight, what would you do first?'
+    }
+  },
+  {
+    id: 'treehouse',
+    label: 'Early Chapter',
+    ageTag: 'Ages 7–8',
+    age: '7-8',
+    title: 'The Secret Treehouse',
+    short: 'Secret treehouse dinosaur discovery',
+    snippet: 'Best friends Mina and Theo build a treehouse in the old oak and find a strange stone door hidden behind the vines. When it swings open, a trail of tiny three-toed footprints leads them to a living garden where dinosaurs still roam.',
+    vocab: [
+      { word: 'hidden', pos: 'adjective', meaning: 'kept out of sight so it is hard to find', example: 'A strange door was hidden behind the vines.' },
+      { word: 'vines', pos: 'noun', meaning: 'long climbing plants', example: 'The vines covered the old stone door.' },
+      { word: 'footprint', pos: 'noun', meaning: 'a mark left by a foot', example: 'Tiny three-toed footprints led past the tree.' },
+      { word: 'roam', pos: 'verb', meaning: 'to move around freely over a large area', example: 'Gentle dinosaurs roam the hidden garden.' },
+      { word: 'ancient', pos: 'adjective', meaning: 'very, very old', example: 'The door looked ancient and carved.' }
+    ],
+    questions: {
+      comprehension: [
+        ['Literal', 'What do Mina and Theo build in the old oak tree in “{title}”?', 'A treehouse.'],
+        ['Literal', 'What do they find hidden behind the vines?', 'A strange stone door.'],
+        ['Inference', 'Why do you think the stone door was hidden behind the vines? What might that tell you about the garden?', 'Maybe someone wanted to keep it a secret — or it has been forgotten for a long time.'],
+        ['Inference', 'Tiny three-toed footprints lead into the garden. What do those footprints suggest about who is inside?', 'Something that walks on three toes lives there — maybe a dinosaur.'],
+        ['Personal Connection', '{NameLead}if you discovered a secret garden behind your treehouse, what would you want to see first?', 'Encourage a specific detail — a voice, a shape, a sound in the leaves.']
+      ],
+      vocabulary: [
+        ['Literal', 'Which word means “out of sight, hard to find” — hidden, ancient, or roam?', 'The word is “hidden.”'],
+        ['Literal', 'What covered the stone door in “{title}”?', 'Vines — long climbing plants.'],
+        ['Inference', 'The story says dinosaurs “roam” the garden. What does roam mean, and how is it different from standing still?', 'Roam means to move around freely over a wide area.'],
+        ['Inference', 'The door looks “ancient.” What clues make something look ancient?', 'Accept answers like cracked, covered in vines, carved with symbols.'],
+        ['Personal Connection', '{NameLead}use two of the words hidden, vines, footprint, roam or ancient in one sentence about your own secret place.', 'Model one: “I found a hidden trail behind my house.”']
+      ],
+      empathy: [
+        ['Literal', 'Who are the two friends in “{title}”?', 'Mina and Theo.'],
+        ['Literal', 'What do they see when the stone door swings open?', 'A living garden where dinosaurs still roam.'],
+        ['Inference', 'Mina and Theo open a strange door together. How do you think they feel when they see the dinosaurs?', 'They might feel excited, amazed and a little nervous all at once.'],
+        ['Inference', 'Why do you think the friends stay together in the garden? How does that help them?', 'Friends help each other feel braver and notice more.'],
+        ['Personal Connection', '{NameLead}tell me about a time a friend helped you feel brave somewhere new.', 'Listen for the feeling, not just the event.']
+      ],
+      critical: [
+        ['Literal', 'What clue leads the friends through the secret garden?', 'A trail of tiny three-toed footprints.'],
+        ['Literal', 'How many toes does each footprint have?', 'Three.'],
+        ['Inference', 'Why do you think the friends follow the footprints instead of going home?', 'They are curious and want to know what made them — but they should stay careful.'],
+        ['Inference', 'What might go wrong if they do not pay attention to the clues in the garden?', 'They could get lost or scare the animals.'],
+        ['Personal Connection', '{NameLead}if you found a secret door, would you open it or tell an adult first? Why?', 'Both answers can be right — the important part is their reasoning.']
+      ]
+    },
+    chat: [
+      { time: '0:00–0:45', label: 'Cozy up', say: '{NameLead}let’s talk about “{title}” for five minutes — just you and me.', ask: 'If you could build a treehouse in any tree, what would it look like?', tip: 'Let their imagination run — the wilder, the better.' },
+      { time: '0:45–1:45', label: 'Story recall', say: 'Tell me what Mina and Theo found behind the vines.', ask: 'What was the first clue that something surprising was inside?', tip: 'Prompt for sequence words: first, then, finally.' },
+      { time: '1:45–2:45', label: 'Wonder', say: 'The footprints have three toes. What do you picture when you hear “three-toed footprints”?', ask: 'What would you do when the stone door opened?', tip: 'Ask them to describe the picture in their mind in two details.' },
+      { time: '2:45–4:00', label: 'Feelings & focus', say: '', ask: '', tip: '' },
+      { time: '4:00–5:00', label: 'Heart-to-heart', say: 'Last one: if you could go back to the secret garden tomorrow, what would you bring with you?', ask: 'My favorite part of our talk was your idea about ___.', tip: 'Fill in the blank with something specific they said.' }
+    ],
+    chatFocus: {
+      comprehension: { say: 'What was the biggest surprise in “{title}”? Why was it a surprise?', ask: 'What happened at the beginning, and how did that lead to the surprise?', tip: 'Look for cause and effect: clues → door → secret garden.' },
+      vocabulary: { say: 'Which word was the most fun to say — vines, ancient, roam or footprints? Let’s use it in a new sentence.', ask: 'Can you make a sentence that shows the word’s meaning?', tip: '“Ancient” is great for talking about old trees or buildings.' },
+      empathy: { say: 'Mina and Theo might feel excited and a little scared at the same time.', ask: 'What would you say to them before they step inside?', tip: 'Practice a brave, kind message out loud.' },
+      critical: { say: 'Was opening the door a good idea? Give me one reason for yes and one for no.', ask: 'What would you have done differently?', tip: 'This is great practice at seeing both sides of a choice.' }
+    },
+    sheet: {
+      drawHeading: 'Draw What’s Behind the Secret Door',
+      drawPrompt: 'Draw what you would find behind the hidden stone door.',
+      writingPrompt: 'If I found a hidden door, I would...',
+      chatStarter: 'If you could build a treehouse in any tree, what would it look like?'
+    }
+  },
+  {
+    id: 'inventor',
+    label: 'Grade 3 Novel',
+    ageTag: 'Ages 8–9',
+    age: '8-9',
+    title: 'The Brave Inventor',
+    short: 'Brave inventor & ocean rescue',
+    snippet: 'When a sudden storm traps three fishing boats near the reef, twelve-year-old inventor Ava tests her homemade rescue submarine for the first time. With a pocket full of spare screws and her robot dog Bolt, she dives into the dark water to prove that small ideas can save big problems.',
+    vocab: [
+      { word: 'inventor', pos: 'noun', meaning: 'a person who creates new machines or designs', example: 'Ava is a young inventor with a notebook full of ideas.' },
+      { word: 'rescue', pos: 'noun', meaning: 'helping someone out of danger', example: 'Ava plans a rescue before the tide rises.' },
+      { word: 'submarine', pos: 'noun', meaning: 'a boat that can travel underwater', example: 'Her submarine has a glass bubble for a window.' },
+      { word: 'current', pos: 'noun', meaning: 'a steady flow of water or air', example: 'The strong current pushed the submarine off course.' },
+      { word: 'resourceful', pos: 'adjective', meaning: 'good at finding clever ways to solve problems', example: 'Ava is resourceful when one of her screws goes missing.' }
+    ],
+    questions: {
+      comprehension: [
+        ['Literal', 'What is the emergency in “{title},” and who is in danger?', 'A sudden storm traps three fishing boats near the reef.'],
+        ['Literal', 'What invention does Ava use for the rescue, and what two things does she bring?', 'Her homemade rescue submarine, a pocket of spare screws and her robot dog Bolt.'],
+        ['Inference', 'Why is testing the submarine for the first time during a storm such a risk for Ava?', 'It has never been tried in real water, and the storm makes the current strong and dangerous.'],
+        ['Inference', 'What does the author mean by “small ideas can save big problems”? How does the story show this?', 'Ava’s homemade submarine and spare screws — small things — are enough to rescue three boats.'],
+        ['Personal Connection', '{NameLead}describe a time a small idea helped you solve a big problem. What did you learn about yourself?', 'Listen for the lesson they took away, not just the event.']
+      ],
+      vocabulary: [
+        ['Literal', 'In “{title},” which word means a boat that travels underwater?', 'Submarine.'],
+        ['Literal', 'What word does the author use for the steady flow of water that pushes Ava’s submarine?', 'Current.'],
+        ['Inference', 'The story calls Ava “resourceful.” Which action in the story best supports that description?', 'She packs spare screws and invents a fix — she uses what she has cleverly.'],
+        ['Inference', 'The author calls the submarine “homemade.” Why choose that word instead of “new” or “simple”?', '“Homemade” shows it was built by Ava herself — creative and personal.'],
+        ['Personal Connection', '{NameLead}choose two of the words inventor, rescue, submarine, current or resourceful and use them in a sentence about a problem you would like to solve.', 'Challenge them to use both words in one sentence.']
+      ],
+      empathy: [
+        ['Literal', 'Who is trapped near the reef in “{title}”?', 'Three fishing boats.'],
+        ['Literal', 'Who goes with Ava in the submarine?', 'Bolt, her robot dog.'],
+        ['Inference', 'How might the fishing families feel as the storm comes in? How might Ava feel about helping them?', 'The families likely feel worried; Ava feels determined to help but maybe nervous.'],
+        ['Inference', 'Ava tests the submarine for the first time. What might she be afraid of, and what pushes her to go anyway?', 'She might fear it will fail; knowing people are in danger pushes her to try.'],
+        ['Personal Connection', '{NameLead}when a friend is in trouble, what is something you would do to help? Where would you draw the line?', 'Explore safety and courage together — risking time and effort is different from risking your safety.']
+      ],
+      critical: [
+        ['Literal', 'Where are the fishing boats trapped?', 'Near the reef.'],
+        ['Literal', 'What does Ava use to fix problems during the rescue?', 'Spare screws from her pocket.'],
+        ['Inference', 'Why do you think Ava goes with only Bolt instead of waiting for adults?', 'There is no time, and she knows her submarine best — but waiting could also be safer.'],
+        ['Inference', 'Was it wise or reckless for Ava to test an untested submarine in a storm? Support your view with evidence from the story.', 'Excellent answers mention both her preparation and the danger.'],
+        ['Personal Connection', '{NameLead}if you were Ava’s friend, what advice would you give her before she dives? Give two reasons.', 'Push for two reasons — this builds evidence-based thinking.']
+      ]
+    },
+    chat: [
+      { time: '0:00–0:45', label: 'Cozy up', say: '{NameLead}let’s talk about “{title}” for five minutes — you’re the expert tonight.', ask: 'If you could invent one machine to solve a problem, what would it do?', tip: 'Let them describe their invention in details.' },
+      { time: '0:45–1:45', label: 'Story recall', say: 'Summarize the story in three sentences: what is the problem, what does Ava try, and how does it go?', ask: 'Which detail shows how urgent the rescue is?', tip: 'Three sentences is the goal — help them compress, not just retell everything.' },
+      { time: '1:45–2:45', label: 'Wonder', say: 'Ava is twelve and takes a huge risk. What makes her brave instead of just reckless — or is it both?', ask: 'What evidence from the story backs you up?', tip: 'Praise a claim that comes with a “because.”' },
+      { time: '2:45–4:00', label: 'Feelings & focus', say: '', ask: '', tip: '' },
+      { time: '4:00–5:00', label: 'Heart-to-heart', say: 'One last question: what is one small idea you could try tomorrow to help someone?', ask: 'I’ll go first: I’m going to ___.', tip: 'Make a tiny plan together — small ideas count.' }
+    ],
+    chatFocus: {
+      comprehension: { say: 'What is the main message of “{title}”? Which part of the story shows it best?', ask: 'How does the author want you to feel at the end?', tip: 'Main message: small ideas and persistence can solve big problems.' },
+      vocabulary: { say: 'Let’s unpack the word “resourceful.” Describe a resourceful person you know and one thing they do.', ask: 'How is being resourceful different from just being lucky?', tip: 'Resourceful = finding clever ways with what you have.' },
+      empathy: { say: 'Put yourself in the fishing families’ shoes. What would you want to say to Ava after the rescue?', ask: 'Why would you say that?', tip: 'Help them find words of gratitude, not just relief.' },
+      critical: { say: 'Evaluate Ava’s decision to dive during a storm. What was a safer alternative, and why might her choice still be understandable?', ask: 'Which choice would you defend, and what evidence would you cite?', tip: 'Model a two-sided answer: safer alternative vs. urgency.' }
+    },
+    sheet: {
+      drawHeading: 'Sketch Ava’s Rescue Submarine',
+      drawPrompt: 'Sketch Ava’s submarine with Bolt riding along.',
+      writingPrompt: 'A small idea that could help my family or class is...',
+      chatStarter: 'If you could invent one machine to solve a problem, what would it do?'
+    }
+  }
+];
+
+/* ============================================================
+   Topic bank for custom titles (keyword matched)
+   ============================================================ */
+var TOPICS = [
+  {
+    key: 'dinoTreehouse', re: /dinosaur|dino|t-?rex|fossil|prehistoric|treehouse/i,
+    character: 'the two friends', place: 'the secret garden behind the treehouse', object: 'the stone door',
+    when: 'when the secret door swings open', drawPrompt: 'Draw what you would find behind the secret door.',
+    vocabEasy: [
+      { word: 'secret', pos: 'adjective', meaning: 'kept hidden from other people', example: 'The treehouse held a secret door.' },
+      { word: 'tiny', pos: 'adjective', meaning: 'very small', example: 'Tiny footprints crossed the garden.' },
+      { word: 'friend', pos: 'noun', meaning: 'someone you like and trust', example: 'The two friends explored together.' },
+      { word: 'garden', pos: 'noun', meaning: 'a place where plants grow', example: 'A wild garden waited behind the door.' },
+      { word: 'brave', pos: 'adjective', meaning: 'doing what is right even when you feel nervous', example: 'The brave friends stepped through the door.' }
+    ],
+    vocabStretch: [
+      { word: 'hidden', pos: 'adjective', meaning: 'kept out of sight so it is hard to find', example: 'A strange door was hidden behind the vines.' },
+      { word: 'vines', pos: 'noun', meaning: 'long climbing plants', example: 'The vines covered the old stone door.' },
+      { word: 'footprint', pos: 'noun', meaning: 'a mark left by a foot', example: 'Tiny three-toed footprints led past the tree.' },
+      { word: 'roam', pos: 'verb', meaning: 'to move around freely over a large area', example: 'Gentle dinosaurs roam the hidden garden.' },
+      { word: 'ancient', pos: 'adjective', meaning: 'very, very old', example: 'The door looked ancient and carved.' }
+    ]
+  },
+  {
+    key: 'inventorOcean', re: /inventor|invent|submarine|rescue|reef|robot|contraption/i,
+    character: 'the brave inventor', place: 'the reef during the storm', object: 'the homemade submarine',
+    when: 'when the storm traps the boats', drawPrompt: 'Sketch the rescue submarine and its brave inventor.',
+    vocabEasy: [
+      { word: 'boat', pos: 'noun', meaning: 'a small vehicle that floats on water', example: 'Three fishing boats were caught in the storm.' },
+      { word: 'help', pos: 'verb', meaning: 'to make things easier for someone', example: 'The inventor wanted to help the fishing boats.' },
+      { word: 'water', pos: 'noun', meaning: 'the liquid in oceans, lakes and rivers', example: 'Cold water splashed the window.' },
+      { word: 'brave', pos: 'adjective', meaning: 'willing to face something scary', example: 'The brave inventor climbed inside.' },
+      { word: 'dog', pos: 'noun', meaning: 'a furry pet that barks', example: 'Bolt is a clever robot dog.' }
+    ],
+    vocabStretch: [
+      { word: 'inventor', pos: 'noun', meaning: 'a person who creates new machines or designs', example: 'The young inventor checked every button twice.' },
+      { word: 'rescue', pos: 'noun', meaning: 'helping someone out of danger', example: 'The rescue began before the tide rose.' },
+      { word: 'submarine', pos: 'noun', meaning: 'a boat that can travel underwater', example: 'The submarine had a glass bubble for a window.' },
+      { word: 'current', pos: 'noun', meaning: 'a steady flow of water or air', example: 'A strong current pushed the submarine off course.' },
+      { word: 'resourceful', pos: 'adjective', meaning: 'good at finding clever ways to solve problems', example: 'She was resourceful when a screw went missing.' }
+    ]
+  },
+  {
+    key: 'bearStar', re: /\bbear\b/i,
+    character: 'the little bear', place: 'the whispering forest at night', object: 'the red lantern',
+    when: 'when the smallest star falls out of the sky', drawPrompt: 'Draw the little bear with a lantern and the lost star.',
+    vocabEasy: [
+      { word: 'wander', pos: 'verb', meaning: 'to walk slowly without a plan', example: 'The little bear will wander through the dark forest.' },
+      { word: 'lantern', pos: 'noun', meaning: 'a small light you carry with you', example: 'He holds his red lantern high.' },
+      { word: 'twinkle', pos: 'verb', meaning: 'to shine with little flashes of light', example: 'The smallest star can still twinkle.' },
+      { word: 'whisper', pos: 'verb', meaning: 'to speak in a very soft voice', example: 'The trees whisper in the wind.' },
+      { word: 'brave', pos: 'adjective', meaning: 'doing something even when you feel a little scared', example: 'The little bear is brave on his night walk.' }
+    ],
+    vocabStretch: [
+      { word: 'courageous', pos: 'adjective', meaning: 'brave enough to do hard or scary things', example: 'The courageous bear stepped into the dark forest.' },
+      { word: 'illuminate', pos: 'verb', meaning: 'to light something up', example: 'A few fireflies illuminate the path.' },
+      { word: 'rustle', pos: 'verb', meaning: 'to make a soft, crackling sound', example: 'The leaves rustle in the night wind.' },
+      { word: 'constellation', pos: 'noun', meaning: 'a group of stars that forms a pattern', example: 'The lost star wanted to find its constellation.' },
+      { word: 'resolve', pos: 'noun', meaning: 'firm determination to do something', example: 'His resolve grew with every step.' }
+    ]
+  },
+  {
+    key: 'rabbitGarden', re: /rabbit|bunny|garden|sprout|seedling|bloom/i,
+    character: 'the curious rabbit', place: 'the garden', object: 'the watering can',
+    when: 'when she finds the tiny sprout', drawPrompt: 'Draw what grew from the tiny sprout.',
+    vocabEasy: [
+      { word: 'curious', pos: 'adjective', meaning: 'wanting to know or learn more', example: 'The rabbit is curious about the tiny sprout.' },
+      { word: 'sprout', pos: 'noun', meaning: 'a young plant that has just started to grow', example: 'A tiny green sprout pushed out of the soil.' },
+      { word: 'notebook', pos: 'noun', meaning: 'a small book for writing notes or drawing pictures', example: 'She draws the sprout in her notebook.' },
+      { word: 'trail', pos: 'noun', meaning: 'marks or clues that show where something went', example: 'She followed a trail of footprints.' },
+      { word: 'bloom', pos: 'verb', meaning: 'to open into a flower', example: 'The sunflower will bloom by morning.' }
+    ],
+    vocabStretch: [
+      { word: 'cultivate', pos: 'verb', meaning: 'to help plants grow and care for them', example: 'She learns to cultivate her tiny sprout.' },
+      { word: 'investigate', pos: 'verb', meaning: 'to look closely for facts and clues', example: 'She investigates the garden one clue at a time.' },
+      { word: 'peculiar', pos: 'adjective', meaning: 'odd or unusual in an interesting way', example: 'A peculiar leaf was hiding under the pumpkins.' },
+      { word: 'flourish', pos: 'verb', meaning: 'to grow well and become healthy', example: 'The little plant began to flourish.' },
+      { word: 'specimen', pos: 'noun', meaning: 'a small sample kept for study', example: 'She pressed a leaf as her first specimen.' }
+    ]
+  },
+  {
+    key: 'space', re: /space|planet|rocket|astronaut|galaxy|alien|moon|star/i,
+    character: 'the young astronaut', place: 'outer space', object: 'the little rocket',
+    when: 'when the rocket lands on a strange planet', drawPrompt: 'Draw the rocket flying past a bright planet.',
+    vocabEasy: [
+      { word: 'rocket', pos: 'noun', meaning: 'a machine that flies into space', example: 'The rocket blasted off at sunset.' },
+      { word: 'moon', pos: 'noun', meaning: 'the bright round rock that circles Earth', example: 'The moon glowed outside the window.' },
+      { word: 'star', pos: 'noun', meaning: 'a bright light far out in space', example: 'One star seemed to wink at them.' },
+      { word: 'fly', pos: 'verb', meaning: 'to move through the air', example: 'They fly past the clouds.' },
+      { word: 'home', pos: 'noun', meaning: 'the place where you belong', example: 'The astronaut wanted to go home.' }
+    ],
+    vocabStretch: [
+      { word: 'orbit', pos: 'noun', meaning: 'the curved path an object takes around a planet or star', example: 'The satellite stayed in orbit.' },
+      { word: 'gravity', pos: 'noun', meaning: 'the force that pulls things toward the ground', example: 'Gravity felt weaker on the small planet.' },
+      { word: 'galaxy', pos: 'noun', meaning: 'a huge group of stars and planets', example: 'Their ship crossed a distant galaxy.' },
+      { word: 'astronaut', pos: 'noun', meaning: 'a person trained to travel in space', example: 'The astronaut checked the fuel gauge twice.' },
+      { word: 'launch', pos: 'verb', meaning: 'to send something up into the air or space', example: 'They launch the rocket at dawn.' }
+    ]
+  },
+  {
+    key: 'animals', re: /\b(animal|animals|dog|dogs|cat|cats|fox|foxes|owl|owls|lion|lions|elephant|elephants|mouse|mice|frog|frogs|turtle|turtles|bird|birds|puppy|kitten|whale|whales)\b/i,
+    character: 'the main animal character', place: 'the animal’s home', object: 'the special thing in the story',
+    when: 'when a friend needs help', drawPrompt: 'Draw the main animal character in its home.',
+    vocabEasy: [
+      { word: 'fluffy', pos: 'adjective', meaning: 'soft and covered in fur or feathers', example: 'The fluffy kitten curled up to sleep.' },
+      { word: 'paw', pos: 'noun', meaning: 'an animal’s foot', example: 'The puppy left a muddy paw print.' },
+      { word: 'nest', pos: 'noun', meaning: 'a cozy home a bird builds', example: 'Two robins sang beside their nest.' },
+      { word: 'kind', pos: 'adjective', meaning: 'caring and gentle', example: 'The kind duckling shared its bread.' },
+      { word: 'hide', pos: 'verb', meaning: 'to go somewhere out of sight', example: 'The rabbit likes to hide under the bush.' }
+    ],
+    vocabStretch: [
+      { word: 'habitat', pos: 'noun', meaning: 'the natural home of an animal or plant', example: 'The pond is a safe habitat for frogs.' },
+      { word: 'prowl', pos: 'verb', meaning: 'to move quietly while hunting', example: 'The fox began to prowl along the fence.' },
+      { word: 'shelter', pos: 'noun', meaning: 'something that protects from weather or danger', example: 'The hollow tree gave the owl shelter.' },
+      { word: 'herd', pos: 'noun', meaning: 'a group of animals that live or move together', example: 'A herd of deer crossed the meadow.' },
+      { word: 'instinct', pos: 'noun', meaning: 'a natural feeling that tells an animal what to do', example: 'The sea turtle followed instinct to the water.' }
+    ]
+  },
+  {
+    key: 'friendship', re: /friend|kindness|share|together|team|classmate|apolog/i,
+    character: 'the main character', place: 'school or home', object: 'the shared toy or note',
+    when: 'when a friend feels left out', drawPrompt: 'Draw the friends sharing or helping each other.',
+    vocabEasy: [
+      { word: 'share', pos: 'verb', meaning: 'to let someone use or have part of something', example: 'Lily and Sam share their crayons.' },
+      { word: 'help', pos: 'verb', meaning: 'to do something kind for someone who needs it', example: 'I help my friend carry her bag.' },
+      { word: 'listen', pos: 'verb', meaning: 'to pay attention when someone talks', example: 'Good friends listen to each other.' },
+      { word: 'funny', pos: 'adjective', meaning: 'making people laugh', example: 'He told a funny joke at lunch.' },
+      { word: 'friend', pos: 'noun', meaning: 'someone you enjoy spending time with', example: 'A true friend is kind and honest.' }
+    ],
+    vocabStretch: [
+      { word: 'kindness', pos: 'noun', meaning: 'the quality of being caring and generous', example: 'One act of kindness changed his whole day.' },
+      { word: 'apologize', pos: 'verb', meaning: 'to say sorry for a mistake', example: 'She decided to apologize before the bell rang.' },
+      { word: 'patience', pos: 'noun', meaning: 'the ability to wait calmly', example: 'Learning takes patience.' },
+      { word: 'encourage', pos: 'verb', meaning: 'to give someone hope and confidence', example: 'Good teammates encourage each other.' },
+      { word: 'trust', pos: 'noun', meaning: 'believing that someone is honest and reliable', example: 'Trust grows when friends keep promises.' }
+    ]
+  },
+  {
+    key: 'natureWeather', re: /rain|snow|storm|wind|sunny|cloud|weather|rainbow|tree|forest|mountain|river|leaf|leaves|flower|nature/i,
+    character: 'the main character', place: 'the outdoors', object: 'the book’s natural wonder',
+    when: 'when the weather changes', drawPrompt: 'Draw a scene from the story’s outdoor world.',
+    vocabEasy: [
+      { word: 'rainy', pos: 'adjective', meaning: 'having a lot of rain', example: 'The rainy afternoon kept them indoors.' },
+      { word: 'windy', pos: 'adjective', meaning: 'having a lot of wind', example: 'Windy weather bent the tall grass.' },
+      { word: 'seed', pos: 'noun', meaning: 'the tiny part of a plant that grows', example: 'She planted a seed in the cup.' },
+      { word: 'tree', pos: 'noun', meaning: 'a tall plant with a trunk and branches', example: 'A big oak tree shaded the yard.' },
+      { word: 'leaf', pos: 'noun', meaning: 'a flat green part that grows on a plant', example: 'A yellow leaf floated down.' }
+    ],
+    vocabStretch: [
+      { word: 'drizzle', pos: 'noun', meaning: 'light rain made of tiny drops', example: 'A soft drizzle tapped on the roof.' },
+      { word: 'gust', pos: 'noun', meaning: 'a sudden strong burst of wind', example: 'A gust lifted the leaves into the air.' },
+      { word: 'drought', pos: 'noun', meaning: 'a long time with little or no rain', example: 'The garden grew thirsty during the drought.' },
+      { word: 'blossom', pos: 'verb', meaning: 'to produce flowers', example: 'The apple trees blossom in spring.' },
+      { word: 'shelter', pos: 'noun', meaning: 'a place that protects you from weather', example: 'They found shelter under the old porch.' }
+    ]
+  },
+  {
+    key: 'generic', re: /$^/,
+    character: 'the main character', place: 'the story’s setting', object: 'the important object in the story',
+    when: 'at the start of the story', drawPrompt: '',
+    vocabEasy: [], vocabStretch: []
+  }
+];
+
+var VOCAB_BY_AGE = {
+  '3-4': [
+    { word: 'giggle', pos: 'verb', meaning: 'to laugh in a silly, happy way', example: 'The silly puppy made everyone giggle.' },
+    { word: 'gentle', pos: 'adjective', meaning: 'soft and careful', example: 'Be gentle when you hold the little chick.' },
+    { word: 'brave', pos: 'adjective', meaning: 'doing something even when you feel a little scared', example: 'She felt brave on the first day.' },
+    { word: 'sleepy', pos: 'adjective', meaning: 'ready to go to sleep', example: 'The sleepy bear yawned and stretched.' },
+    { word: 'hug', pos: 'noun', meaning: 'holding someone close with your arms', example: 'A warm hug made everything better.' }
+  ],
+  '5-6': [
+    { word: 'curious', pos: 'adjective', meaning: 'wanting to know or learn more', example: 'The curious child asked a hundred questions.' },
+    { word: 'discover', pos: 'verb', meaning: 'to find something for the first time', example: 'We discover new things when we explore.' },
+    { word: 'journey', pos: 'noun', meaning: 'a trip from one place to another', example: 'Their journey took all day.' },
+    { word: 'wonder', pos: 'verb', meaning: 'to think about something with curiosity', example: 'I wonder what is inside the box.' },
+    { word: 'gentle', pos: 'adjective', meaning: 'soft and careful', example: 'A gentle breeze moved the leaves.' }
+  ],
+  '7-8': [
+    { word: 'peculiar', pos: 'adjective', meaning: 'odd or unusual in an interesting way', example: 'A peculiar sound came from the attic.' },
+    { word: 'clambered', pos: 'verb', meaning: 'climbed awkwardly using hands and feet', example: 'They clambered over the rocky wall.' },
+    { word: 'enormous', pos: 'adjective', meaning: 'very, very large', example: 'An enormous shadow fell across the path.' },
+    { word: 'hesitate', pos: 'verb', meaning: 'to pause before doing something because of doubt', example: 'Do not hesitate to ask for help.' },
+    { word: 'grateful', pos: 'adjective', meaning: 'feeling thankful', example: 'She was grateful for her friend’s help.' }
+  ],
+  '8-9': [
+    { word: 'determined', pos: 'adjective', meaning: 'deciding firmly to do something despite difficulty', example: 'He was determined to finish the race.' },
+    { word: 'obstacle', pos: 'noun', meaning: 'something that blocks your way or makes a goal harder', example: 'The broken bridge was a serious obstacle.' },
+    { word: 'resourceful', pos: 'adjective', meaning: 'good at finding clever ways to solve problems', example: 'She was resourceful with only a rope and a flashlight.' },
+    { word: 'admirable', pos: 'adjective', meaning: 'deserving respect and approval', example: 'Her decision to speak up was admirable.' },
+    { word: 'consequence', pos: 'noun', meaning: 'a result that follows an action', example: 'Every choice has a consequence.' }
+  ]
+};
+
+var AGE_TIPS = {
+  '3-4': { lit1: 'Pointing, signing or a one-word answer is perfect at this age.', lit2: 'Let them flip to the picture that shows the answer.', inf: 'Give 5 seconds of quiet think time, then offer two feeling choices.', focus: 'Keep it playful — act it out, point, or draw the answer.', personal: 'No wrong answers — celebrate every try.' },
+  '5-6': { lit1: 'Prompt for one story detail, then praise the effort.', lit2: 'Help them use story-order words: first, next, then.', inf: 'Ask “What in the picture tells you that?” to build evidence skills.', focus: 'Let them think aloud — model one idea first if they get stuck.', personal: 'Connect their answer to their own life to make it stick.' },
+  '7-8': { lit1: 'Look for two details, not just one.', lit2: 'Ask them to name the problem in their own words.', inf: 'Follow up with “What makes you think so?”', focus: 'Push for a “because” — reasoning matters more than the right answer.', personal: 'Listen for a specific memory or example.' },
+  '8-9': { lit1: 'Encourage them to mention the setting and the character’s traits.', lit2: 'Ask for evidence from two different parts of the story.', inf: 'Challenge them to quote or paraphrase a specific moment.', focus: 'Ask them to defend their idea with two pieces of evidence.', personal: 'Invite a real-life connection and a reason behind it.' }
+};
+
+/* ============================================================
+   State
+   ============================================================ */
+var state = {
+  sampleId: SAMPLES[0].id,
+  title: SAMPLES[0].title,
+  snippet: SAMPLES[0].snippet,
+  childName: 'Maya',
+  age: SAMPLES[0].age,
+  focus: 'comprehension',
+  paper: 'letter'
+};
+var currentGuide = null;
+var sheetDirty = true;
+
+/* ============================================================
+   Text helpers
+   ============================================================ */
+function tokens(str, ctx){
+  var name = clean(ctx && ctx.name);
+  var out = String(str == null ? '' : str)
+    .replace(/\{title\}/g, (ctx && ctx.title) || 'this book')
+    .replace(/\{NameLead\}/g, name ? name + ', ' : '')
+    .replace(/\{Name\}/g, name || 'friend');
+  /* capitalize sentence starts (handles an empty {NameLead} at the start) */
+  return out.replace(/(^|[.!?]\s+|\n)([a-z])/g, function(m, pre, ch){ return pre + ch.toUpperCase(); });
+}
+function getSample(id){
+  for (var i = 0; i < SAMPLES.length; i++) if (SAMPLES[i].id === id) return SAMPLES[i];
+  return null;
+}
+function detectTopic(text){
+  var t = String(text || '');
+  for (var i = 0; i < TOPICS.length; i++){
+    if (TOPICS[i].key !== 'generic' && TOPICS[i].re.test(t)) return TOPICS[i];
+  }
+  return TOPICS[TOPICS.length - 1];
+}
+function splitSentences(s){
+  var text = clean(s);
+  if (!text) return [];
+  var parts = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [text];
+  return parts.map(function(p){ return p.trim(); }).filter(Boolean);
+}
+function clip(s, n){
+  s = clean(s);
+  if (s.length <= n) return s;
+  var cut = s.slice(0, n);
+  var sp = cut.lastIndexOf(' ');
+  if (sp > n * 0.6) cut = cut.slice(0, sp);
+  return cut.replace(/[.,;:!?]+$/, '') + '…';
+}
+
+/* ============================================================
+   Guide builders
+   ============================================================ */
+var SAMPLE_WRITING = {
+  bear: {
+    comprehension: 'My favorite part was...',
+    vocabulary: 'My new word is ___ . I can say it:...',
+    empathy: 'When the little star felt lost, I would...',
+    critical: 'If I were Bo, I would...'
+  },
+  rabbit: {
+    comprehension: 'I am curious about...',
+    vocabulary: 'My new word is ___ . It means...',
+    empathy: 'If I were Rosie, I would feel...',
+    critical: 'I think the sprout grew because...'
+  },
+  treehouse: {
+    comprehension: 'If I found a hidden door, I would...',
+    vocabulary: 'My vivid word from “{title}” is ___ . It means...',
+    empathy: 'If I were Mina or Theo, I would feel...',
+    critical: 'I predict the footprints belong to ___ because...'
+  },
+  inventor: {
+    comprehension: 'A small idea that could help my family or class is...',
+    vocabulary: '“Resourceful” means... A resourceful person I know is...',
+    empathy: 'If I were one of the fishing families, I would say to Ava:',
+    critical: 'I think Ava’s choice was ___ because...'
+  }
+};
+
+function buildSampleGuide(s, st){
+  var ctx = { title: s.title, name: clean(st.childName) };
+  var qsrc = s.questions[st.focus] || s.questions.comprehension;
+  var questions = qsrc.map(function(item){
+    return { tag: item[0], text: tokens(item[1], ctx), tip: tokens(item[2], ctx) };
+  });
+  var vocab = s.vocab.map(function(v){ return { word: v.word, pos: v.pos, meaning: v.meaning, example: v.example }; });
+  var chat = s.chat.map(function(step, i){
+    var src = step;
+    if (i === 3 && s.chatFocus && s.chatFocus[st.focus]) src = Object.assign({}, step, s.chatFocus[st.focus]);
+    return { time: step.time, label: step.label, say: tokens(src.say, ctx), ask: tokens(src.ask, ctx), tip: tokens(src.tip, ctx) };
+  });
+  var sheet = {
+    drawHeading: s.sheet.drawHeading,
+    drawPrompt: tokens(s.sheet.drawPrompt, ctx),
+    writingPrompt: tokens((SAMPLE_WRITING[s.id] && SAMPLE_WRITING[s.id][st.focus]) || s.sheet.writingPrompt, ctx),
+    chatStarter: tokens(s.sheet.chatStarter, ctx)
+  };
+  return {
+    mode: 'sample', sampleId: s.id, sampleLabel: s.label,
+    title: s.title, childName: ctx.name, age: st.age, focus: st.focus, paper: st.paper,
+    questions: questions, vocab: vocab, chat: chat, sheet: sheet
+  };
+}
+
+function makeCtx(st, topic){
+  var title = clean(st.title) || 'Our Bedtime Story';
+  var sents = splitSentences(st.snippet);
+  var hook = sents.length ? clip(sents[0], 118) : '';
+  return {
+    title: title, name: clean(st.childName), age: st.age, focus: st.focus, paper: st.paper,
+    snippet: clean(st.snippet), hook: hook, topic: topic,
+    character: topic.character, place: topic.place, object: topic.object, when: topic.when
+  };
+}
+
+function customQuestions(ctx){
+  var f = ctx.focus, t = ctx.title, ch = ctx.character, wh = ctx.when, hook = ctx.hook;
+  var tips = AGE_TIPS[ctx.age];
+  var lit1, lit2, inf1, focusQ, personalQ;
+
+  if (ctx.age === '3-4'){
+    lit1 = hook ? `The story clue says, “${hook}.” Who is this story about? Point to them on the cover.` : `Look at the cover of “${t}.” Who do you see? Point to the main character.`;
+    lit2 = ctx.topic.key === 'generic' ? `Open “${t}” to any picture. What is happening in that picture?` : `In “${t},” what is one thing ${ch} sees or does?`;
+    inf1 = `How do you think ${ch} feels in “${t}”? Show me a happy face or a sad face.`;
+    if (f === 'comprehension') focusQ = `What happens first in “${t}”? What happens at the end?`;
+    else if (f === 'vocabulary') focusQ = `Listen for a special word in “${t}.” Which word sounds fun to say? Say it loud with me!`;
+    else if (f === 'empathy') focusQ = `${capFirst(ch)} needed help in “${t}.” Who helped, and how did that make ${ch} feel?`;
+    else focusQ = `Was ${ch} a good helper in “${t}”? Tell me yes or no, and why!`;
+    if (f === 'comprehension') personalQ = `{NameLead}what was your favorite part of “${t}”? Point to the picture or tell me!`;
+    else if (f === 'vocabulary') personalQ = `{NameLead}can you use one story word in a tiny sentence? Try: “I see a ___.”`;
+    else if (f === 'empathy') personalQ = `{NameLead}think of a time you helped someone, like ${ch} did. What did you do?`;
+    else personalQ = `{NameLead}if you were inside “${t},” what would you do? Show me with your hands!`;
+  } else if (ctx.age === '5-6'){
+    lit1 = hook ? `Your story clue says, “${hook}.” What is one thing that happens in “${t}”?` : `Look at the cover of “${t}.” Where do you think this story takes place? What in the picture tells you so?`;
+    lit2 = ctx.topic.key === 'generic' ? `Who are the main characters in “${t},” and what happens to them at the beginning?` : `What does ${ch} do first in “${t}”?`;
+    inf1 = `How do you think ${ch} feels ${wh}? What in the picture or words tells you that?`;
+    if (f === 'comprehension') focusQ = `What is the big problem in “${t}”? How is it solved?`;
+    else if (f === 'vocabulary') focusQ = `Pick a word from “${t}” that was new or interesting to you. What do you think it means?`;
+    else if (f === 'empathy') focusQ = `Why do you think ${ch} acted that way in “${t}”? What would you say to ${ch}?`;
+    else focusQ = `What do you think will happen next in “${t}”? Why do you think so?`;
+    if (f === 'comprehension') personalQ = `{NameLead}which part of “${t}” was your favorite? Tell me what happened there in two sentences.`;
+    else if (f === 'vocabulary') personalQ = `{NameLead}what is one word from “${t}” you want to use today? Tell me a sentence with it.`;
+    else if (f === 'empathy') personalQ = `{NameLead}has something like that ever happened to you? How did it feel?`;
+    else personalQ = `{NameLead}if you could change the ending of “${t},” what would happen instead?`;
+  } else if (ctx.age === '7-8'){
+    lit1 = hook ? `In “${t},” the clue tells us: “${hook}.” What are two important details from the beginning of the story?` : `In “${t},” who is the main character, and what do you learn about them in the first few pages?`;
+    lit2 = `What is the main problem in “${t},” and what does ${ch} try to do about it?`;
+    inf1 = `Why do you think ${ch} made that choice ${wh}? Use a detail from the story to explain.`;
+    if (f === 'comprehension') focusQ = `What happens in the middle of “${t}”? How does that change the ending?`;
+    else if (f === 'vocabulary') focusQ = `Find a vivid word in “${t}.” What does it mean here, and what simpler word or synonym could replace it?`;
+    else if (f === 'empathy') focusQ = `Put yourself in ${ch}’s shoes. What might ${ch} be thinking but not saying out loud?`;
+    else focusQ = `What are two clues in “${t}” that help you predict what happens next?`;
+    if (f === 'comprehension') personalQ = `{NameLead}retell “${t}” in three sentences: beginning, middle, and end.`;
+    else if (f === 'vocabulary') personalQ = `{NameLead}choose a new word from “${t}.” Use it in a sentence about your own life.`;
+    else if (f === 'empathy') personalQ = `{NameLead}have you ever felt the way ${ch} did? What helped you feel better?`;
+    else personalQ = `{NameLead}would you make the same choice as ${ch}? Why or why not?`;
+  } else {
+    lit1 = hook ? `In “${t},” the clue says: “${hook}.” What key events in the story match or extend this clue?` : `In “${t},” what do you learn about the main character and setting in the opening pages? Give two details.`;
+    lit2 = `What is the central problem in “${t}”? Describe two ways ${ch} works to solve it.`;
+    inf1 = `What details in “${t}” show how ${ch} is feeling or changing? Quote or describe one moment.`;
+    if (f === 'comprehension') focusQ = `Summarize “${t}” in three sentences. What main message does the author want readers to take away?`;
+    else if (f === 'vocabulary') focusQ = `Choose one powerful or unfamiliar word from “${t}.” Explain its meaning using context, then rewrite the sentence with a synonym that keeps the same tone.`;
+    else if (f === 'empathy') focusQ = `How does ${ch}’s point of view change from the beginning to the end of “${t}”? What caused that change?`;
+    else focusQ = `Evaluate ${ch}’s decision in “${t}”: what was a possible alternative, and which choice would you defend with evidence from the text?`;
+    if (f === 'comprehension') personalQ = `{NameLead}connect “${t}” to your own life or another book: what similar situation have you seen, and how did it turn out?`;
+    else if (f === 'vocabulary') personalQ = `{NameLead}write or say a short paragraph using at least three new words from “${t}.”`;
+    else if (f === 'empathy') personalQ = `{NameLead}what advice would you give ${ch}? What experience from your own life makes you say that?`;
+    else personalQ = `{NameLead}do you agree with the ending or the main character’s choice in “${t}”? Support your opinion with two reasons from the story.`;
+  }
+
+  var tc = { title: ctx.title, name: ctx.name };
+  return [
+    { tag: 'Literal', text: tokens(lit1, tc), tip: tips.lit1 },
+    { tag: 'Literal', text: tokens(lit2, tc), tip: tips.lit2 },
+    { tag: 'Inference', text: tokens(inf1, tc), tip: tips.inf },
+    { tag: 'Inference', text: tokens(focusQ, tc), tip: tips.focus },
+    { tag: 'Personal Connection', text: tokens(personalQ, tc), tip: tips.personal }
+  ];
+}
+
+function chooseVocab(topic, age){
+  if (topic.key !== 'generic'){
+    var set = (age === '3-4' || age === '5-6') ? topic.vocabEasy : topic.vocabStretch;
+    if (set && set.length) return clone(set);
+  }
+  return clone(VOCAB_BY_AGE[age] || VOCAB_BY_AGE['5-6']);
+}
+
+function customChat(ctx){
+  var t = ctx.title, ch = ctx.character, hook = ctx.hook, f = ctx.focus;
+  var focusStep;
+  if (f === 'comprehension'){
+    focusStep = { time: '2:45–4:00', label: 'Focus: Comprehension', say: `Let’s put “${t}” in order: beginning, middle, end. What happened at each part?`, ask: 'What was the big problem, and how was it solved?', tip: 'Three parts is plenty — praise the order more than the detail.' };
+  } else if (f === 'vocabulary'){
+    focusStep = { time: '2:45–4:00', label: 'Focus: Vocabulary', say: `I spotted an interesting word in “${t}.” Let’s play with it: say it slowly, clap the syllables, and tell me what you think it means.`, ask: 'Can you use that word in a funny sentence?', tip: 'If they are unsure, give a simple child-friendly meaning and use it in a sentence.' };
+  } else if (f === 'empathy'){
+    focusStep = { time: '2:45–4:00', label: 'Focus: Empathy', say: `Pretend you are ${ch} in “${t}.” What are you feeling right now?`, ask: 'What would you want someone to say to you?', tip: 'Name the feeling if they show a face: “You think she feels nervous?”' };
+  } else {
+    focusStep = { time: '2:45–4:00', label: 'Focus: Critical Thinking', say: `Let’s be story detectives. What choice did ${ch} make in “${t}”? Was it a good choice?`, ask: 'What else could the character have done? What would you have done?', tip: 'Praise a reason that starts with “because.”' };
+  }
+  var raw = [
+    { time: '0:00–0:45', label: 'Cozy up', say: `{NameLead}let’s talk about “${t}” for five minutes. No right or wrong answers — just imagine!`, ask: 'Look at the cover. What do you notice? What do you think this story might be about?', tip: 'Let silly guesses fly — wondering out loud is the point.' },
+    { time: '0:45–1:45', label: 'Story recall', say: 'Tell me the story in your own words. Who was in it, and what happened?', ask: hook ? `The clue said: “${hook}.” What happened right before or after that?` : `What was the most important moment in “${t}”?`, tip: 'Three sentences (beginning, middle, end) is plenty.' },
+    { time: '1:45–2:45', label: 'Wonder', say: hook ? `The story gives us a clue: “${hook}.” What picture does that make in your mind?` : `Let’s wonder about ${ch}. Why do you think the character acted that way?`, ask: 'What in the story makes you say so?', tip: 'Ask them to describe one detail they can picture.' },
+    focusStep,
+    { time: '4:00–5:00', label: 'Heart-to-heart', say: `Before the light goes out, what is one thing you want to remember from “${t}”?`, ask: 'I’ll go first: my favorite part was listening to your ideas tonight.', tip: 'End with a hug — connection beats getting answers right.' }
+  ];
+  return raw.map(function(step){
+    return { time: step.time, label: step.label, say: tokens(step.say, { title: t, name: ctx.name }), ask: tokens(step.ask, { title: t, name: ctx.name }), tip: step.tip };
+  });
+}
+
+function customSheet(ctx){
+  var t = ctx.title, f = ctx.focus, a = ctx.age, topic = ctx.topic;
+  var drawHeading = a === '3-4' ? 'Draw Your Favorite Part' : a === '5-6' ? 'Draw & Write About It' : a === '7-8' ? 'Scene Sketch & Response' : 'Scene Sketch & Reflection';
+  var drawPrompt = topic.drawPrompt ? topic.drawPrompt : `Draw your favorite scene from “${t}”.`;
+  var wp;
+  if (a === '3-4'){
+    if (f === 'comprehension') wp = 'My favorite part was...';
+    else if (f === 'vocabulary') wp = 'My new word is ___ .';
+    else if (f === 'empathy') wp = 'If I were in the story, I would feel...';
+    else wp = 'I would...';
+  } else if (a === '5-6'){
+    if (f === 'comprehension') wp = `My favorite part of “${t}” was...`;
+    else if (f === 'vocabulary') wp = 'My new word is ___ . It means...';
+    else if (f === 'empathy') wp = `If I were ${ctx.character}, I would feel...`;
+    else wp = 'I would change the ending to...';
+  } else if (a === '7-8'){
+    if (f === 'comprehension') wp = `The beginning, middle and end of “${t}”:`;
+    else if (f === 'vocabulary') wp = `A vivid word from “${t}” is ___ . It means...`;
+    else if (f === 'empathy') wp = `If I were ${ctx.character}, I would think...`;
+    else wp = 'I predict ___ because...';
+  } else {
+    if (f === 'comprehension') wp = `The message of “${t}” is...`;
+    else if (f === 'vocabulary') wp = 'The word ___ means ___ . In my own words:';
+    else if (f === 'empathy') wp = `Advice I would give ${ctx.character}:`;
+    else wp = 'I believe ___ because...';
+  }
+  var tc = { title: t, name: ctx.name };
+  return {
+    drawHeading: drawHeading,
+    drawPrompt: tokens(drawPrompt, tc),
+    writingPrompt: tokens(wp, tc),
+    chatStarter: 'Look at the cover — what do you notice, and what might this story be about?'
+  };
+}
+
+function buildCustomGuide(st){
+  var title = clean(st.title) || 'Our Bedtime Story';
+  var topic = detectTopic(title + ' ' + clean(st.snippet));
+  var ctx = makeCtx({ title: title, snippet: st.snippet, childName: st.childName, age: st.age, focus: st.focus, paper: st.paper }, topic);
+  return {
+    mode: 'custom', sampleId: null, sampleLabel: '',
+    title: title, childName: ctx.name, age: st.age, focus: st.focus, paper: st.paper,
+    questions: customQuestions(ctx),
+    vocab: chooseVocab(topic, st.age),
+    chat: customChat(ctx),
+    sheet: customSheet(ctx)
+  };
+}
+
+/* ============================================================
+   Rendering
+   ============================================================ */
+function buildSampleButtons(){
+  var grid = $('sampleGrid');
+  grid.innerHTML = SAMPLES.map(function(s){
+    return '<button type="button" class="sample-opt" data-sample="' + esc(s.id) + '" aria-pressed="' + (state.sampleId === s.id ? 'true' : 'false') + '">' +
+      '<span class="so-tag">' + esc(s.label) + ' · ' + esc(s.ageTag) + '</span>' +
+      '<strong>' + esc(s.title) + '</strong>' +
+      '<small>' + esc(s.short) + '</small>' +
+      '</button>';
+  }).join('');
+}
+
+function syncPressed(){
+  $$('#sampleGrid .sample-opt').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-sample') === state.sampleId ? 'true' : 'false'); });
+  $$('.seg-age button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-age') === state.age ? 'true' : 'false'); });
+  $$('.focus-opt').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-focus') === state.focus ? 'true' : 'false'); });
+  $$('.seg-paper button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-paper') === state.paper ? 'true' : 'false'); });
+}
+
+function renderQuestions(g){
+  $('questionsList').innerHTML = g.questions.map(function(q, i){
+    var cls = q.tag === 'Literal' ? 'tag-literal' : q.tag === 'Inference' ? 'tag-inference' : 'tag-personal';
+    return '<article class="q-card" data-tag="' + esc(q.tag) + '">' +
+      '<div class="q-num">' + (i + 1) + '</div>' +
+      '<div class="q-body">' +
+      '<div class="q-top"><span class="q-tag ' + cls + '">' + esc(q.tag) + '</span><span class="q-stage">' + (i + 1) + ' of 5</span></div>' +
+      '<p class="q-text">' + esc(q.text) + '</p>' +
+      '<p class="q-tip"><span class="q-tip-label">Parent tip</span>' + esc(q.tip) + '</p>' +
+      '</div></article>';
+  }).join('');
+}
+
+function renderVocab(g){
+  $('vocabGrid').innerHTML = g.vocab.map(function(v){
+    return '<article class="vocab-card">' +
+      '<div class="vc-head"><span class="vc-pos">' + esc(v.pos) + '</span><span class="vc-cut"><span data-ui="scissors" data-size="12"></span> cut out</span></div>' +
+      '<div class="vc-word">' + esc(v.word) + '</div>' +
+      '<div class="vc-trace" aria-label="Trace the word">' + esc(v.word) + '</div>' +
+      '<p class="vc-meaning">' + esc(v.meaning) + '</p>' +
+      '<p class="vc-example">“' + esc(v.example) + '”</p>' +
+      '</article>';
+  }).join('');
+  hydrateIcons($('vocabGrid'));
+}
+
+function renderChat(g){
+  $('chatList').innerHTML = g.chat.map(function(c, i){
+    var last = i === g.chat.length - 1;
+    return '<article class="chat-step">' +
+      '<div class="cs-rail"><span class="cs-time">' + esc(c.time) + '</span><span class="cs-dot"></span></div>' +
+      '<div class="cs-body">' +
+      '<div class="cs-head"><h4>' + esc(c.label) + '</h4><span class="cs-min">Step ' + (i + 1) + ' of 5</span></div>' +
+      '<p class="cs-say"><span class="cs-label">You say</span>' + esc(c.say) + '</p>' +
+      '<p class="cs-ask"><span class="cs-label">' + (last ? 'Then share' : 'Then ask') + '</span>' + esc(c.ask) + '</p>' +
+      '<p class="cs-tip"><span class="q-tip-label">Listen for</span>' + esc(c.tip) + '</p>' +
+      '</div></article>';
+  }).join('');
+}
+
+function sheetHTML(g){
+  var p = PAPER[g.paper];
+  var nameHtml = g.childName ? '<b>' + esc(g.childName) + '</b>' : '<span class="sheet-write"></span>';
+  var qs = g.questions.map(function(q){
+    return '<div class="sheet-qitem"><span class="sq-tag">' + esc(q.tag) + '</span><div class="sq-body"><p class="sq-text">' + esc(q.text) + '</p><div class="sq-line"></div></div></div>';
+  }).join('');
+  var vs = g.vocab.map(function(v){
+    return '<div class="sheet-vcard"><span class="sv-kicker">Trace &amp; say</span><span class="sv-word">' + esc(v.word) + '</span><span class="sv-meaning">' + esc(v.meaning) + '</span><span class="sv-line"></span></div>';
+  }).join('');
+  return '<div class="sheet-top"><div class="sheet-brand">' + iconSvg('spark', 14) + ' ReadSpark <span class="sheet-tag">1-Page Reading Sheet</span></div><div class="sheet-papertag">' + esc(p.label) + ' · ' + esc(AGE[g.age].label) + '</div></div>' +
+    '<div class="sheet-titlewrap"><h1 class="sheet-title">' + esc(g.title) + '</h1><div class="sheet-meta"><span>Reader: ' + nameHtml + '</span><span>Date: <span class="sheet-write"></span></span><span>Focus: <b>' + esc(FOCUS[g.focus].label) + '</b></span></div></div>' +
+    '<section class="sheet-sec sheet-q"><h2 class="sheet-h"><span class="sheet-num">1</span> Let’s Talk About the Story</h2><div class="sheet-qlist">' + qs + '</div></section>' +
+    '<section class="sheet-sec sheet-v"><h2 class="sheet-h"><span class="sheet-num">2</span> My Words — trace &amp; say <span class="sheet-hint">✂ cut along the dashed boxes</span></h2><div class="sheet-vgrid">' + vs + '</div></section>' +
+    '<section class="sheet-sec sheet-d"><h2 class="sheet-h"><span class="sheet-num">3</span> ' + esc(g.sheet.drawHeading) + '</h2><div class="sheet-drawbox"><span class="sdb-hint">' + esc(g.sheet.drawPrompt) + '</span></div><div class="sheet-writelines"><div class="sheet-writeline"><span class="sw-start">' + esc(g.sheet.writingPrompt) + '</span></div><div class="sheet-writeline"></div></div></section>' +
+    '<div class="sheet-foot"><span><b>5-minute bedtime chat starter:</b> “' + esc(g.sheet.chatStarter) + '”</span><span><b>ReadSpark</b> · PrintSpark family</span></div>';
+}
+
+function applyTitleClasses(el, title){
+  var len = (title || '').length;
+  if (len > 64) el.classList.add('sheet-xlong-title');
+  else if (len > 42) el.classList.add('sheet-long-title');
+}
+
+function renderSheet(g){
+  document.body.setAttribute('data-paper', g.paper);
+  $('pageRule').textContent = '@page { size: ' + PAPER[g.paper].page + '; margin: 0; }';
+  $('sheetPaperBadge').textContent = PAPER[g.paper].label + ' · ' + PAPER[g.paper].dims;
+  var html = sheetHTML(g);
+  [ $('sheetPage'), $('printSheet') ].forEach(function(el){
+    el.className = 'sheet-page';
+    applyTitleClasses(el, g.title);
+    el.innerHTML = html;
+  });
+  $('sheetSummary').textContent = g.title + ' · ' + AGE[g.age].label + ' · ' + FOCUS[g.focus].label + ' · ' + PAPER[g.paper].label + ' ' + PAPER[g.paper].dims;
+  sheetDirty = true;
+  if (!$('panel-sheet').hidden){
+    packSheet();
+    fitSheet();
+    sheetDirty = false;
+  }
+}
+
+function packSheet(){
+  var page = $('sheetPage');
+  [page, $('printSheet')].forEach(function(p){ p.classList.remove('sheet-compact', 'sheet-compact-2'); });
+  if (!page.offsetHeight) return;
+  if (page.scrollHeight > page.clientHeight + 1){
+    page.classList.add('sheet-compact'); $('printSheet').classList.add('sheet-compact');
+    if (page.scrollHeight > page.clientHeight + 1){
+      page.classList.add('sheet-compact-2'); $('printSheet').classList.add('sheet-compact-2');
+    }
+  }
+}
+
+function fitSheet(){
+  var panel = $('panel-sheet');
+  if (panel.hidden) return;
+  var stage = $('sheetStage'), frame = $('sheetFrame'), page = $('sheetPage');
+  var cs = window.getComputedStyle(stage);
+  var avail = stage.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+  if (avail <= 0) return;
+  var pw = page.offsetWidth, ph = page.offsetHeight;
+  if (!pw || !ph) return;
+  var scale = Math.min(avail / pw, 1);
+  frame.style.width = Math.round(pw * scale) + 'px';
+  frame.style.height = Math.round(ph * scale) + 'px';
+  page.style.transform = 'scale(' + scale + ')';
+}
+
+function renderGuide(g){
+  $('modeLabel').textContent = g.mode === 'sample' ? ('Sample story · ' + g.sampleLabel) : 'Custom guide';
+  $('guideTitle').textContent = g.title;
+  $('guideMeta').textContent = (g.childName ? g.childName + ' · ' : '') + AGE[g.age].label + ' · ' + FOCUS[g.focus].label + ' · ' + PAPER[g.paper].label;
+  $('levelNote').textContent = AGE[g.age].levelNote;
+  renderQuestions(g);
+  renderVocab(g);
+  renderChat(g);
+  renderSheet(g);
+  if (!document.body.classList.contains('founder-on')){
+    $('unlockLine').textContent = 'Lifetime unlimited guides · No subscription · US Letter & A4 printable sheets. ' + (g.childName ? g.childName + '’s' : 'Your') + ' next book is one tap away.';
+  }
+}
+
+function refresh(){
+  var s = state.sampleId ? getSample(state.sampleId) : null;
+  var g = (s && state.age === s.age && clean(state.title) === s.title) ? buildSampleGuide(s, state) : buildCustomGuide(state);
+  currentGuide = g;
+  renderGuide(g);
+}
+
+/* ============================================================
+   Controls
+   ============================================================ */
+var refreshTimer = null;
+function scheduleRefresh(){
+  if (refreshTimer) clearTimeout(refreshTimer);
+  refreshTimer = setTimeout(function(){ refreshTimer = null; refresh(); }, 140);
+}
+
+function syncInputsFromState(){
+  $('bookTitle').value = state.title;
+  $('bookSnippet').value = state.snippet;
+  $('childName').value = state.childName;
+}
+
+function flashPreview(){
+  var el = $('guideSummary');
+  el.classList.remove('flash');
+  void el.offsetWidth;
+  el.classList.add('flash');
+  setTimeout(function(){ el.classList.remove('flash'); }, 700);
+}
+
+function handleGenerate(){
+  state.title = $('bookTitle').value;
+  state.snippet = $('bookSnippet').value;
+  state.childName = $('childName').value;
+  if (!clean(state.title)){
+    $('titleError').hidden = false;
+    try { $('bookTitle').focus(); } catch(e){}
+    return;
+  }
+  $('titleError').hidden = true;
+  if (refreshTimer){ clearTimeout(refreshTimer); refreshTimer = null; }
+  refresh();
+  flashPreview();
+  if (window.innerWidth <= 1060){
+    try { document.querySelector('.builder-preview').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch(e){}
+  }
+}
+
+/* photo upload preview */
+var photoAttached = false;
+function handlePhoto(file){
+  if (!file) return;
+  if (!/^image\//.test(file.type || '')){
+    var note = document.querySelector('#dropzone .dz-sub');
+    if (note) note.textContent = 'Please choose an image file (JPG, PNG or WebP).';
+    return;
+  }
+  var reader = new FileReader();
+  reader.onload = function(e){
+    $('photoThumb').src = e.target.result;
+    var kb = Math.max(1, Math.round(file.size / 1024));
+    $('photoName').textContent = (file.name || 'book-cover') + ' · ' + kb + ' KB';
+    $('photoPreview').hidden = false;
+    $('dropzone').hidden = true;
+    photoAttached = true;
+  };
+  reader.readAsDataURL(file);
+}
+function removePhoto(){
+  $('bookPhoto').value = '';
+  $('photoThumb').removeAttribute('src');
+  $('photoPreview').hidden = true;
+  $('dropzone').hidden = false;
+  photoAttached = false;
+  var note = document.querySelector('#dropzone .dz-sub');
+  if (note) note.textContent = 'JPG, PNG or WebP — previews instantly on your page';
+}
+
+/* tabs */
+var tabButtons = [];
+function showTab(name){
+  tabButtons.forEach(function(b){
+    var on = b.getAttribute('data-tab') === name;
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+    b.tabIndex = on ? 0 : -1;
+  });
+  $$('.tab-panel').forEach(function(p){ p.hidden = p.id !== 'panel-' + name; });
+  document.body.setAttribute('data-tab', name);
+  if (name === 'sheet'){
+    packSheet();
+    fitSheet();
+    sheetDirty = false;
+    requestAnimationFrame(function(){ fitSheet(); });
+  }
+}
+
+/* timer */
+var timerTotal = 300, timerLeft = 300, timerId = null, timerEnd = 0, timerRunning = false;
+function fmtTime(sec){
+  sec = Math.max(0, sec);
+  var m = Math.floor(sec / 60), s = sec % 60;
+  return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+}
+function paintTimer(){
+  $('timerDisplay').textContent = fmtTime(timerLeft);
+  $('timerBtn').textContent = timerRunning ? 'Pause' : (timerLeft === 0 ? 'Restart 5 min' : (timerLeft < timerTotal ? 'Resume' : 'Start 5-min timer'));
+}
+function stopTimerInterval(){ if (timerId){ clearInterval(timerId); timerId = null; } }
+function tickTimer(){
+  var now = Date.now();
+  timerLeft = Math.max(0, Math.ceil((timerEnd - now) / 1000));
+  if (timerLeft <= 0){
+    stopTimerInterval();
+    timerRunning = false;
+    timerLeft = 0;
+    $('timerDisplay').textContent = '00:00';
+    $('timerBtn').textContent = 'Restart 5 min';
+    $('timerNote').textContent = 'Time’s up — sweet dreams!';
+    return;
+  }
+  paintTimer();
+}
+function toggleTimer(){
+  if (timerRunning){
+    tickTimer();
+    stopTimerInterval();
+    timerRunning = false;
+    paintTimer();
+    return;
+  }
+  if (timerLeft <= 0) timerLeft = timerTotal;
+  timerEnd = Date.now() + timerLeft * 1000;
+  timerRunning = true;
+  $('timerNote').textContent = '';
+  paintTimer();
+  stopTimerInterval();
+  timerId = setInterval(tickTimer, 250);
+}
+function resetTimer(){
+  stopTimerInterval();
+  timerRunning = false;
+  timerLeft = timerTotal;
+  $('timerNote').textContent = '';
+  paintTimer();
+}
+
+/* ============================================================
+   Modals, leads, founder mode
+   ============================================================ */
+function getLeads(){
+  try {
+    var raw = localStorage.getItem(STORAGE.leads);
+    var arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  } catch(e){ return []; }
+}
+function saveLeads(list){ try { localStorage.setItem(STORAGE.leads, JSON.stringify(list)); } catch(e){} }
+function getLastEmail(){ try { return localStorage.getItem(STORAGE.lastEmail) || ''; } catch(e){ return ''; } }
+function setLastEmail(v){ try { localStorage.setItem(STORAGE.lastEmail, v); } catch(e){} }
+
+var backdropEls = function(){ return [ $('checkoutBackdrop'), $('adminBackdrop'), $('privacyBackdrop'), $('termsBackdrop') ]; };
+function anyModalOpen(){ return backdropEls().some(function(b){ return b && !b.hidden; }); }
+function openBackdrop(el){
+  el.hidden = false;
+  document.documentElement.classList.add('modal-open');
+  try { var m = el.querySelector('.modal'); if (m) m.focus({ preventScroll: true }); } catch(e){}
+}
+function closeBackdrop(el){
+  el.hidden = true;
+  if (!anyModalOpen()) document.documentElement.classList.remove('modal-open');
+}
+
+function activateFounderMode(message){
+  document.body.classList.add('founder-on');
+  $('founderFlag').hidden = false;
+  $('founderStatus').textContent = message || 'Founder preview active — unlimited guides unlocked. No payment was taken.';
+  $('unlockLine').textContent = 'Founder preview mode is active — unlimited guides unlocked for this demo. Every new book becomes a 5-minute conversation.';
+  try { sessionStorage.setItem(STORAGE.founder, '1'); } catch(e){}
+}
+
+function openCheckout(){
+  if (CHECKOUT_CONFIG.creemUrl){
+    var base = CHECKOUT_CONFIG.creemUrl;
+    try {
+      var u = new URL(base, window.location.href);
+      if (currentGuide){
+        u.searchParams.set('checkout[custom][book]', currentGuide.title || '');
+        u.searchParams.set('checkout[custom][age]', AGE[currentGuide.age].label);
+        u.searchParams.set('checkout[custom][focus]', FOCUS[currentGuide.focus].label);
+      }
+      window.location.href = u.toString();
+    } catch(e){ window.location.href = base; }
+    return;
+  }
+  var g = currentGuide || buildSampleGuide(SAMPLES[0], state);
+  $('coSubtitle').textContent = g.title + ' · ' + AGE[g.age].label + ' · ' + FOCUS[g.focus].label + ' · ' + PAPER[g.paper].label;
+  $('coFormView').hidden = false;
+  $('coSuccessView').hidden = true;
+  $('coError').hidden = true;
+  $('coEmail').value = getLastEmail();
+  $('coCoupon').textContent = COUPON;
+  openBackdrop($('checkoutBackdrop'));
+}
+
+function openPolicy(which){
+  if (which === 'privacy') openBackdrop($('privacyBackdrop'));
+  else if (which === 'terms') openBackdrop($('termsBackdrop'));
+}
+
+function openAdmin(){
+  renderAdmin();
+  $('adminToast').textContent = '';
+  openBackdrop($('adminBackdrop'));
+}
+
+var adminToastTimer = null;
+function toast(msg){
+  var el = $('adminToast');
+  el.textContent = msg || '';
+  if (adminToastTimer) clearTimeout(adminToastTimer);
+  if (msg) adminToastTimer = setTimeout(function(){ el.textContent = ''; }, 2400);
+}
+function fmtTs(ts){
+  try {
+    var d = new Date(ts);
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' ' + d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+  } catch(e){ return String(ts || ''); }
+}
+function renderAdmin(){
+  var leads = getLeads();
+  $('adminCount').textContent = String(leads.length);
+  if (!leads.length){
+    $('adminList').innerHTML = '<div class="admin-empty">No reservations yet. Open the $1.99 checkout modal and submit an email to test the flow.</div>';
+    return;
+  }
+  var rows = leads.slice().reverse().map(function(l){
+    var guide = (l.guideTitle || '—') + ' · ' + (l.age || '') + ' · ' + (l.focus || '');
+    return '<div class="admin-row"><span class="ad-email">' + esc(l.email) + '</span>' +
+      '<span>' + esc(l.plan || 'Founder Pass') + ' · ' + esc(l.price || '$1.99') + '</span>' +
+      '<span>' + esc(guide) + '</span>' +
+      '<span>' + esc(fmtTs(l.ts)) + '</span></div>';
+  }).join('');
+  $('adminList').innerHTML = '<div class="admin-row admin-head"><span>Email</span><span>Plan</span><span>Guide</span><span>When</span></div>' + rows;
+}
+function csvCell(v){
+  var s = String(v == null ? '' : v);
+  return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+function exportCsv(){
+  var leads = getLeads();
+  var headers = ['Email', 'Plan', 'Price', 'Guide Title', 'Child Name', 'Age', 'Focus', 'Paper', 'Coupon', 'Timestamp'];
+  var rows = leads.map(function(l){
+    return [ l.email, l.plan, l.price, l.guideTitle, l.child, l.age, l.focus, l.paper, l.coupon, l.ts ];
+  });
+  var csv = '\uFEFF' + [headers].concat(rows).map(function(r){ return r.map(csvCell).join(','); }).join('\r\n');
+  try {
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'readspark-leads-' + new Date().toISOString().slice(0, 10) + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+  } catch(e){}
+  toast(leads.length ? 'CSV exported (' + leads.length + ' leads)' : 'CSV exported (no leads yet)');
+  return csv;
+}
+function fallbackCopy(text){
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-999px';
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    toast('Emails copied');
+  } catch(e){ toast('Copy failed'); }
+}
+
+/* ============================================================
+   Wiring
+   ============================================================ */
+function init(){
+  hydrateIcons(document);
+  buildSampleButtons();
+  syncInputsFromState();
+  syncPressed();
+
+  /* samples */
+  $('sampleGrid').addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('.sample-opt') : null;
+    if (!btn) return;
+    var s = getSample(btn.getAttribute('data-sample'));
+    if (!s) return;
+    state.sampleId = s.id;
+    state.title = s.title;
+    state.snippet = s.snippet;
+    state.age = s.age;
+    $('bookTitle').value = s.title;
+    $('bookSnippet').value = s.snippet;
+    $('titleError').hidden = true;
+    syncPressed();
+    refresh();
+    flashPreview();
+  });
+
+  /* age */
+  $$('.seg-age button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var a = btn.getAttribute('data-age');
+      if (a === state.age) return;
+      if (state.sampleId && getSample(state.sampleId) && getSample(state.sampleId).age !== a){
+        /* keep the book title/snippet but rebuild a custom guide at the new age */
+        state.sampleId = null;
+      }
+      state.age = a;
+      syncPressed();
+      if (clean(state.title)){ $('titleError').hidden = true; refresh(); }
+    });
+  });
+
+  /* focus */
+  $$('.focus-opt').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      state.focus = btn.getAttribute('data-focus');
+      syncPressed();
+      if (clean(state.title)) refresh();
+    });
+  });
+
+  /* paper */
+  $$('.seg-paper button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      state.paper = btn.getAttribute('data-paper');
+      syncPressed();
+      if (clean(state.title)) refresh();
+    });
+  });
+
+  /* text inputs */
+  $('bookTitle').addEventListener('input', function(){
+    state.title = this.value;
+    state.sampleId = null;
+    syncPressed();
+    if (clean(this.value)){
+      $('titleError').hidden = true;
+      scheduleRefresh();
+    } else {
+      $('titleError').hidden = false;
+    }
+  });
+  $('bookSnippet').addEventListener('input', function(){
+    state.snippet = this.value;
+    state.sampleId = null;
+    syncPressed();
+    if (clean(state.title)) scheduleRefresh();
+  });
+  $('childName').addEventListener('input', function(){
+    state.childName = this.value;
+    if (clean(state.title)){
+      if (refreshTimer) clearTimeout(refreshTimer);
+      refresh();
+    }
+  });
+  $('generateBtn').addEventListener('click', handleGenerate);
+  $('bookTitle').addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); handleGenerate(); } });
+
+  /* photo upload */
+  $('bookPhoto').addEventListener('change', function(){ handlePhoto(this.files && this.files[0]); });
+  var dz = $('dropzone');
+  ['dragenter', 'dragover'].forEach(function(ev){
+    dz.addEventListener(ev, function(e){ e.preventDefault(); e.stopPropagation(); dz.classList.add('dragover'); });
+  });
+  ['dragleave', 'drop'].forEach(function(ev){
+    dz.addEventListener(ev, function(e){ e.preventDefault(); e.stopPropagation(); dz.classList.remove('dragover'); });
+  });
+  dz.addEventListener('drop', function(e){
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    handlePhoto(f);
+  });
+  dz.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); $('bookPhoto').click(); }
+  });
+  window.addEventListener('dragover', function(e){ e.preventDefault(); });
+  window.addEventListener('drop', function(e){ e.preventDefault(); });
+  $('removePhoto').addEventListener('click', removePhoto);
+
+  /* tabs */
+  tabButtons = $$('[role="tab"]');
+  tabButtons.forEach(function(btn, idx){
+    btn.addEventListener('click', function(){ showTab(btn.getAttribute('data-tab')); });
+    btn.addEventListener('keydown', function(e){
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      var next = tabButtons[(idx + (e.key === 'ArrowRight' ? 1 : tabButtons.length - 1)) % tabButtons.length];
+      next.focus();
+      showTab(next.getAttribute('data-tab'));
+    });
+  });
+
+  /* print */
+  $('printBtn').addEventListener('click', function(){
+    if (!$('panel-sheet').hidden) packSheet();
+    window.print();
+  });
+  window.addEventListener('beforeprint', function(){ if (!$('panel-sheet').hidden) packSheet(); });
+
+  /* timer */
+  $('timerBtn').addEventListener('click', toggleTimer);
+  $('timerReset').addEventListener('click', resetTimer);
+  paintTimer();
+
+  /* checkout + policy + admin */
+  $('coForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = $('coEmail').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
+      $('coError').hidden = false;
+      try { $('coEmail').focus(); } catch(err){}
+      return;
+    }
+    $('coError').hidden = true;
+    var g = currentGuide || buildSampleGuide(SAMPLES[0], state);
+    var lead = {
+      email: email,
+      plan: 'Founder Pass',
+      price: '$1.99',
+      guideTitle: g.title,
+      child: g.childName || '',
+      age: AGE[g.age].label,
+      focus: FOCUS[g.focus].label,
+      paper: PAPER[g.paper].label,
+      coupon: COUPON,
+      ts: new Date().toISOString()
+    };
+    var leads = getLeads().filter(function(l){ return String(l.email || '').toLowerCase() !== email.toLowerCase(); });
+    leads.push(lead);
+    saveLeads(leads);
+    setLastEmail(email);
+
+    $('coSuccessEmail').textContent = email;
+    $('coSuccessLine').innerHTML = 'We saved your interest in the <strong>Founder Pass</strong> ($1.99, one-time). Nothing was charged today.';
+    $('coCoupon').textContent = COUPON;
+    $('coFormView').hidden = true;
+    $('coSuccessView').hidden = false;
+    try { $('checkoutModal').scrollTop = 0; } catch(err){}
+    renderAdmin();
+    activateFounderMode('Validation complete — Founder preview unlocked for this session. No payment was taken.');
+  });
+  $('openGuideBtn').addEventListener('click', function(){
+    closeBackdrop($('checkoutBackdrop'));
+    showTab('questions');
+    try { $('guideSummary').scrollIntoView({ block: 'center' }); } catch(e){}
+  });
+  $('adminToggle').addEventListener('click', openAdmin);
+  $('csvBtn').addEventListener('click', exportCsv);
+  $('copyEmailsBtn').addEventListener('click', function(){
+    var emails = getLeads().map(function(l){ return l.email; }).join(', ');
+    if (!emails){ toast('No leads to copy'); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(emails).then(function(){ toast('Emails copied'); }, function(){ fallbackCopy(emails); });
+    } else fallbackCopy(emails);
+  });
+  var clearArmed = false, clearTimer = null;
+  var clearBtn = $('clearLeadsBtn');
+  clearBtn.addEventListener('click', function(){
+    if (!clearArmed){
+      clearArmed = true;
+      clearBtn.textContent = 'Click again to clear';
+      clearBtn.classList.add('armed');
+      clearTimer = setTimeout(function(){
+        clearArmed = false; clearBtn.textContent = 'Clear'; clearBtn.classList.remove('armed');
+      }, 3000);
+      return;
+    }
+    clearTimeout(clearTimer);
+    clearArmed = false; clearBtn.textContent = 'Clear'; clearBtn.classList.remove('armed');
+    saveLeads([]);
+    renderAdmin();
+    toast('All local leads cleared');
+  });
+
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var co = t.closest('.js-open-checkout');
+    if (co){ e.preventDefault(); openCheckout(); return; }
+    var pol = t.closest('.js-open-policy');
+    if (pol){ e.preventDefault(); openPolicy(pol.getAttribute('data-policy')); return; }
+    if (t.closest('[data-close-checkout]')){ closeBackdrop($('checkoutBackdrop')); return; }
+    if (t.closest('[data-close-admin]')){ closeBackdrop($('adminBackdrop')); return; }
+    if (t.closest('[data-close-policy]')){
+      if (!$('privacyBackdrop').hidden) closeBackdrop($('privacyBackdrop'));
+      if (!$('termsBackdrop').hidden) closeBackdrop($('termsBackdrop'));
+      return;
+    }
+    if (t.classList && t.classList.contains('modal-backdrop')){ closeBackdrop(t); return; }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Escape') return;
+    if (!$('privacyBackdrop').hidden) closeBackdrop($('privacyBackdrop'));
+    else if (!$('termsBackdrop').hidden) closeBackdrop($('termsBackdrop'));
+    else if (!$('adminBackdrop').hidden) closeBackdrop($('adminBackdrop'));
+    else if (!$('checkoutBackdrop').hidden) closeBackdrop($('checkoutBackdrop'));
+  });
+
+  window.ReadSparkAdmin = {
+    getLeads: getLeads,
+    exportCsv: exportCsv,
+    clearLeads: function(){ saveLeads([]); renderAdmin(); }
+  };
+
+  /* initial render */
+  refresh();
+  showTab('questions');
+  window.addEventListener('resize', function(){
+    fitSheet();
+  });
+  if (document.fonts && document.fonts.ready){
+    document.fonts.ready.then(function(){
+      if (!$('panel-sheet').hidden){ packSheet(); fitSheet(); }
+    });
+  }
+  window.addEventListener('load', function(){
+    if (!$('panel-sheet').hidden){ packSheet(); fitSheet(); }
+  });
+
+  /* ?founder=1 — Founder preview mode */
+  try {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('founder') === '1'){
+      activateFounderMode('Founder preview active (?founder=1) — unlimited guides unlocked for this demo.');
+      showTab('sheet');
+      setTimeout(function(){
+        try { $('generator').scrollIntoView({ block: 'start' }); } catch(e){}
+      }, 140);
+    } else {
+      var saved = null;
+      try { saved = sessionStorage.getItem(STORAGE.founder); } catch(e){}
+      if (saved === '1') activateFounderMode('Founder preview active — unlimited guides unlocked. No payment was taken.');
+    }
+  } catch(e){}
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+
+})();
+
+</script>
+</body>
+</html>
