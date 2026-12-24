@@ -18,6 +18,8 @@
   --line:#E6DDCD; --line-2:#D8CCB8;
   --coral:#F2684A; --coral-dark:#D24F33; --coral-soft:#FDE7E0;
   --sage:#6F9A7E; --sage-soft:#E6F0E8;
+  --sky:#4C86C4; --sky-soft:#E3EEF9;
+  --plum:#7C5FA8; --plum-soft:#EFE7F8;
   --butter:#F5C45E; --butter-soft:#FCF1D8; --butter-line:#EDD699;
   --white:#fff;
   --shadow-sm:0 1px 2px rgba(27,42,69,.06),0 4px 14px rgba(27,42,69,.06);
@@ -100,6 +102,8 @@ img,svg{display:block}
 .hero-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
 .pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;color:var(--navy-2)}
 .pill svg{color:var(--sage)}
+.pill-link{background:var(--coral-soft);border-color:#F4C8BA;color:var(--coral-dark);text-decoration:none;transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+.pill-link:hover{background:#FBDCD2;transform:translateY(-1px);box-shadow:var(--shadow-sm)}
 
 /* hero visual */
 .hero-visual{position:relative;min-height:560px;display:flex;align-items:center;justify-content:center}
@@ -250,6 +254,38 @@ details.faq .faq-a{padding:0 0 18px;color:var(--muted);font-size:15px;line-heigh
 .cta-band h2{color:#fff;font-size:clamp(30px,3.8vw,46px);margin:12px 0 14px}
 .cta-band p{color:#C6D1E2;font-size:17.5px;max-width:560px;margin:0 auto 28px}
 .cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* ---------- Family hub: More from WorkingNotion (never printed) ---------- */
+.family-hub{background:var(--cream-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);scroll-margin-top:76px}
+.hub-stamp-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 auto 30px;max-width:760px;text-align:center}
+.hub-stamp{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px dashed var(--sage);color:#2F5A43;border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:700;box-shadow:var(--shadow-sm)}
+.hub-stamp svg{color:var(--sage);flex:none}
+.sib-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.sib-card{position:relative;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px 17px 17px;text-decoration:none;color:var(--navy);box-shadow:var(--shadow-sm);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.sib-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--line-2)}
+.sib-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sib-ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--coral-soft);color:var(--coral);flex:none}
+.sib-card.sib-chore .sib-ic{background:var(--butter-soft);color:#A27212}
+.sib-card.sib-read .sib-ic{background:var(--sage-soft);color:#3F6B51}
+.sib-card.sib-sight .sib-ic{background:var(--sky-soft);color:var(--sky)}
+.sib-card.sib-quiz .sib-ic{background:var(--plum-soft);color:var(--plum)}
+.sib-price{display:inline-flex;align-items:center;font-size:11px;font-weight:700;color:var(--navy);background:var(--cream-2);border:1px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.sib-price.free{background:var(--sage-soft);border-color:#C9DFCF;color:#2F5A43}
+.sib-card h3{font-size:20px;margin:13px 0 3px;line-height:1.12}
+.sib-tag{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);line-height:1.35}
+.sib-card p{font-size:12.8px;line-height:1.5;color:var(--muted);margin:8px 0 14px;flex:1}
+.sib-go{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--coral-dark);white-space:nowrap}
+.sib-go svg{width:12px;height:12px;flex:none}
+.maker-bar{margin-top:24px;background:var(--navy);color:#DDE5F1;border-radius:24px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;box-shadow:var(--shadow-md)}
+.maker-id{display:flex;align-items:center;gap:13px;min-width:0}
+.maker-avatar{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--butter),var(--coral));color:var(--navy);display:flex;align-items:center;justify-content:center;line-height:1;flex:none;font-family:var(--font-display);font-weight:700;font-size:19px}
+.maker-id strong{display:block;color:#fff;font-size:15px;font-weight:700;line-height:1.3}
+.maker-id > div > span{display:block;font-size:12.5px;color:#A9B7CC;line-height:1.4}
+.maker-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.maker-etsy{display:inline-flex;align-items:center;gap:7px;background:#fff;color:var(--navy);border-radius:999px;padding:10px 16px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+.maker-etsy:hover{background:var(--cream-2)}
+.maker-etsy svg{width:14px;height:14px;flex:none}
+.maker-etsy svg:first-child{color:var(--coral)}
 
 /* ---------- Footer ---------- */
 footer{background:#131D30;color:#93A0B5;padding:38px 24px 30px;font-size:13.5px}
@@ -595,6 +631,7 @@ footer{background:#131D30;color:#93A0B5;padding:38px 24px 30px;font-size:13.5px}
   body.print-full #printPage{display:none!important}
   body.print-full #printFull{display:block!important}
   .wkpage{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  .family-hub,.pill-link,.sib-card,.maker-bar{display:none!important}
 }
 
 /* ============================================================
@@ -602,6 +639,8 @@ footer{background:#131D30;color:#93A0B5;padding:38px 24px 30px;font-size:13.5px}
    ============================================================ */
 @media (max-width:1060px){
   .nav-links{display:none}
+  .sib-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sib-card:nth-child(5){grid-column:1/-1}
   .hero{grid-template-columns:1fr;gap:44px;padding-top:42px}
   .hero-visual{width:100%;max-width:520px;margin:0 auto}
   .builder-card{grid-template-columns:1fr}
@@ -655,6 +694,11 @@ footer{background:#131D30;color:#93A0B5;padding:38px 24px 30px;font-size:13.5px}
   .admin-row span:nth-child(3){grid-column:1/-1;color:var(--muted)}
   .foot-in{flex-direction:column;gap:20px}
   .cta-band{padding:60px 16px}
+  .sib-grid{grid-template-columns:1fr}
+  .sib-card:nth-child(5){grid-column:auto}
+  .maker-bar{padding:18px;border-radius:20px}
+  .maker-links{width:100%}
+  .maker-etsy{width:100%;justify-content:center}
 }
 @media (max-width:420px){
   .hero-visual{min-height:440px}
@@ -687,6 +731,7 @@ footer{background:#131D30;color:#93A0B5;padding:38px 24px 30px;font-size:13.5px}
       <a href="#why">Why PrintSpark</a>
       <a href="#how">How it works</a>
       <a href="#faq">FAQ</a>
+      <a href="#family">More tools</a>
     </nav>
     <div class="nav-cta">
       <span class="nav-price"><strong>$1.99</strong> Founder Pass · one-time</span>
@@ -712,6 +757,7 @@ footer{background:#131D30;color:#93A0B5;padding:38px 24px 30px;font-size:13.5px}
         <span class="pill"><span data-ui="check" data-size="14"></span> US Letter &amp; A4</span>
         <span class="pill"><span data-ui="check" data-size="14"></span> 80 unique workbooks · 1,600+ pages</span>
         <span class="pill"><span data-ui="check" data-size="14"></span> Unlimited template generations</span>
+        <a class="pill pill-link" href="#family">All 5 tools ↓</a>
       </div>
     </div>
 
@@ -997,6 +1043,69 @@ footer{background:#131D30;color:#93A0B5;padding:38px 24px 30px;font-size:13.5px}
       </div>
     </div>
   </section>
+
+  <!-- ============================ FAMILY HUB: ALL 5 TOOLS ============================ -->
+  <section class="section family-hub" id="family">
+    <div class="section-in">
+      <div class="sec-head" style="margin-bottom:26px">
+        <span class="sec-eyebrow">More from WorkingNotion — All 5 Printable Tools</span>
+        <h2>Five printable tools, one little family</h2>
+        <p>PrintSpark is one of five printable apps we make for busy families — each a one-time purchase (or completely free), never a subscription. Plus our Etsy shop for handmade digital downloads.</p>
+      </div>
+      <div class="hub-stamp-row">
+        <span class="hub-stamp"><span data-ui="gift" data-size="16"></span> ChoreSpark is 100% free — every chart, every scene, no signup</span>
+      </div>
+      <div class="sib-grid">
+        <a class="sib-card sib-chore" href="https://printspark.site/chore/" target="_blank" rel="noopener">
+          <span class="sib-top"><span class="sib-ic"><span data-ui="gift" data-size="22"></span></span><span class="sib-price free">FREE</span></span>
+          <h3>ChoreSpark</h3>
+          <span class="sib-tag">Sticker reward charts</span>
+          <p>Pastel sticker reward charts, routine boards and storybook sticker scenes — 100% free, no signup, no watermark.</p>
+          <span class="sib-go">Visit ChoreSpark <span data-ui="arrow" data-size="12"></span></span>
+        </a>
+        <a class="sib-card sib-read" href="https://printspark.site/read/" target="_blank" rel="noopener">
+          <span class="sib-top"><span class="sib-ic"><span data-ui="chat" data-size="22"></span></span><span class="sib-price">$1.99</span></span>
+          <h3>ReadSpark</h3>
+          <span class="sib-tag">Bedtime reading guides</span>
+          <p>Turn any book into a 5-minute bedtime talk — questions, vocabulary cards and a printable 1-page reading sheet.</p>
+          <span class="sib-go">Visit ReadSpark <span data-ui="arrow" data-size="12"></span></span>
+        </a>
+        <a class="sib-card sib-sight" href="https://printspark.site/sight/" target="_blank" rel="noopener">
+          <span class="sib-top"><span class="sib-ic"><span data-ui="eye" data-size="22"></span></span><span class="sib-price">$0.99</span></span>
+          <h3>SightSpark</h3>
+          <span class="sib-tag">Sight words &amp; phonics</span>
+          <p>Phonics and sight-word flashcards, 4×4 bingo boards and tracing packs — printed at home in minutes.</p>
+          <span class="sib-go">Visit SightSpark <span data-ui="arrow" data-size="12"></span></span>
+        </a>
+        <a class="sib-card sib-quiz" href="https://printspark.site/math/" target="_blank" rel="noopener">
+          <span class="sib-top"><span class="sib-ic"><span data-ui="calc" data-size="22"></span></span><span class="sib-price">$0.99</span></span>
+          <h3>QuizSpark</h3>
+          <span class="sib-tag">Timed math drills</span>
+          <p>5-minute timed math drills with auto answer keys — a calm daily habit for busy mornings and homework time.</p>
+          <span class="sib-go">Visit QuizSpark <span data-ui="arrow" data-size="12"></span></span>
+        </a>
+        <a class="sib-card sib-etsy" href="https://www.etsy.com/shop/WorkingNotion" target="_blank" rel="noopener">
+          <span class="sib-top"><span class="sib-ic"><span data-ui="shop" data-size="22"></span></span><span class="sib-price">Etsy</span></span>
+          <h3>WorkingNotion Etsy Shop</h3>
+          <span class="sib-tag">Digital downloads</span>
+          <p>Handmade printable workbooks, sticker boards and digital downloads — the full WorkingNotion collection in one shop.</p>
+          <span class="sib-go">Open Etsy shop <span data-ui="arrow" data-size="12"></span></span>
+        </a>
+      </div>
+      <div class="maker-bar">
+        <div class="maker-id">
+          <span class="maker-avatar" aria-hidden="true">W</span>
+          <div>
+            <strong>Made by @biojelly_workingnotion · WorkingNotion</strong>
+            <span>Handmade printable sticker boards, workbooks and digital downloads — browse the full collection on Etsy.</span>
+          </div>
+        </div>
+        <div class="maker-links">
+          <a class="maker-etsy" href="https://www.etsy.com/shop/WorkingNotion" target="_blank" rel="noopener"><span data-ui="shop" data-size="14"></span> Etsy shop · WorkingNotion <span data-ui="arrow" data-size="12"></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <!-- ============================ FOOTER ============================ -->
@@ -1015,6 +1124,7 @@ footer{background:#131D30;color:#93A0B5;padding:38px 24px 30px;font-size:13.5px}
         <a href="#why">Why PrintSpark</a>
         <a href="#how">How it works</a>
         <a href="#faq">FAQ</a>
+        <a href="#family">More tools</a>
       </nav>
       <nav class="foot-legal" aria-label="Legal and support">
         <button type="button" class="foot-link-btn js-open-policy" data-policy="privacy">Privacy Policy</button>
@@ -1256,7 +1366,13 @@ var UI = {
   layout:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9 H21 M9 9 V20"/>',
   wallet:'<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10 H21 M16 14.5 h2"/>',
   scissors:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5 L20 18 M8.5 16.5 L20 6"/>',
-  bell:'<path d="M6 16 V11 a6 6 0 0 1 12 0 v5 l2 2 H4 z"/><path d="M10 21 a2 2 0 0 0 4 0"/>'
+  bell:'<path d="M6 16 V11 a6 6 0 0 1 12 0 v5 l2 2 H4 z"/><path d="M10 21 a2 2 0 0 0 4 0"/>',
+  book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/><path d="M8.5 7.5h7"/>',
+  chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+  eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+  calc:'<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h2M12 12h2M15.5 12h.01M8.5 16h2M12 16h2M15.5 16h.01"/>',
+  shop:'<path d="M4.5 9.5L5.6 4.5h12.8l1.1 5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-5h5v5"/><path d="M4.5 9.5a2.5 2.5 0 0 0 5 0M9.5 9.5a2.5 2.5 0 0 0 5 0M14.5 9.5a2.5 2.5 0 0 0 5 0"/>',
+  gift:'<rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12"/><path d="M12 8c-1.5-3.5-5-3.5-5-1.3S9.5 8 12 8zM12 8c1.5-3.5 5-3.5 5-1.3S14.5 8 12 8z"/>'
 };
 var UI_FILLED = { spark:true };
 
