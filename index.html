@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PrintSpark — Personalized Printable Workbooks for Kids, Ready in 60 Seconds</title>
-<meta name="description" content="PrintSpark turns your child's name, age and favorite theme into a print-ready 20-page workbook on US Letter or A4. Preview page 1 free — unlock the $1.99 Founder Pass: unlimited 20-page workbook generations, one time, no subscription.">
+<meta name="description" content="PrintSpark turns your child's name, age and favorite theme into a print-ready 20-page workbook on US Letter or A4. Preview page 1 free — unlock the $1.99 Founder Pass: unlimited 20-page workbooks (80 unique workbooks · 1,600+ printable pages), one time, no subscription.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
@@ -197,9 +197,10 @@ img,svg{display:block}
 .lc-desc{display:block;font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.4}
 
 .unlock-banner{margin-top:22px;background:var(--navy);color:#fff;border-radius:24px;padding:26px 30px;display:flex;align-items:center;gap:24px;justify-content:space-between;flex-wrap:wrap;box-shadow:var(--shadow-md)}
+.unlock-banner > div:first-child{flex:1 1 480px;min-width:0}
 .unlock-banner h3{font-family:var(--font-display);font-weight:600;font-size:26px;color:#fff;margin:0 0 5px}
-.unlock-banner p{margin:0;color:#C6D1E2;font-size:14.5px;max-width:520px}
-.ub-actions{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.unlock-banner p{margin:0;color:#C6D1E2;font-size:14.5px;max-width:560px}
+.ub-actions{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
 .ub-alt{font-size:12.5px;color:#B7C3D6}
 .ub-alt s{opacity:.65}
 .ub-alt strong{color:var(--butter)}
@@ -259,6 +260,10 @@ footer{background:#131D30;color:#93A0B5;padding:38px 24px 30px;font-size:13.5px}
 .foot-links{display:flex;gap:22px;flex-wrap:wrap}
 .foot-links a{color:#C9D3E3;text-decoration:none}
 .foot-links a:hover{color:#fff}
+.foot-links-wrap{display:flex;flex-direction:column;gap:12px}
+.foot-legal{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center;font-size:13px}
+.foot-legal a,.foot-link-btn{color:#C9D3E3;text-decoration:none;background:none;border:0;padding:0;font:inherit;cursor:pointer}
+.foot-legal a:hover,.foot-link-btn:hover{color:#fff;text-decoration:underline;text-underline-offset:2px}
 .foot-meta p{max-width:330px;color:#7F8DA4;font-size:12.5px;line-height:1.55}
 .admin-link{margin-top:8px;background:none;border:0;padding:2px 0;color:#71809A;font-size:12px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .admin-link:hover{color:#C9D3E3}
@@ -446,6 +451,20 @@ footer{background:#131D30;color:#93A0B5;padding:38px 24px 30px;font-size:13.5px}
 .co-submit{width:100%;margin-top:14px;white-space:normal;line-height:1.25}
 .co-fine{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5;text-align:center}
 .co-fine code,.admin-list code{background:#F0E9DD;border-radius:4px;padding:1px 5px;font-size:11.5px}
+
+/* ---------- Policy modals (Privacy / Terms) ---------- */
+.modal-policy{width:min(720px,100%)}
+.policy-updated{display:inline-block;font-size:12px;font-weight:600;color:var(--muted);background:#F0E9DD;border-radius:999px;padding:3px 10px;margin-top:2px}
+.policy-body{margin-top:14px;font-size:14px;line-height:1.65;color:var(--navy-2)}
+.policy-body h3{font-family:var(--font-body);font-size:14.5px;font-weight:700;letter-spacing:0;color:var(--navy);margin:18px 0 4px}
+.policy-body h3:first-child{margin-top:0}
+.policy-body p{margin:0 0 8px;color:var(--muted)}
+.policy-body ul{margin:4px 0 8px;padding-left:18px;color:var(--muted)}
+.policy-body li{margin-bottom:5px}
+.policy-body a,.text-link{color:var(--coral-dark);font-weight:600}
+.text-link{background:none;border:0;padding:0;font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.policy-body a{text-decoration:underline;text-underline-offset:2px}
+.policy-close-row{display:flex;justify-content:flex-end;margin-top:18px}
 
 #coSuccessView{text-align:left}
 .success-ic{width:56px;height:56px;border-radius:50%;background:var(--sage-soft);color:#3F6B51;display:grid;place-items:center;margin-bottom:12px}
@@ -682,7 +701,7 @@ footer{background:#131D30;color:#93A0B5;padding:38px 24px 30px;font-size:13.5px}
     <div class="hero-copy">
       <span class="hero-chip"><span class="dot"><span data-ui="spark" data-size="13"></span></span> Personalized printable workbooks · Ages 3–9 (Pre-K to Grade 3)</span>
       <h1>Personalized printable workbooks for kids — <em>ready in 60 seconds.</em></h1>
-      <p class="lead">Type your child’s name, pick a theme they love, and watch a real, print-ready workbook page appear. <strong>Preview page 1 free</strong> — then unlock <strong>20-page workbooks</strong> with unlimited generations forever for <strong>$1.99, once.</strong></p>
+      <p class="lead">Type your child’s name, pick a theme they love, and watch a real, print-ready workbook page appear. <strong>Preview page 1 free</strong> — then unlock <strong>unlimited 20-page workbooks (80 ready-made workbooks · 1,600+ printable pages)</strong> with unlimited generations forever for <strong>$1.99, once.</strong></p>
       <div class="hero-ctas">
         <a class="btn btn-coral btn-lg" href="#builder">Build my free preview</a>
         <a class="btn btn-ghost btn-lg" href="#how">See how it works</a>
@@ -691,7 +710,7 @@ footer{background:#131D30;color:#93A0B5;padding:38px 24px 30px;font-size:13.5px}
         <span class="pill"><span data-ui="check" data-size="14"></span> $1.99 Founder Pass · one-time</span>
         <span class="pill"><span data-ui="check" data-size="14"></span> No subscription</span>
         <span class="pill"><span data-ui="check" data-size="14"></span> US Letter &amp; A4</span>
-        <span class="pill"><span data-ui="check" data-size="14"></span> 20-page workbooks</span>
+        <span class="pill"><span data-ui="check" data-size="14"></span> 80 unique workbooks · 1,600+ pages</span>
         <span class="pill"><span data-ui="check" data-size="14"></span> Unlimited template generations</span>
       </div>
     </div>
@@ -713,7 +732,7 @@ footer{background:#131D30;color:#93A0B5;padding:38px 24px 30px;font-size:13.5px}
         <div class="hv-rows" id="hvRows"></div>
         <div class="hv-trace" id="hvTrace"></div>
       </div>
-      <div class="hv-badge hv-badge-1"><span data-ui="lock" data-size="17"></span> 20 printable pages</div>
+      <div class="hv-badge hv-badge-1"><span data-ui="lock" data-size="17"></span> 1,600+ printable pages</div>
       <div class="hv-badge hv-badge-2">
         <span class="hv-price">$1.99</span>
         <span class="hv-price-sub">Founder Pass<br>one-time</span>
@@ -728,7 +747,7 @@ footer{background:#131D30;color:#93A0B5;padding:38px 24px 30px;font-size:13.5px}
       <span class="strip-item"><span data-ui="printer" data-size="16"></span> Real US Letter &amp; A4 page sizes</span>
       <span class="strip-item"><span data-ui="leaf" data-size="16"></span> Ink-friendly line art</span>
       <span class="strip-item"><span data-ui="heart" data-size="16"></span> Made for ages 3–9 (Pre-K to Grade 3)</span>
-      <span class="strip-item"><span data-ui="infinity" data-size="16"></span> 20-page workbooks · unlimited generations</span>
+      <span class="strip-item"><span data-ui="infinity" data-size="16"></span> Unlimited 20-page workbooks · 1,600+ pages</span>
     </div>
   </div>
 
@@ -833,18 +852,18 @@ footer{background:#131D30;color:#93A0B5;padding:38px 24px 30px;font-size:13.5px}
           <span class="sec-eyebrow">Pages 2–20</span>
           <h3>Five sample pages from inside</h3>
         </div>
-        <p class="locked-note">Founder Pass unlocks all 20 pages — print as many times as you like.</p>
+        <p class="locked-note">Founder Pass unlocks all 20 pages of every workbook — 1,600+ printable pages. Print as many times as you like.</p>
       </div>
       <div class="locked-grid" id="lockedGrid"></div>
 
       <div class="unlock-banner">
         <div>
-          <h3>Unlock all 20 printable pages</h3>
-          <p id="unlockLine">Maya’s complete 20-page workbook — personalized PDF, print-ready on US Letter or A4. Founder Pass: $1.99 one-time, unlimited template generations, no subscription.</p>
+          <h3>Unlock Unlimited 20-Page Workbooks (1,600+ Pages!) — $1.99</h3>
+          <p id="unlockLine">Maya’s complete 20-page workbook is ready to unlock — personalized PDF, print-ready on US Letter or A4. The Founder Pass ($1.99 one-time) unlocks all 80 unique 20-page workbooks (4 ages × 5 themes × 4 packs = 1,600+ printable pages) plus unlimited custom names, forever — no subscription.</p>
         </div>
         <div class="ub-actions">
-          <button type="button" class="btn btn-coral btn-lg js-open-checkout">Unlock All 20 Pages — $1.99 Founder Pass</button>
-          <span class="ub-alt">Early-Bird Launch Price · <strong>Lifetime Unlimited Template Workbooks</strong></span>
+          <button type="button" class="btn btn-coral btn-lg js-open-checkout">Unlock Unlimited 20-Page Workbooks — $1.99</button>
+          <span class="ub-alt">Early-Bird Launch Price · <strong>80 unique workbooks · 1,600+ printable pages</strong></span>
         </div>
       </div>
     </div>
@@ -892,7 +911,7 @@ footer{background:#131D30;color:#93A0B5;padding:38px 24px 30px;font-size:13.5px}
           <div class="why-ic"><span data-ui="wallet" data-size="22"></span></div>
           <h3>No subscription</h3>
           <div class="vs vs-bad"><span class="vs-tag">ChatGPT</span><p>ChatGPT Plus: $20/month for a pile of tools you don’t need.</p></div>
-          <div class="vs vs-good"><span class="vs-tag">PrintSpark</span><p>$1.99 Founder Pass (early-bird launch price) — 20-page workbooks with unlimited template generations forever. Includes all current &amp; future template themes (Ages 3–9 / Pre-K to Grade 3).</p></div>
+          <div class="vs vs-good"><span class="vs-tag">PrintSpark</span><p>$1.99 Founder Pass (early-bird launch price) — 80 unique 20-page workbooks across 4 ages × 5 themes × 4 packs (1,600+ printable pages), plus unlimited custom names, with unlimited template generations forever. Includes all current &amp; future template themes (Ages 3–9 / Pre-K to Grade 3).</p></div>
         </article>
       </div>
       <p class="why-foot">ChatGPT Plus pricing shown for comparison, as of December 2026.</p>
@@ -919,8 +938,8 @@ footer{background:#131D30;color:#93A0B5;padding:38px 24px 30px;font-size:13.5px}
         </div>
         <div class="step">
           <span class="step-num">3</span>
-          <h3>Unlock all 20 pages — $1.99</h3>
-          <p>Founder Pass: one-time payment, no subscription. Unlimited 20-page workbook generations, on US Letter or A4.</p>
+          <h3>Unlock unlimited 20-page workbooks — $1.99</h3>
+          <p>Founder Pass: one-time payment, no subscription. Unlock all 80 unique 20-page workbooks (4 ages × 5 themes × 4 packs = 1,600+ printable pages) plus unlimited custom names, on US Letter or A4.</p>
         </div>
       </div>
     </div>
@@ -936,11 +955,11 @@ footer{background:#131D30;color:#93A0B5;padding:38px 24px 30px;font-size:13.5px}
       <div class="faq-list">
         <details class="faq">
           <summary>Is PrintSpark a subscription?</summary>
-          <p class="faq-a">No. The Founder Pass is a one-time $1.99 early-bird launch price and includes unlimited template workbook generations forever — 20-page printable workbooks for any name, age or theme. Includes all current &amp; future template themes (Ages 3–9 / Pre-K to Grade 3) — zero API cost, no subscription. Optional future AI custom illustration packs sold separately. There is no recurring charge and nothing to cancel.</p>
+          <p class="faq-a">No. The Founder Pass is a one-time $1.99 early-bird launch price and includes unlimited template workbook generations forever — 80 unique 20-page printable workbooks across 4 ages × 5 themes × 4 packs (1,600+ printable pages), plus unlimited custom names. Includes all current &amp; future template themes (Ages 3–9 / Pre-K to Grade 3) — zero API cost, no subscription. Optional future AI custom illustration packs sold separately. There is no recurring charge and nothing to cancel.</p>
         </details>
         <details class="faq">
           <summary>What do I get for $1.99?</summary>
-          <p class="faq-a">All 20 pages of your child’s personalized workbook — cover, tracing, math, words, cut-and-play, puzzles and a completion certificate — print-ready on US Letter or A4. The Founder Pass also unlocks unlimited generations forever, so you can print new 20-page workbooks for any name, age (Pre-K to Grade 3) and theme as often as you like.</p>
+          <p class="faq-a">The Founder Pass unlocks unlimited 20-page workbooks — 4 ages × 5 themes × 4 packs = 80 unique workbooks (1,600+ printable pages), plus unlimited workbooks with any custom name you type. Each 20-page workbook includes the full run of pages — cover, tracing, math, words, cut-and-play, puzzles and a completion certificate — print-ready on US Letter or A4. You can print new workbooks for any name, age (Pre-K to Grade 3) and theme as often as you like, forever.</p>
         </details>
         <details class="faq">
           <summary>Can I print this at home?</summary>
@@ -971,7 +990,7 @@ footer{background:#131D30;color:#93A0B5;padding:38px 24px 30px;font-size:13.5px}
     <div class="cta-in">
       <span class="sec-eyebrow light">Ready in 60 seconds</span>
       <h2>Give them a workbook with their name on it.</h2>
-      <p>Preview page 1 free — no email needed. Unlock the full 20-page Founder Pass for $1.99, once.</p>
+      <p>Preview page 1 free — no email needed. Unlock unlimited 20-page workbooks (1,600+ pages!) with the $1.99 Founder Pass, once.</p>
       <div class="cta-btns">
         <a class="btn btn-coral btn-lg" href="#builder">Build my free preview</a>
         <button type="button" class="btn btn-light btn-lg js-open-checkout">Get the Founder Pass — $1.99</button>
@@ -990,12 +1009,19 @@ footer{background:#131D30;color:#93A0B5;padding:38px 24px 30px;font-size:13.5px}
       </a>
       <p>Personalized printable workbooks for kids — ready in 60 seconds.</p>
     </div>
-    <nav class="foot-links" aria-label="Footer">
-      <a href="#builder">Builder</a>
-      <a href="#why">Why PrintSpark</a>
-      <a href="#how">How it works</a>
-      <a href="#faq">FAQ</a>
-    </nav>
+    <div class="foot-links-wrap">
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#builder">Builder</a>
+        <a href="#why">Why PrintSpark</a>
+        <a href="#how">How it works</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <nav class="foot-legal" aria-label="Legal and support">
+        <button type="button" class="foot-link-btn js-open-policy" data-policy="privacy">Privacy Policy</button>
+        <button type="button" class="foot-link-btn js-open-policy" data-policy="terms">Terms of Service</button>
+        <a href="mailto:kkrpost87@gmail.com">Support: kkrpost87@gmail.com</a>
+      </nav>
+    </div>
     <div class="foot-meta">
       <p>PrintSpark is in pre-launch. Checkout runs in validation mode — no payment is collected and no card details are ever requested.</p>
       <button type="button" class="admin-link" id="adminToggle">Pre-launch admin</button>
@@ -1024,12 +1050,12 @@ footer{background:#131D30;color:#93A0B5;padding:38px 24px 30px;font-size:13.5px}
           <span class="plan-radio" aria-hidden="true"></span>
           <span class="plan-body">
             <span class="plan-top"><span class="plan-name">Founder Pass <span class="plan-flag">Early-Bird Launch Price</span></span><span class="plan-price">$1.99<small>one-time · lifetime</small></span></span>
-            <span class="plan-sub">20-page printable workbooks · unlimited generations forever</span>
+            <span class="plan-sub">Unlimited 20-page workbooks · 80 unique workbooks · 1,600+ printable pages</span>
             <span class="plan-perk">Lifetime Unlimited Template Workbooks · No Subscription</span>
           </span>
         </label>
       </div>
-      <p class="founder-fine"><strong>Founder Pass includes</strong> all current &amp; future template themes (Ages 3–9 / Pre-K to Grade 3) — zero API cost, no subscription. Optional future AI custom illustration packs sold separately.</p>
+      <p class="founder-fine"><strong>Founder Pass includes</strong> unlimited 20-page workbooks — 80 unique workbooks across 4 ages × 5 themes × 4 packs (1,600+ printable pages) plus unlimited custom names — all current &amp; future template themes (Ages 3–9 / Pre-K to Grade 3), zero API cost, no subscription. Optional future AI custom illustration packs sold separately.</p>
 
       <form id="coForm" novalidate>
         <label class="f-label" for="coEmail">Email for launch alert &amp; free first-pack coupon</label>
@@ -1037,6 +1063,7 @@ footer{background:#131D30;color:#93A0B5;padding:38px 24px 30px;font-size:13.5px}
         <p class="form-err" id="coError" hidden>Please enter a valid email address.</p>
         <button type="submit" class="btn btn-coral btn-lg co-submit" id="coSubmit">Reserve my Founder Pass &amp; get the free coupon</button>
         <p class="co-fine">Nothing is charged today. We’ll email you once at launch with your checkout link and coupon. No spam.</p>
+        <p class="co-fine">By reserving, you agree to our <button type="button" class="text-link js-open-policy" data-policy="privacy">Privacy Policy</button> and <button type="button" class="text-link js-open-policy" data-policy="terms">Terms of Service</button>.</p>
       </form>
     </div>
 
@@ -1081,6 +1108,94 @@ footer{background:#131D30;color:#93A0B5;padding:38px 24px 30px;font-size:13.5px}
     </div>
     <div class="admin-list" id="adminList"></div>
     <p class="co-fine">Console shortcut: <code>PrintSparkAdmin.exportCsv()</code> · <code>PrintSparkAdmin.getLeads()</code></p>
+  </div>
+</div>
+
+<!-- ============================ PRIVACY POLICY MODAL ============================ -->
+<div class="modal-backdrop" id="privacyBackdrop" hidden>
+  <div class="modal modal-policy" role="dialog" aria-modal="true" aria-labelledby="privacyTitle" id="privacyModal" tabindex="-1">
+    <button type="button" class="modal-close" data-close-policy aria-label="Close Privacy Policy"><span data-ui="x" data-size="18"></span></button>
+    <span class="modal-eyebrow">Legal</span>
+    <h2 id="privacyTitle">Privacy Policy</h2>
+    <span class="policy-updated">Last updated: December 24, 2026</span>
+    <div class="policy-body">
+      <p>PrintSpark (“we”, “us”, “our”) provides personalized, printable children’s activity workbooks. This Privacy Policy explains what information we collect when you use this website, how we use it, and how you can ask us to delete it.</p>
+
+      <h3>1. Information we collect</h3>
+      <ul>
+        <li><strong>Pre-launch reservation email.</strong> While PrintSpark is in pre-launch validation mode, the email address you enter is saved only in your own browser (browser localStorage: <code>printspark_leads</code>, <code>printspark_last_email</code>). It is not sent to a server. When live checkout opens, the email you provide is used only to send your launch alert and free first-pack coupon.</li>
+        <li><strong>Workbook details.</strong> The child’s name, age, theme, pack type and paper size you enter are used only in your browser to generate your preview and workbook pages. No account is required. We recommend using a first name only.</li>
+        <li><strong>Payment information (live checkout).</strong> When live checkout is available, payments are processed by <strong>Creem</strong>, our third-party payment provider and Merchant of Record (MoR). Creem collects and processes your payment and billing details (such as card information and billing address) directly under Creem’s own privacy policy. We do not receive or store your full card number.</li>
+        <li><strong>Cookies and local storage.</strong> PrintSpark uses browser local storage to remember your reservation and email on your device. We do not use advertising or cross-site tracking cookies. You can clear this data at any time from your browser settings.</li>
+        <li><strong>Hosting logs.</strong> This site is hosted on GitHub Pages. GitHub may process standard technical information (such as IP address and browser type) to deliver and secure the site.</li>
+      </ul>
+
+      <h3>2. How we use information</h3>
+      <p>We use the information described above to generate and display your workbooks, send the launch alert and coupon you asked for, process your purchase through Creem, respond to your support requests, and meet our legal obligations. We do not sell or rent personal information.</p>
+
+      <h3>3. Sharing</h3>
+      <p>We share information only with service providers who help us run PrintSpark — Creem (payments, as Merchant of Record) and GitHub Pages (hosting) — and where required by law.</p>
+
+      <h3>4. Children’s privacy</h3>
+      <p>PrintSpark is designed for parents, teachers and guardians. We do not knowingly collect personal information from children under 13. A child’s first name entered by an adult is used only to personalize the workbook and stays in the browser.</p>
+
+      <h3>5. Data retention and deletion</h3>
+      <p>Reservation data stored in your browser remains on your device until you clear it. To request access to, correction of, or deletion of any personal information you have provided (such as an email address for launch alerts), email <a href="mailto:kkrpost87@gmail.com">kkrpost87@gmail.com</a>. We will act on deletion requests within 30 days.</p>
+
+      <h3>6. Contact</h3>
+      <p>Questions about this Privacy Policy or your data: <a href="mailto:kkrpost87@gmail.com">kkrpost87@gmail.com</a>.</p>
+
+      <h3>7. Changes to this policy</h3>
+      <p>We may update this Privacy Policy from time to time. The updated version will be posted on this page with a new “Last updated” date.</p>
+    </div>
+    <div class="policy-close-row"><button type="button" class="btn btn-navy" data-close-policy>Close</button></div>
+  </div>
+</div>
+
+<!-- ============================ TERMS OF SERVICE MODAL ============================ -->
+<div class="modal-backdrop" id="termsBackdrop" hidden>
+  <div class="modal modal-policy" role="dialog" aria-modal="true" aria-labelledby="termsTitle" id="termsModal" tabindex="-1">
+    <button type="button" class="modal-close" data-close-policy aria-label="Close Terms of Service"><span data-ui="x" data-size="18"></span></button>
+    <span class="modal-eyebrow">Legal</span>
+    <h2 id="termsTitle">Terms of Service</h2>
+    <span class="policy-updated">Last updated: December 24, 2026</span>
+    <div class="policy-body">
+      <p>By accessing or using PrintSpark (the “Service”), you agree to these Terms of Service. If you do not agree, please do not use the Service.</p>
+
+      <h3>1. The Service</h3>
+      <p>PrintSpark sells digital, printable activity workbooks for children. Every workbook is a digital product — print-ready pages generated in your browser, ready to print on US Letter or A4. No physical product is shipped.</p>
+
+      <h3>2. Founder Pass — what you get</h3>
+      <p>The Founder Pass is a one-time <strong>$1.99</strong> purchase (early-bird launch price, no subscription). It grants you a lifetime, unlimited license to generate and print template workbooks in PrintSpark: 4 ages × 5 themes × 4 packs = 80 unique 20-page workbooks (1,600+ printable pages), plus unlimited workbooks with any custom name you type, across all current and future template themes (Ages 3–9 / Pre-K to Grade 3). Optional future AI custom illustration packs are sold separately and are not included in the Founder Pass.</p>
+
+      <h3>3. Personal and classroom use (non-commercial)</h3>
+      <p>You may print unlimited copies for your own child or family and for the students in your own classroom, as many times as you like. You may not resell, redistribute, share, publish or sublicense the workbooks, templates or files, or use them for any commercial purpose.</p>
+
+      <h3>4. Payments</h3>
+      <p>When live checkout is open, payments are securely processed by <strong>Creem</strong> as our Merchant of Record (MoR). Creem handles your payment method and applicable taxes, and your purchase is also subject to Creem’s terms and policies. During pre-launch validation mode, no payment is taken and no card details are requested.</p>
+
+      <h3>5. Refunds</h3>
+      <p>Because workbooks are digital products delivered instantly, all sales are generally final. However, if you have any problem with your purchase — a payment issue, a page that will not open or print, or anything that is not working as described — email <a href="mailto:kkrpost87@gmail.com">kkrpost87@gmail.com</a> within 14 days of purchase and we will fix the issue or issue a refund.</p>
+
+      <h3>6. Intellectual property</h3>
+      <p>All workbook content, illustrations, templates and website materials are owned by PrintSpark and are licensed to you, not sold. Your license is subject to these Terms.</p>
+
+      <h3>7. Acceptable use</h3>
+      <p>Do not misuse the Service, interfere with its operation, attempt to copy or reverse engineer the templates for redistribution, or use the Service for unlawful purposes.</p>
+
+      <h3>8. Disclaimer</h3>
+      <p>PrintSpark workbooks are supplementary educational materials provided “as is”, without warranties of any kind. They are not a substitute for professional teaching or therapy advice. We aim to keep the Service available and accurate but do not guarantee uninterrupted or error-free operation.</p>
+
+      <h3>9. Limitation of liability</h3>
+      <p>To the fullest extent permitted by law, PrintSpark’s total liability arising from your use of the Service is limited to the amount you paid for the Founder Pass.</p>
+
+      <h3>10. Changes and governing law</h3>
+      <p>We may update these Terms from time to time; the updated version takes effect when posted on this page. These Terms are governed by the laws of the Republic of Korea.</p>
+
+      <h3>11. Contact</h3>
+      <p>Questions about these Terms: <a href="mailto:kkrpost87@gmail.com">kkrpost87@gmail.com</a>.</p>
+    </div>
+    <div class="policy-close-row"><button type="button" class="btn btn-navy" data-close-policy>Close</button></div>
   </div>
 </div>
 
@@ -1264,6 +1379,8 @@ var unlockLine = $('unlockLine');
 var pageRule = $('pageRule');
 var checkoutBackdrop = $('checkoutBackdrop');
 var adminBackdrop = $('adminBackdrop');
+var privacyBackdrop = $('privacyBackdrop');
+var termsBackdrop = $('termsBackdrop');
 var coFormView = $('coFormView');
 var coSuccessView = $('coSuccessView');
 var coForm = $('coForm');
@@ -1541,7 +1658,7 @@ function renderLocked(st){
     var p = data[pi];
     var pageNo = pi + 1;
     var desc = p.desc.replace('{name}', st.name || 'friend');
-    html += '<div class="locked-card js-open-checkout" role="button" tabindex="0" data-page="' + pageNo + '" aria-label="Page ' + pageNo + ': ' + esc(p.title) + '. Locked — unlock all 20 pages for $1.99.">' +
+    html += '<div class="locked-card js-open-checkout" role="button" tabindex="0" data-page="' + pageNo + '" aria-label="Page ' + pageNo + ': ' + esc(p.title) + '. Locked — unlock unlimited 20-page workbooks (1,600+ pages) for $1.99.">' +
       '<span class="lc-thumb"><span class="lc-scale" aria-hidden="true"><div class="wkpage' + (st.age === '8-9' ? ' wk-g3' : '') + '" style="' + themeVarsStyle(th) + 'width:' + paper.w + 'px;height:' + paper.h + 'px">' + p.html + '</div></span>' +
       '<span class="lc-lock"><span class="lock-ic">' + uiIcon('lock', 20) + '</span><span class="lock-txt">Page ' + pageNo + '</span></span></span>' +
       '<span class="lc-info"><span class="lc-num">Page ' + pageNo + '</span><strong>' + esc(p.title) + '</strong><span class="lc-desc">' + esc(desc) + '</span></span>' +
@@ -1606,7 +1723,7 @@ function refresh(){
   });
 
   previewSummary.textContent = (st.name || '—') + ' · ' + AGE_LABEL[st.age] + ' · ' + th.label + ' · ' + PACKS[st.pack].label + ' · ' + paper.label;
-  unlockLine.textContent = (st.name ? st.name + apos(st.name) : 'Your child’s') + ' complete 20-page workbook — personalized PDF, print-ready on ' + paper.short + '. Founder Pass: $1.99 one-time, unlimited template generations, no subscription.';
+  unlockLine.textContent = (st.name ? st.name + apos(st.name) : 'Your child’s') + ' complete 20-page workbook is ready to unlock — personalized PDF, print-ready on ' + paper.short + '. The Founder Pass ($1.99 one-time) unlocks all 80 unique 20-page workbooks (4 ages × 5 themes × 4 packs = 1,600+ printable pages) plus unlimited custom names, forever — no subscription.';
   renderLocked(st);
   syncControls();
   fitPreview();
@@ -2334,7 +2451,7 @@ function setLastEmail(v){
 /* ============================================================
    Modals
    ============================================================ */
-function anyModalOpen(){ return !checkoutBackdrop.hidden || !adminBackdrop.hidden; }
+function anyModalOpen(){ return !checkoutBackdrop.hidden || !adminBackdrop.hidden || !privacyBackdrop.hidden || !termsBackdrop.hidden; }
 function syncScrollLock(){
   document.documentElement.classList.toggle('modal-open', anyModalOpen());
 }
@@ -2346,11 +2463,25 @@ function closeBackdrop(bd){
   bd.hidden = true;
   syncScrollLock();
 }
+function openPolicy(name){
+  var target = name === 'terms' ? termsBackdrop : privacyBackdrop;
+  var other = name === 'terms' ? privacyBackdrop : termsBackdrop;
+  if (!target) return;
+  if (other && !other.hidden) other.hidden = true;
+  openBackdrop(target);
+  var modal = target.querySelector('.modal');
+  try { modal.scrollTop = 0; } catch(e){}
+  try { modal.focus({ preventScroll:true }); } catch(e){}
+}
 checkoutBackdrop.addEventListener('mousedown', function(e){ if (e.target === checkoutBackdrop) closeBackdrop(checkoutBackdrop); });
 adminBackdrop.addEventListener('mousedown', function(e){ if (e.target === adminBackdrop) closeBackdrop(adminBackdrop); });
+privacyBackdrop.addEventListener('mousedown', function(e){ if (e.target === privacyBackdrop) closeBackdrop(privacyBackdrop); });
+termsBackdrop.addEventListener('mousedown', function(e){ if (e.target === termsBackdrop) closeBackdrop(termsBackdrop); });
 document.addEventListener('keydown', function(e){
   if (e.key === 'Escape'){
-    if (!adminBackdrop.hidden) closeBackdrop(adminBackdrop);
+    if (!privacyBackdrop.hidden) closeBackdrop(privacyBackdrop);
+    else if (!termsBackdrop.hidden) closeBackdrop(termsBackdrop);
+    else if (!adminBackdrop.hidden) closeBackdrop(adminBackdrop);
     else if (!checkoutBackdrop.hidden) closeBackdrop(checkoutBackdrop);
   }
 });
@@ -2411,10 +2542,22 @@ document.addEventListener('click', function(e){
     openCheckout(opener.dataset.page || null);
     return;
   }
+  var policyOpener = e.target.closest ? e.target.closest('.js-open-policy') : null;
+  if (policyOpener){
+    e.preventDefault();
+    openPolicy(policyOpener.dataset.policy);
+    return;
+  }
   var closer = e.target.closest ? e.target.closest('[data-close-checkout]') : null;
   if (closer){ closeBackdrop(checkoutBackdrop); return; }
   var adminCloser = e.target.closest ? e.target.closest('[data-close-admin]') : null;
   if (adminCloser){ closeBackdrop(adminBackdrop); return; }
+  var policyCloser = e.target.closest ? e.target.closest('[data-close-policy]') : null;
+  if (policyCloser){
+    if (!privacyBackdrop.hidden) closeBackdrop(privacyBackdrop);
+    if (!termsBackdrop.hidden) closeBackdrop(termsBackdrop);
+    return;
+  }
 });
 document.addEventListener('keydown', function(e){
   if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('locked-card')){
