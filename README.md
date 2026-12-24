@@ -1,6 +1,6 @@
 # PrintSpark — Personalized Printable Workbooks for Kids
 
-**20-page printable workbooks · Unlimited generations forever for $1.99 one-time.**
+**20-page printable workbooks · Unlimited generations forever for $0.99 one-time.**
 
 Live site: https://printspark.site/ · ReadSpark: https://printspark.site/read/ · ChoreSpark (free): https://printspark.site/chore/ · SightSpark: https://printspark.site/sight/ · QuizSpark: https://printspark.site/math/
 
@@ -8,8 +8,8 @@ Live site: https://printspark.site/ · ReadSpark: https://printspark.site/read/ 
 
 | App | Path | Price |
 | --- | --- | --- |
-| PrintSpark — 20-page printable workbooks | `/` (`index.html`) | $1.99 Founder Pass |
-| ReadSpark — 1-page reading guides | `/read/` (`read/index.html`) | $1.99 Founder Pass |
+| PrintSpark — 20-page printable workbooks | `/` (`index.html`) | $0.99 Founder Pass |
+| ReadSpark — 1-page reading guides | `/read/` (`read/index.html`) | $0.99 Founder Pass |
 | ChoreSpark — printable chore / sticker boards | `/chore/` (`chore/index.html`, images in `chore/assets/`) | 100% free (no checkout) |
 | SightSpark — phonics & sight word pack builder | `/sight/` (`sight/index.html`) | $0.99 Founder Pass |
 | QuizSpark — 5-minute math drill builder | `/math/` (`math/index.html`) | $0.99 Founder Pass |
@@ -19,7 +19,7 @@ Each app is a self-contained single HTML file (SightSpark, QuizSpark and ChoreSp
 PrintSpark is a working single-page app. Pick a child's name, age, theme, pack type and paper size and page 1 of a 20-page workbook renders instantly as a real, print-ready page (US Letter or A4).
 
 - **Free preview:** page 1 is always free and live.
-- **Founder Pass ($1.99, Early-Bird Launch Price):** unlimited 20-page printable workbooks — 80 unique workbooks across 4 ages × 5 themes × 4 packs (1,600+ printable pages), plus unlimited custom names — lifetime unlimited template workbook generations, no subscription. Includes all current & future template themes (Ages 3–9 / Pre-K to Grade 3) — zero API cost, no subscription. Optional future AI custom illustration packs sold separately.
+- **Founder Pass ($0.99, Early-Bird Launch Price):** unlimited 20-page printable workbooks — 80 unique workbooks across 4 ages × 5 themes × 4 packs (1,600+ printable pages), plus unlimited custom names — lifetime unlimited template workbook generations, no subscription. Includes all current & future template themes (Ages 3–9 / Pre-K to Grade 3) — zero API cost, no subscription. Optional future AI custom illustration packs sold separately.
 - **Unlock in demo mode:** completing the validation checkout modal, pressing "Test / Download Full 20-page (demo)" in the pre-launch admin panel, or opening `?founder=1` generates the real 20-page workbook (print-ready, "Print all 20 pages").
 
 ## What's inside
@@ -35,11 +35,11 @@ PrintSpark is a working single-page app. Pick a child's name, age, theme, pack t
 
 ## Checkout & validation mode
 
-- `CHECKOUT_CONFIG = { creemUrl: 'https://www.creem.io/product/prod_39SW5moWkfyzRfxHlHTAYV' }` — live Creem payment link for the $1.99 Founder Pass (Return URL `https://printspark.site/?founder=1`). Every `$1.99 Founder Pass` button opens Creem checkout directly. While empty, the validation modal runs (demo mode).
-- `read/index.html` (ReadSpark) uses `CHECKOUT_CONFIG = { creemUrl: 'https://www.creem.io/product/prod_4872VYJ2LH2MmAhryIWp1O' }` — live Creem payment link for the ReadSpark $1.99 Founder Pass (Return URL `https://printspark.site/read/?founder=1`).
+- `CHECKOUT_CONFIG = { creemUrl: 'https://www.creem.io/product/prod_39SW5moWkfyzRfxHlHTAYV?discount_code=PRINTSPARK99' }` — live Creem payment link for the $0.99 Founder Pass (Return URL `https://printspark.site/?founder=1`). Every `$0.99 Founder Pass` button opens Creem checkout directly. Creem's minimum product price is $1.00, so the $1.00 product carries a 1% discount code (`PRINTSPARK99`) pre-applied in the link, making checkout $0.99. While empty, the validation modal runs (demo mode).
+- `read/index.html` (ReadSpark) uses `CHECKOUT_CONFIG = { creemUrl: 'https://www.creem.io/product/prod_4872VYJ2LH2MmAhryIWp1O?discount_code=READSPARK99' }` — live Creem payment link for the ReadSpark $0.99 Founder Pass (Return URL `https://printspark.site/read/?founder=1`), same $1.00 list price with a 1% discount code (`READSPARK99`).
 - `sight/index.html` (SightSpark) uses `CHECKOUT_CONFIG = { creemUrl: 'https://www.creem.io/product/prod_4RPo5Dy42UQjOKUxbQy12Y?discount_code=SIGHTSPARK99' }` — live Creem payment link for the SightSpark $0.99 Founder Pass (Return URL `https://printspark.site/sight/?founder=1`). Creem's minimum product price is $1.00, so the $1.00 product carries a 1% discount code (`SIGHTSPARK99`) pre-applied in the link, making checkout $0.99.
 - `math/index.html` (QuizSpark) uses `CHECKOUT_CONFIG = { creemUrl: 'https://www.creem.io/product/prod_Dvk6M4sLC5gvBBSB2wf4o?discount_code=QUIZSPARK99' }` — live Creem payment link for the QuizSpark $0.99 Founder Pass (Return URL `https://printspark.site/math/?founder=1`), same $1.00 list price with a 1% discount code (`QUIZSPARK99`).
 - `chore/index.html` (ChoreSpark) is 100% free — no checkout link, no paywall, no email form.
 - Validation checkout never asks for card details and processes no payment. Submitting an email stores a reservation in the visitor's browser (`localStorage: printspark_leads`), unlocks the 20-page workbook demo for the session, and shows a launch-alert confirmation with a free first-pack coupon code (`PRESPARK-FREE`). The footer's "Pre-launch admin" opens the local lead list with CSV export (`PrintSparkAdmin.exportCsv()`, `PrintSparkAdmin.getLeads()`).
 
-Pricing shown: Founder Pass **$1.99** (one-time, Early-Bird Launch Price · Lifetime Unlimited Template Workbooks · No Subscription).
+Pricing shown: Founder Pass **$0.99** (one-time, Early-Bird Launch Price · Lifetime Unlimited Template Workbooks · No Subscription).
