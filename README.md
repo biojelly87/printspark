@@ -1,22 +1,28 @@
 # PrintSpark — Personalized Printable Workbooks for Kids
 
-**Ready in 60 seconds. $1.99 one-time · No subscription.**
+**20-page printable workbooks · Unlimited generations forever for $1.99 one-time.**
 
 Live demo: https://biojelly87.github.io/printspark/
 
-PrintSpark is a working single-page MVP. Pick a child's name, age, theme, pack type and paper size and page 1 of a 6-page workbook renders instantly as a real, print-ready page (US Letter or A4). Pages 2–6 are shown as locked previews; the `$1.99` checkout modal runs in validation mode.
+PrintSpark is a working single-page app. Pick a child's name, age, theme, pack type and paper size and page 1 of a 20-page workbook renders instantly as a real, print-ready page (US Letter or A4).
+
+- **Free preview:** page 1 is always free and live.
+- **Founder Pass ($1.99, Early-Bird Launch Price):** 20-page printable workbooks, lifetime unlimited template workbook generations, no subscription. Includes all current & future template themes (Ages 3–9 / Pre-K to Grade 3) — zero API cost, no subscription. Optional future AI custom illustration packs sold separately.
+- **Unlock in demo mode:** completing the validation checkout modal, pressing "Test / Download Full 20-page (demo)" in the pre-launch admin panel, or opening `?founder=1` generates the real 20-page workbook (print-ready, "Print all 20 pages").
 
 ## What's inside
 
 - `index.html` — the whole app: no server, no build step, no backend.
 - **Themes:** Dinosaurs, Space, Ocean, Cute Animals, Fairy Tales (each with its own palette and line-art SVG icon set).
 - **Packs:** Math & Counting, Sight Words & Tracing, Cut & Play Mini Cards, Mixed Fun Pack.
-- **Ages:** 3–4, 5–6, 7–8 — counting range, tracing size and words adapt to the age picked.
-- **Paper:** US Letter (8.5 × 11 in) and A4 (210 × 297 mm), with `@page` rules so "Test Print Sample Page" prints page 1 alone at the exact paper size.
-- **Sales sections:** Why PrintSpark over ChatGPT, 3-step How It Works, FAQ.
+- **Ages:** 3–4, 5–6, 7–8, 8–9 (Grade 3) — counting range, tracing, sight words, arithmetic, vocabulary and puzzles adapt to the age picked. Grade 3 covers multiplication and division facts, two-digit addition and subtraction with regrouping, word problems, Grade 3 vocabulary and sentence completion.
+- **Tracing style:** soft solid light-gray letters (`#bfc6cf`) — no dotted outline letters — on the preview page, hero mockup, locked thumbnails and print output.
+- **20-page workbook generator:** page 1 cover-activity, name writing, tracing, addition, subtraction, multiplication, division, word problems, missing numbers, sight words, word hunts, fill-in-the-blanks, sentence tracing, writing, scissor skills, cut-and-play flashcards, matching pairs, puzzles, review, color by number and a certificate.
+- **Paper:** US Letter (8.5 × 11 in) and A4 (210 × 297 mm), with `@page` rules so "Test Print Sample Page" prints page 1 alone at the exact paper size and "Print all 20 pages" prints the full workbook, one page per sheet.
 
-## Validation mode (pre-launch)
+## Checkout & validation mode
 
-Checkout is a pre-launch validation demo: it never asks for card details and processes no payment. Submitting an email stores a reservation locally in the visitor's browser (`localStorage: printspark_leads`) and shows a launch-alert confirmation with a free first-pack coupon code (`PRESPARK-FREE`). The footer's "Pre-launch admin" opens the local lead list with CSV export (`PrintSparkAdmin.exportCsv()`, `PrintSparkAdmin.getLeads()`).
+- `CHECKOUT_CONFIG = { lemonSqueezyUrl: '' }` — paste a Lemon Squeezy checkout URL between the quotes to send visitors straight to live checkout. While empty, the validation modal runs.
+- Validation checkout never asks for card details and processes no payment. Submitting an email stores a reservation in the visitor's browser (`localStorage: printspark_leads`), unlocks the 20-page workbook demo for the session, and shows a launch-alert confirmation with a free first-pack coupon code (`PRESPARK-FREE`). The footer's "Pre-launch admin" opens the local lead list with CSV export (`PrintSparkAdmin.exportCsv()`, `PrintSparkAdmin.getLeads()`).
 
-Pricing shown: Single Pack **$1.99** (one-time) · 10-Pack Bundle **$9.99** ($0.99/pack).
+Pricing shown: Founder Pass **$1.99** (one-time, Early-Bird Launch Price · Lifetime Unlimited Template Workbooks · No Subscription).
