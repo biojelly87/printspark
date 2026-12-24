@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChoreSpark — Free Printable Reward Charts &amp; Storybook Sticker Boards for Kids</title>
+<meta name="description" content="ChoreSpark turns your child's name, age and favorite storybook scene into a print-ready reward chart, routine board or boutique sticker board on US Letter or A4. 100% free — all 6 chart styles and 4 original storybook scenes, unlimited printing, no signup, no watermark.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ChoreSpark — design tokens & base (same family as PrintSpark)
+   ============================================================ */
+:root{
+  --cream:#FAF5EC; --cream-2:#F4ECDF; --paper:#FFFDF8;
+  --navy:#1B2A45; --navy-2:#2C3D5C; --muted:#5E6B80;
+  --line:#E6DDCD; --line-2:#D8CCB8;
+  --coral:#F2684A; --coral-dark:#D24F33; --coral-soft:#FDE7E0;
+  --sage:#6F9A7E; --sage-soft:#E6F0E8;
+  --butter:#F5C45E; --butter-soft:#FCF1D8; --butter-line:#EDD699;
+  --sky:#4C86C4; --sky-soft:#E3EEF9;
+  --plum:#7C5FA8; --plum-soft:#EFE7F8;
+  --white:#fff;
+  --shadow-sm:0 1px 2px rgba(27,42,69,.06),0 4px 14px rgba(27,42,69,.06);
+  --shadow-md:0 2px 4px rgba(27,42,69,.05),0 14px 34px rgba(27,42,69,.10);
+  --shadow-lg:0 30px 70px rgba(27,42,69,.20);
+  --font-display:'Fraunces',Georgia,'Times New Roman',serif;
+  --font-body:'DM Sans',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --container:1160px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html.modal-open{overflow:hidden}
+body{
+  margin:0;color:var(--navy);font-family:var(--font-body);font-size:16px;line-height:1.6;
+  background-color:var(--cream);
+  background-image:radial-gradient(900px 480px at 90% -60px,#F7E7CC 0,transparent 62%),radial-gradient(720px 420px at -8% 26%,#E7F0E8 0,transparent 55%);
+  background-repeat:no-repeat;
+  -webkit-font-smoothing:antialiased;
+}
+[hidden]{display:none!important}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0;color:var(--navy)}
+p{margin:0}
+a{color:inherit}
+button{font-family:inherit}
+img,svg{display:block}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:6px}
+.skip-link{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 14px;border-radius:10px;z-index:200}
+.skip-link:focus{left:12px}
+.container{max-width:var(--container);margin:0 auto;padding:0 24px}
+
+/* ============================================================
+   Buttons & small bits
+   ============================================================ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid transparent;border-radius:999px;
+  padding:13px 24px;font:600 15.5px/1.1 var(--font-body);cursor:pointer;text-decoration:none;white-space:nowrap;
+  transition:transform .15s ease,box-shadow .15s ease,background .15s ease,border-color .15s ease}
+.btn:active{transform:translateY(1px)}
+.btn svg{flex:none}
+.btn-coral{background:var(--coral);color:#fff;box-shadow:0 10px 24px rgba(242,104,74,.32)}
+.btn-coral:hover{background:var(--coral-dark);box-shadow:0 12px 28px rgba(210,79,51,.34)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:#13203a}
+.btn-ghost{background:#fff;color:var(--navy);border-color:var(--line-2)}
+.btn-ghost:hover{border-color:var(--navy);background:#fff}
+.btn-light{background:#fff;color:var(--navy)}
+.btn-light:hover{background:#F4ECDF}
+.btn-lg{padding:17px 30px;font-size:17px}
+.btn-sm{padding:9px 15px;font-size:13.5px}
+.sec-eyebrow{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--coral)}
+.sec-eyebrow.light{color:var(--butter)}
+.sec-head{text-align:center;max-width:740px;margin:0 auto 44px}
+.sec-head h2{font-size:clamp(30px,3.5vw,45px);margin:10px 0 14px}
+.sec-head p{color:var(--muted);font-size:17.5px}
+
+/* ============================================================
+   Nav
+   ============================================================ */
+.nav{position:sticky;top:0;z-index:60;background:rgba(250,245,236,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(230,221,205,.85)}
+.nav-in{max-width:var(--container);margin:0 auto;padding:13px 24px;display:flex;align-items:center;gap:18px}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--font-display);font-weight:700;font-size:23px;color:var(--navy);letter-spacing:-.02em}
+.logo-mark{width:36px;height:36px;border-radius:12px;background:var(--navy);color:var(--butter);display:grid;place-items:center;box-shadow:0 3px 0 rgba(27,42,69,.25)}
+.nav-links{display:flex;gap:20px;margin-left:6px}
+.nav-links a{color:var(--navy-2);text-decoration:none;font-weight:500;font-size:14.5px;white-space:nowrap}
+.nav-links a:hover{color:var(--coral)}
+.nav-cta{margin-left:auto;display:flex;align-items:center;gap:12px;flex:none}
+.nav-free{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#2F5A43;background:var(--sage-soft);border:1px solid #C9DFCF;border-radius:999px;padding:5px 11px;white-space:nowrap}
+.nav-free svg{width:12px;height:12px}
+
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero{max-width:var(--container);margin:0 auto;padding:64px 24px 76px;display:grid;grid-template-columns:1.04fr .96fr;gap:48px;align-items:center}
+.hero-chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 10px;font-size:13px;font-weight:600;color:var(--navy-2);box-shadow:var(--shadow-sm)}
+.hero-chip .dot{width:22px;height:22px;border-radius:50%;background:var(--coral-soft);color:var(--coral);display:grid;place-items:center}
+.hero h1{font-size:clamp(38px,4.5vw,58px);line-height:1.05;margin:22px 0 20px;letter-spacing:-.025em}
+.hero h1 em{font-style:italic;color:var(--coral)}
+.hero .lead{font-size:18.5px;color:var(--muted);max-width:545px;margin-bottom:28px}
+.hero .lead strong{color:var(--navy);font-weight:600}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;color:var(--navy-2)}
+.pill svg{color:var(--sage)}
+
+/* hero visual — a real miniature of the live sticker board */
+.hero-visual{position:relative;min-height:560px;display:flex;align-items:center;justify-content:center}
+.hv-back{position:absolute;width:322px;aspect-ratio:816/1056;border-radius:20px;box-shadow:var(--shadow-md)}
+.hv-back-1{background:#F5CDBE;transform:rotate(6deg) translate(36px,6px)}
+.hv-back-2{background:#D5E7D9;transform:rotate(-7deg) translate(-36px,14px)}
+.hv-frame{position:relative;width:322px;aspect-ratio:816/1056;border-radius:16px;overflow:hidden;box-shadow:var(--shadow-lg);transform:rotate(-2deg);background:#fff;z-index:2}
+.hv-frame .chart-page{position:absolute;left:0;top:0;transform-origin:top left}
+.hv-badge{position:absolute;display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;box-shadow:var(--shadow-md);padding:10px 14px;font-size:13px;font-weight:600;color:var(--navy);z-index:3;border:1px solid rgba(230,221,205,.7)}
+.hv-badge-1{top:22px;right:-6px;transform:rotate(3deg)}
+.hv-badge-1 svg{color:var(--coral)}
+.hv-badge-2{bottom:12px;left:-8px;transform:rotate(-3deg);padding:9px 16px}
+.hv-free{font-family:var(--font-display);font-size:24px;font-weight:700;color:#2F5A43;line-height:1}
+.hv-free-sub{font-size:10.5px;line-height:1.25;color:var(--muted);font-weight:600}
+
+/* feature strip */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper)}
+.strip-in{max-width:var(--container);margin:0 auto;padding:17px 24px;display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-between;font-size:13px;font-weight:500;color:var(--navy-2)}
+.strip-item{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.strip-item svg{color:var(--coral)}
+
+/* ============================================================
+   Sections
+   ============================================================ */
+.section{padding:88px 24px;scroll-margin-top:76px}
+.section-in{max-width:var(--container);margin:0 auto}
+
+/* ---------- Builder: controls ---------- */
+.builder-card{background:var(--paper);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow-md);overflow:hidden;display:grid;grid-template-columns:398px minmax(0,1fr)}
+.builder-controls{padding:26px 26px 28px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px;background:linear-gradient(180deg,#FFFDF8,#FBF5EC)}
+.field{min-width:0}
+.f-label{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--navy-2);margin-bottom:8px}
+.f-label .opt{font-weight:600;letter-spacing:.02em;text-transform:none;color:var(--muted);font-size:11px;margin-left:4px}
+.text-input{width:100%;padding:12px 15px;border-radius:14px;border:1.5px solid var(--line-2);background:#fff;font:500 16.5px var(--font-body);color:var(--navy);transition:border-color .15s,box-shadow .15s}
+.text-input::placeholder{color:#98A2B3}
+.text-input:focus{outline:none;border-color:var(--coral);box-shadow:0 0 0 4px rgba(242,104,74,.15)}
+.seg{display:flex;gap:6px;background:#EFE8DC;padding:5px;border-radius:14px}
+.seg button{padding:8px 4px;border-radius:10px;border:0;background:transparent;font:600 14px/1.15 var(--font-body);color:var(--navy-2);cursor:pointer;min-height:44px;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--navy);box-shadow:var(--shadow-sm)}
+.seg-age button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.seg-age button small{font-weight:600;font-size:10.5px;color:var(--muted);line-height:1.1}
+.seg-paper button{flex:1}
+.seg-paper button small{display:block;font-weight:500;font-size:11px;color:var(--muted);margin-top:1px}
+
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mode-opt{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:10px 10px 9px;border-radius:14px;border:1.5px solid var(--line-2);background:#fff;cursor:pointer;text-align:left;font-family:var(--font-body);color:var(--navy);min-height:86px;transition:border-color .15s,box-shadow .15s,background .15s}
+.mode-opt:hover{box-shadow:var(--shadow-sm)}
+.mode-opt[aria-pressed="true"]{border-color:var(--coral);background:#FFF7F3;box-shadow:0 0 0 3px rgba(242,104,74,.14)}
+.mode-glyph{width:30px;height:30px;border-radius:9px;background:var(--navy);color:var(--butter);display:grid;place-items:center;flex:none}
+.mode-glyph svg{width:17px;height:17px}
+.mode-opt[aria-pressed="true"] .mode-glyph{background:var(--coral);color:#fff}
+.mode-text strong{display:block;font-size:12.5px;font-weight:700;line-height:1.18}
+.mode-text small{display:block;font-size:10.5px;color:var(--muted);line-height:1.25;margin-top:2px}
+
+.scene-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.scene-opt{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:13px;border:1.5px solid var(--line-2);background:#fff;cursor:pointer;text-align:left;font-family:var(--font-body);color:var(--navy);min-height:56px;transition:border-color .15s,box-shadow .15s,background .15s}
+.scene-opt img{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none;background:#F0E9DD}
+.scene-opt strong{display:block;font-size:12px;font-weight:700;line-height:1.15}
+.scene-opt small{display:block;font-size:10px;color:var(--muted);line-height:1.25;margin-top:1px}
+.scene-opt[aria-pressed="true"]{border-color:var(--coral);background:#FFF7F3;box-shadow:0 0 0 3px rgba(242,104,74,.14)}
+
+.theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.theme-opt{display:flex;align-items:center;gap:8px;padding:8px 10px;min-height:44px;border-radius:12px;border:1.5px solid var(--line-2);background:#fff;cursor:pointer;font:600 13px var(--font-body);color:var(--navy-2);text-align:left;line-height:1.15}
+.theme-dots{display:inline-flex;gap:2px;flex:none}
+.theme-dots i{width:12px;height:12px;border-radius:50%;display:inline-block;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.theme-opt[aria-pressed="true"]{border-color:var(--tc);background:var(--tbg);color:var(--navy);box-shadow:0 0 0 3px color-mix(in srgb,var(--tc) 16%,transparent)}
+
+.bw-toggle{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:14px;border:1.5px solid var(--line-2);background:#fff;cursor:pointer;min-height:52px}
+.bw-toggle input{position:absolute;opacity:0;pointer-events:none}
+.bw-switch{width:42px;height:24px;border-radius:999px;background:#D8CCB8;position:relative;flex:none;transition:background .15s}
+.bw-switch::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .15s}
+.bw-toggle input:checked + .bw-switch{background:var(--navy)}
+.bw-toggle input:checked + .bw-switch::after{transform:translateX(18px)}
+.bw-toggle input:focus-visible + .bw-switch{outline:3px solid var(--coral);outline-offset:2px}
+.bw-text strong{display:block;font-size:13.5px;font-weight:700;line-height:1.2}
+.bw-text small{display:block;font-size:11.5px;color:var(--muted);line-height:1.3}
+
+.task-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.task-head .f-label{margin-bottom:0}
+.mini-link{background:none;border:0;padding:0;font:600 12px var(--font-body);color:var(--coral-dark);cursor:pointer;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.task-list{display:flex;flex-direction:column;gap:6px}
+.task-rows{display:flex;flex-direction:column;gap:6px}
+.task-row{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line-2);border-radius:12px;padding:4px 6px 4px 8px;min-height:44px}
+.task-row:focus-within{border-color:var(--coral);box-shadow:0 0 0 3px rgba(242,104,74,.12)}
+.task-ic{width:28px;height:28px;border-radius:9px;background:var(--coral-soft);color:var(--coral);display:grid;place-items:center;flex:none}
+.task-ic svg{width:17px;height:17px}
+.task-input{flex:1;min-width:0;border:0;background:transparent;font:600 14px var(--font-body);color:var(--navy);padding:8px 2px;outline:none}
+.task-del{width:30px;height:30px;border-radius:8px;border:0;background:transparent;color:#9AA3B2;cursor:pointer;display:grid;place-items:center;flex:none}
+.task-del:hover{background:#FBEAE5;color:#C0392B}
+.task-del svg{width:14px;height:14px}
+.task-group-label{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--navy-2);margin:6px 0 2px}
+.task-group-label svg{width:14px;height:14px;color:var(--coral)}
+.task-group-label:first-child{margin-top:0}
+.add-task{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin-top:6px;background:none;border:1.5px dashed var(--line-2);border-radius:999px;padding:7px 13px;font:600 12.5px var(--font-body);color:var(--navy-2);cursor:pointer}
+.add-task:hover{border-color:var(--coral);color:var(--coral-dark)}
+.add-task svg{width:13px;height:13px}
+.task-cap{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.4}
+.two-field{display:grid;grid-template-columns:110px 1fr;gap:8px}
+.two-field .field{min-width:0}
+
+/* ---------- Builder: preview ---------- */
+.builder-preview{padding:22px 24px 20px;display:flex;flex-direction:column;gap:12px;min-width:0;background:radial-gradient(900px 380px at 92% -10%,#F3E9D8,transparent 62%)}
+.preview-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.preview-label{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#3F6B51;background:var(--sage-soft);padding:7px 12px;border-radius:999px}
+.preview-mode{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--navy-2);background:#fff;border:1px solid var(--line);padding:6px 11px;border-radius:999px}
+.preview-bar .spacer{flex:1}
+.preview-stage{display:flex;justify-content:center;align-items:flex-start;padding:16px;background:#ECE3D4;border-radius:18px;overflow:hidden;min-height:420px;position:relative}
+.preview-frame{position:relative;overflow:hidden;border-radius:6px;box-shadow:0 18px 40px rgba(27,42,69,.22),0 2px 6px rgba(27,42,69,.14);flex:none;background:#fff}
+.preview-frame .chart-page{position:absolute;left:0;top:0;transform-origin:top left}
+.preview-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);font-weight:500}
+.preview-foot .preview-tip{color:var(--sage);font-weight:600}
+
+/* ---------- Why ---------- */
+.why{background:var(--cream-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.why-card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:26px 24px 24px;display:flex;flex-direction:column}
+.why-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--coral-soft);color:var(--coral)}
+.why-card:nth-child(2) .why-ic{background:var(--sage-soft);color:#3F6B51}
+.why-card:nth-child(3) .why-ic{background:var(--butter-soft);color:#A27212}
+.why-card h3{font-size:23px;margin:14px 0 16px}
+.vs{display:flex;gap:10px;border-radius:13px;padding:12px 14px;font-size:14px;line-height:1.5}
+.vs + .vs{margin-top:8px}
+.vs p{margin:0}
+.vs-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border-radius:999px;height:fit-content;margin-top:2px;flex:none}
+.vs-bad{background:#F4EEE5;color:var(--muted)}
+.vs-bad .vs-tag{background:#E7DFD2;color:#7A6F5F}
+.vs-good{background:var(--sage-soft);color:var(--navy);font-weight:500}
+.vs-good .vs-tag{background:var(--sage);color:#fff}
+.why-foot{margin-top:22px;text-align:center;font-size:12.5px;color:var(--muted)}
+.why-foot a{color:var(--coral-dark);font-weight:600}
+
+/* ---------- Steps ---------- */
+.steps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.step{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:28px 26px}
+.step-num{width:46px;height:46px;border-radius:14px;background:var(--coral);color:#fff;font-family:var(--font-display);font-weight:700;font-size:22px;display:grid;place-items:center;box-shadow:0 4px 0 rgba(210,79,51,.35)}
+.step:nth-child(2) .step-num{background:var(--sage);box-shadow:0 4px 0 #4f7a61}
+.step:nth-child(3) .step-num{background:var(--navy);box-shadow:0 4px 0 #0f1a2e}
+.step h3{font-size:22px;margin:16px 0 8px}
+.step p{color:var(--muted);font-size:15px}
+
+/* ---------- FAQ ---------- */
+.faq-list{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+details.faq{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:0 20px}
+details.faq summary{list-style:none;cursor:pointer;padding:18px 0;font-weight:600;font-size:16.5px;display:flex;justify-content:space-between;gap:16px;align-items:center;color:var(--navy)}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:'+';font-size:24px;color:var(--coral);font-weight:400;line-height:1;flex:none}
+details.faq[open] summary::after{content:'–'}
+details.faq[open]{border-color:var(--line-2);box-shadow:var(--shadow-sm)}
+details.faq .faq-a{padding:0 0 18px;color:var(--muted);font-size:15px;line-height:1.65}
+
+/* ---------- Cross-promo: Made by PrintSpark (never printed) ---------- */
+.gift{background:var(--cream-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.gift-free{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 auto 38px;max-width:760px;text-align:center}
+.gift-stamp{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px dashed var(--sage);color:#2F5A43;border-radius:999px;padding:9px 18px;font-size:14px;font-weight:700;box-shadow:var(--shadow-sm)}
+.gift-stamp svg{color:var(--sage)}
+.sib-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sib-card{position:relative;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px 20px 20px;text-decoration:none;color:var(--navy);box-shadow:var(--shadow-sm);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.sib-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--line-2)}
+.sib-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--coral-soft);color:var(--coral)}
+.sib-card.sib-read .sib-ic{background:var(--sage-soft);color:#3F6B51}
+.sib-card.sib-sight .sib-ic{background:var(--sky-soft);color:var(--sky)}
+.sib-card.sib-quiz .sib-ic{background:var(--plum-soft);color:var(--plum)}
+.sib-card h3{font-size:23px;margin:14px 0 2px}
+.sib-tag{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sib-card p{font-size:13.5px;line-height:1.5;color:var(--muted);margin:8px 0 16px;flex:1}
+.sib-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sib-price{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;color:var(--navy);background:var(--cream-2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.sib-go{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;color:var(--coral-dark);white-space:nowrap}
+.sib-go svg{width:12px;height:12px}
+.maker-bar{margin-top:26px;background:var(--navy);color:#DDE5F1;border-radius:24px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;box-shadow:var(--shadow-md)}
+.maker-id{display:flex;align-items:center;gap:13px;min-width:0}
+.maker-avatar{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--butter),var(--coral));color:var(--navy);display:flex;align-items:center;justify-content:center;line-height:1;flex:none;font-family:var(--font-display);font-weight:700;font-size:19px}
+.maker-id strong{display:block;color:#fff;font-size:15px;font-weight:700;line-height:1.3}
+.maker-id > div > span{display:block;font-size:12.5px;color:#A9B7CC;line-height:1.4}
+.maker-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.maker-etsy{display:inline-flex;align-items:center;gap:7px;background:#fff;color:var(--navy);border-radius:999px;padding:10px 16px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+.maker-etsy:hover{background:var(--cream-2)}
+.maker-etsy svg{width:14px;height:14px;color:#E06A2B}
+.maker-links a.maker-more{color:var(--butter);font-size:12.5px;font-weight:600;text-decoration:none}
+.maker-links a.maker-more:hover{text-decoration:underline}
+
+/* ---------- Footer (site footer only — never the printed chart footer) ---------- */
+footer.site-foot{background:#131D30;color:#93A0B5;padding:38px 24px 30px;font-size:13.5px}
+.foot-in{max-width:var(--container);margin:0 auto;display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;align-items:flex-start}
+.logo-light{color:#fff;font-size:21px}
+.logo-light .logo-mark{background:var(--butter);color:var(--navy);box-shadow:none;width:32px;height:32px}
+.foot-brand p{margin-top:10px;max-width:300px;color:#8A98AE}
+.foot-brand .foot-maker{margin-top:10px;font-size:12.5px;color:#A9B7CC}
+.foot-brand .foot-maker a{color:var(--butter);text-decoration:none}
+.foot-brand .foot-maker a:hover{text-decoration:underline}
+.foot-links-wrap{display:flex;flex-direction:column;gap:14px}
+.foot-links{display:flex;gap:22px;flex-wrap:wrap}
+.foot-links a{color:#C6D1E2;text-decoration:none;font-weight:500}
+.foot-links a:hover{color:#fff}
+.foot-legal{display:flex;gap:20px;flex-wrap:wrap;font-size:13px}
+.foot-link-btn{background:none;border:0;padding:0;color:#C6D1E2;font:500 13px var(--font-body);cursor:pointer;text-decoration:none}
+.foot-link-btn:hover{color:#fff;text-decoration:underline}
+.foot-legal a{color:#C6D1E2;text-decoration:none}
+.foot-legal a:hover{text-decoration:underline}
+.foot-meta{max-width:320px;color:#8A98AE;font-size:12.5px}
+.foot-meta a.more-link{display:inline-flex;align-items:center;gap:6px;margin-top:8px;color:var(--butter);font-weight:600;text-decoration:none}
+.foot-meta a.more-link:hover{text-decoration:underline}
+
+/* ============================================================
+   Modals (Privacy / Terms)
+   ============================================================ */
+.modal-backdrop{position:fixed;inset:0;z-index:120;background:rgba(15,24,42,.46);-webkit-backdrop-filter:blur(2.5px);backdrop-filter:blur(2.5px);display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.modal{background:var(--paper);border-radius:26px;width:min(590px,100%);max-height:calc(100vh - 40px);overflow-y:auto;box-shadow:var(--shadow-lg);padding:30px 30px 26px;position:relative;animation:modal-pop .22s ease;margin:auto}
+.modal:focus,.modal:focus-visible{outline:none}
+@keyframes modal-pop{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+.modal-close{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;border:0;background:#F0E9DD;cursor:pointer;display:grid;place-items:center;color:var(--navy);z-index:2}
+.modal-close:hover{background:#E6DDCD}
+.modal-eyebrow{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--coral);padding-right:44px}
+.modal h2{font-size:28px;margin:6px 0 6px;padding-right:40px;line-height:1.12}
+.modal-policy{width:min(720px,100%)}
+.policy-updated{display:inline-block;font-size:12px;font-weight:600;color:var(--muted);background:#F0E9DD;border-radius:999px;padding:3px 10px;margin-top:2px}
+.policy-body{margin-top:14px;font-size:14px;line-height:1.65;color:var(--navy-2)}
+.policy-body h3{font-family:var(--font-body);font-size:14.5px;font-weight:700;letter-spacing:0;color:var(--navy);margin:18px 0 4px}
+.policy-body h3:first-child{margin-top:0}
+.policy-body p{margin:0 0 8px;color:var(--muted)}
+.policy-body ul{margin:4px 0 8px;padding-left:18px;color:var(--muted)}
+.policy-body li{margin-bottom:5px}
+.policy-body a{color:var(--coral-dark);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.policy-close-row{display:flex;justify-content:flex-end;margin-top:18px}
+
+/* ============================================================
+   CHART PAGE — the printable artwork (8.5x11in / A4)
+   ============================================================ */
+.chart-page{
+  --t-primary:#D95F45; --t-deep:#9E3B26; --t-soft:#FBE1D7; --t-tint:#FFF7F2; --t-ink:#3A2620;
+  --t-glow:rgba(217,95,69,.26); --t-trail:#D95F45; --t-trail-glow:rgba(255,255,255,.92);
+  --t-band-pos:50% 66%;
+  position:relative;overflow:hidden;width:8.5in;height:11in;display:flex;flex-direction:column;
+  background:var(--t-tint);color:var(--t-ink);font-family:var(--font-body);font-size:14px;line-height:1.3;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+.chart-page[data-paper="a4"]{width:210mm;height:297mm}
+.chart-page[data-theme="sky"]{--t-primary:#3D7DB6;--t-deep:#22557F;--t-soft:#DCEBF8;--t-tint:#F4F9FE;--t-ink:#1E3145;--t-glow:rgba(61,125,182,.26);--t-trail:#3D7DB6}
+.chart-page[data-theme="mint"]{--t-primary:#4A8D6B;--t-deep:#2F6449;--t-soft:#DCEFE4;--t-tint:#F3FAF5;--t-ink:#22362C;--t-glow:rgba(74,141,107,.26);--t-trail:#4A8D6B}
+.chart-page[data-theme="butter"]{--t-primary:#C48A16;--t-deep:#8B6010;--t-soft:#FBEFC8;--t-tint:#FFFAEB;--t-ink:#40331A;--t-glow:rgba(196,138,22,.28);--t-trail:#C48A16}
+.chart-page[data-scene="fairy"]{--t-band-pos:50% 66%}
+.chart-page[data-scene="dino"]{--t-band-pos:50% 60%}
+.chart-page[data-scene="space"]{--t-band-pos:50% 64%}
+.chart-page[data-scene="woodland"]{--t-band-pos:50% 70%}
+.chart-page[data-scene="space"]:not([data-bw="1"]){--t-trail:#FFE08A;--t-trail-glow:rgba(120,100,220,.72)}
+.chart-page[data-bw="1"]{
+  --t-primary:#2A3140;--t-deep:#1A202B;--t-soft:#F0F1F3;--t-tint:#FFFFFF;--t-ink:#1A202B;
+  --t-glow:rgba(42,49,64,.10);--t-trail:#59616F;--t-trail-glow:rgba(255,255,255,.95);
+  background:#fff !important;
+}
+.chart-page[data-bw="1"] .cp-art,.chart-page[data-bw="1"] .cp-band-img{display:none !important}
+.chart-page[data-bw="1"] .cp-band{background:#fff;border-bottom:0}
+.chart-page[data-bw="1"] .cp-band-veil{display:none}
+.chart-page[data-bw="1"] .cp-band::after{content:'';position:absolute;left:0;right:0;bottom:0;height:4px;background:repeating-linear-gradient(90deg,#2A3140 0 10px,transparent 10px 18px)}
+.chart-page .ic{display:inline-block;vertical-align:middle}
+.chart-page .cp-foot .ic{width:12px;height:12px}
+.chart-page .rt-foot .ic{width:13px;height:13px;margin-right:3px}
+.chart-page .cpn-tip .ic{width:12px;height:12px;margin-right:4px}
+.chart-page svg{overflow:visible}
+
+/* full-bleed art (sticker boards) */
+.cp-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;z-index:0}
+
+/* band art (weekly / routine / coupons) */
+.cp-band{position:relative;flex:none;height:170px;overflow:hidden;background:var(--t-soft)}
+.cp-band-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--t-band-pos,50% 66%)}
+.cp-band-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,0) 42%,rgba(255,255,255,.36))}
+.band-scallop{display:block;flex:none;width:100%;height:22px;margin-top:-1px;color:var(--t-tint)}
+.cp-inner{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 .32in .16in;position:relative;z-index:2}
+.cp-hero{align-self:center;text-align:center;position:relative;z-index:3;margin-top:-60px;
+  background:rgba(255,252,246,.95);border:2.5px solid #fff;border-radius:26px;padding:11px 40px 11px;
+  box-shadow:0 0 0 3px var(--t-soft),0 0 0 7px rgba(255,255,255,.35),0 12px 26px rgba(60,40,30,.16);min-width:56%;max-width:86%}
+.chart-page[data-bw="1"] .cp-hero{background:#fff;border:2.5px solid #2A3140;box-shadow:none}
+.cp-eyebrow{display:block;font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--t-primary)}
+.cp-title{font-family:var(--font-display);font-weight:700;font-size:33px;line-height:1.04;letter-spacing:-.015em;color:var(--t-deep);margin:2px 0 2px}
+.cp-meta{display:flex;align-items:center;justify-content:center;gap:8px;font-size:11.5px;font-weight:700;color:var(--t-ink);opacity:.72;flex-wrap:wrap}
+.cp-meta .dot{width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.6}
+.cp-writeline{display:inline-block;width:120px;border-bottom:1.5px solid var(--t-primary);height:12px}
+.cp-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:11px;margin-top:11px}
+.cp-foot{flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:10.5px;font-weight:600;color:var(--t-ink);opacity:.62;padding-top:6px;letter-spacing:.02em}
+.cp-foot b{font-family:var(--font-display);font-weight:700;color:var(--t-primary);opacity:1;letter-spacing:0;font-size:12px}
+
+/* ---------- Sticker boards (storybook full-bleed) ---------- */
+.sb-banner{position:absolute;left:3.6%;right:3.6%;top:1.7%;z-index:5;text-align:center;
+  background:linear-gradient(180deg,rgba(255,252,246,.97),rgba(255,246,236,.94));
+  border:2.5px solid #fff;border-radius:22px;padding:9px 28px 11px;
+  box-shadow:0 0 0 3px var(--t-soft),0 0 0 7px rgba(255,255,255,.35),0 10px 26px rgba(70,40,80,.22)}
+.sb-banner::before,.sb-banner::after{content:'';position:absolute;top:22px;width:36px;height:46px;background:linear-gradient(180deg,var(--t-primary),var(--t-deep));z-index:-1}
+.sb-banner::before{left:-20px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,52% 50%)}
+.sb-banner::after{right:-20px;clip-path:polygon(0 0,100% 0,52% 50%,100% 100%,0 100%)}
+.chart-page[data-bw="1"] .sb-banner{background:#fff;border:2.5px solid #2A3140;box-shadow:none}
+.sb-lace{position:absolute;left:9%;right:9%;bottom:-7px;height:12px;background:radial-gradient(circle at 50% 0,#fff 0 55%,transparent 58%) repeat-x;background-size:16px 12px;opacity:.95}
+.chart-page[data-bw="1"] .sb-lace{display:none}
+.sb-eyebrow{display:block;font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--t-primary)}
+.sb-name{font-family:var(--font-display);font-weight:700;font-size:38px;line-height:1.02;letter-spacing:-.015em;color:var(--t-deep);margin:2px 0 1px}
+.sb-sub{font-size:12px;font-weight:700;color:var(--t-ink);opacity:.72;letter-spacing:.01em}
+.sb-trail{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.sb-node{font-variant-numeric:lining-nums;position:absolute;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;display:grid;place-items:center;z-index:4;
+  background:radial-gradient(circle at 38% 30%,#fff 0%,#FFF8EF 62%,#FFEFDD 100%);
+  border:4px solid var(--t-primary);
+  box-shadow:0 0 0 5px rgba(255,255,255,.8),0 0 0 7px var(--t-glow),0 8px 18px rgba(60,30,70,.22);
+  font-family:var(--font-display);font-weight:700;font-size:30px;color:var(--t-deep);line-height:1}
+.sb-node::after{content:'';position:absolute;inset:5px;border-radius:50%;border:1.5px dashed var(--t-primary);opacity:.45}
+.chart-page[data-bw="1"] .sb-node{background:#fff;box-shadow:none;border-color:#2A3140}
+.chart-page[data-bw="1"] .sb-node::after{opacity:.5}
+.chart-page[data-mode="arc10"] .sb-node{width:92px;height:92px;font-size:33px}
+.chart-page[data-mode="star24"] .sb-node{width:66px;height:66px;font-size:23px;border-width:3px}
+.chart-page[data-mode="star24"] .sb-node::after{inset:4px}
+.sb-start{position:absolute;transform:translate(-50%,-50%) rotate(-5deg);z-index:5;display:inline-flex;align-items:center;gap:5px;padding:7px 15px 8px;border-radius:999px;
+  background:linear-gradient(135deg,var(--t-primary),var(--t-deep));color:#fff;font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:.06em;white-space:nowrap;
+  box-shadow:0 0 0 4px rgba(255,255,255,.85),0 6px 14px rgba(60,30,70,.28)}
+.sb-start svg{width:13px;height:13px}
+.chart-page[data-bw="1"] .sb-start{background:#fff;color:#2A3140;border:2.5px solid #2A3140;box-shadow:none}
+.sb-goal{position:absolute;transform:translate(-50%,-50%);z-index:6;width:142px;height:142px;display:grid;place-items:center}
+.chart-page[data-mode="arc10"] .sb-goal{width:152px;height:152px}
+.sb-goal svg.star{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 9px rgba(255,214,110,.9)) drop-shadow(0 8px 14px rgba(60,30,70,.35))}
+.chart-page[data-bw="1"] .sb-goal svg.star{filter:none}
+.sb-goal polygon.gs-fill{fill:url(#csGold)}
+.chart-page[data-bw="1"] .sb-goal polygon.gs-fill{fill:#F1F1EE;stroke:#2A3140}
+.chart-page[data-bw="1"] .sb-goal polygon.gs-shine{stroke:#8B93A1}
+.goal-num{font-variant-numeric:lining-nums;position:relative;z-index:1;font-family:var(--font-display);font-weight:700;font-size:40px;color:#7A4A0B;line-height:1;margin-top:-13px}
+.chart-page[data-mode="arc10"] .goal-num{font-size:43px}
+.chart-page[data-bw="1"] .goal-num{color:#1A202B}
+.goal-word{position:absolute;bottom:-5px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--t-primary),var(--t-deep));color:#fff;font-size:11px;font-weight:800;letter-spacing:.14em;padding:4px 12px;border-radius:999px;border:2px solid #fff;white-space:nowrap;box-shadow:0 4px 10px rgba(60,30,70,.25);z-index:2}
+.chart-page[data-bw="1"] .goal-word{background:#fff;color:#1A202B;border:2px solid #2A3140;box-shadow:none}
+.sb-ribbon{position:absolute;left:4%;right:4%;bottom:2.1%;z-index:7;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;min-height:46px;padding:6px 18px;border-radius:999px;
+  background:linear-gradient(135deg,var(--t-primary),var(--t-deep));color:#fff;border:2.5px solid #fff;
+  box-shadow:0 0 0 3px var(--t-soft),0 8px 20px rgba(60,30,70,.25)}
+.chart-page[data-bw="1"] .sb-ribbon{background:#fff;color:#1A202B;border:2.5px solid #2A3140;box-shadow:none}
+.sb-rb-tag{justify-self:start;display:inline-flex;align-items:center;gap:5px;font-size:10px;letter-spacing:.14em;font-weight:800;background:rgba(255,255,255,.22);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.chart-page[data-bw="1"] .sb-rb-tag{background:#F0F1F3;border:1px solid #B9C0CB}
+.sb-rb-tag svg{width:12px;height:12px}
+.sb-rb-text{font-family:var(--font-display);font-size:19px;font-weight:600;letter-spacing:0;line-height:1.15;text-align:center}
+.sb-rb-brand{justify-self:end;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.72;font-weight:700;white-space:nowrap}
+.ms-bar{position:absolute;left:4%;right:4%;top:12%;z-index:5;display:flex;gap:8px;justify-content:center;flex-wrap:nowrap}
+.ms-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,251,244,.95);border:2px solid #fff;border-radius:999px;padding:4px 12px 4px 6px;font-size:11px;font-weight:700;color:var(--t-ink);box-shadow:0 0 0 2px var(--t-soft),0 4px 10px rgba(60,30,70,.14);white-space:nowrap}
+.ms-num{width:25px;height:25px;border-radius:50%;background:var(--t-primary);color:#fff;display:grid;place-items:center;font-family:var(--font-display);font-size:13px;font-weight:700;flex:none}
+.ms-chip.ms-top{background:linear-gradient(135deg,#FFE28A,#F5B93B);color:#5A3A06;box-shadow:0 0 0 2px #FFF3C9,0 4px 10px rgba(60,30,70,.16)}
+.ms-chip.ms-top .ms-num{background:#7A4A0B}
+.chart-page[data-bw="1"] .ms-chip{background:#fff;border:2px solid #2A3140;box-shadow:none}
+.chart-page[data-bw="1"] .ms-chip.ms-top{background:#F4F4F2}
+.chart-page[data-bw="1"] .ms-num{background:#2A3140}
+
+/* ---------- Weekly chore & reward chart ---------- */
+.wk-frame{flex:1;min-height:0;display:flex;flex-direction:column;background:rgba(255,253,248,.92);border:2px solid #fff;border-radius:22px;box-shadow:0 0 0 3px var(--t-soft),0 10px 24px rgba(60,40,30,.08);padding:11px 12px}
+.chart-page[data-bw="1"] .wk-frame{background:#fff;border:2px solid #2A3140;box-shadow:none}
+.wk-grid{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
+.wk-row{flex:1;min-height:0;display:grid;grid-template-columns:1.74in 1fr 1fr 1fr 1fr 1fr 1fr 1fr;gap:6px;align-items:stretch}
+.wk-head{flex:none;height:26px}
+.wk-dh{display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#fff;background:linear-gradient(135deg,var(--t-primary),var(--t-deep));border-radius:999px}
+.chart-page[data-bw="1"] .wk-dh{background:#fff;color:#1A202B;border:1.5px solid #2A3140}
+.wk-head .wk-chore{background:transparent;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--t-primary);justify-content:flex-start;padding-left:12px;font-weight:800}
+.wk-cell{display:flex;align-items:center;justify-content:center;border-radius:12px;min-width:0}
+.wk-chore{justify-content:flex-start;gap:8px;padding:0 9px;background:var(--t-soft);font-weight:700;font-size:13px;line-height:1.15;color:var(--t-ink)}
+.chart-page[data-bw="1"] .wk-chore{background:#fff;border:1.5px solid #B9C0CB}
+.wk-cic{width:26px;height:26px;border-radius:50%;background:#fff;color:var(--t-primary);display:grid;place-items:center;flex:none;box-shadow:0 1px 3px rgba(60,40,30,.10)}
+.wk-cic svg{width:15px;height:15px}
+.wk-ctext{min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.wk-day{background:#fff;border:1.5px solid var(--t-soft)}
+.chart-page[data-bw="1"] .wk-day{border:1.5px solid #C9CFD8}
+.wk-check{width:27px;height:27px;border-radius:8px;border:2.5px dashed var(--t-primary);background:#fff}
+.chart-page[data-bw="1"] .wk-check{border-color:#2A3140}
+.wk-bottom{flex:none;height:1.36in;display:grid;grid-template-columns:1.06fr .94fr;gap:11px}
+.wk-panel{position:relative;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:9px 15px;background:rgba(255,253,248,.92);border:2px solid #fff;border-radius:20px;box-shadow:0 0 0 3px var(--t-soft),0 8px 18px rgba(60,40,30,.08);min-width:0}
+.chart-page[data-bw="1"] .wk-panel{background:#fff;border:2px solid #2A3140;box-shadow:none}
+.p-eyebrow{font-size:9.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--t-primary)}
+.wk-goal-top{display:flex;align-items:baseline;gap:7px}
+.wk-goal-big{font-family:var(--font-display);font-weight:700;font-size:27px;line-height:1;color:var(--t-deep)}
+.wk-goal-lbl{font-size:11.5px;font-weight:700;color:var(--t-ink);opacity:.7}
+.wk-stars{display:flex;gap:4px;color:var(--t-primary)}
+.wk-stars svg{width:17px;height:17px}
+.wk-reward-text{font-family:var(--font-display);font-weight:600;font-size:19px;line-height:1.14;color:var(--t-deep);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wk-reward-sub{font-size:10.5px;font-weight:600;color:var(--t-ink);opacity:.62}
+.wk-bow{position:absolute;right:14px;top:-10px;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--t-primary),var(--t-deep));color:#fff;display:grid;place-items:center;border:2.5px solid #fff;box-shadow:0 4px 10px rgba(60,30,70,.22)}
+.wk-bow svg{width:20px;height:20px}
+.chart-page[data-bw="1"] .wk-bow{background:#fff;color:#2A3140;border:2px solid #2A3140;box-shadow:none}
+
+/* ---------- Morning & bedtime routine ---------- */
+.rt-grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.rt-col{display:flex;flex-direction:column;gap:7px;min-height:0;min-width:0}
+.rt-head{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;height:36px;border-radius:999px;background:linear-gradient(135deg,var(--t-primary),var(--t-deep));color:#fff;font-family:var(--font-display);font-weight:700;font-size:17px;letter-spacing:.01em;box-shadow:0 4px 12px var(--t-glow)}
+.rt-head svg{width:18px;height:18px}
+.chart-page[data-bw="1"] .rt-head{background:#fff;color:#1A202B;border:2px solid #2A3140;box-shadow:none}
+.rt-step{flex:1;min-height:0;display:flex;align-items:center;gap:10px;padding:0 12px;background:rgba(255,253,248,.93);border:2px solid #fff;border-radius:16px;box-shadow:0 0 0 2.5px var(--t-soft),0 6px 14px rgba(60,40,30,.07)}
+.chart-page[data-bw="1"] .rt-step{background:#fff;border:2px solid #2A3140;box-shadow:none}
+.rt-ic{width:40px;height:40px;border-radius:50%;background:var(--t-soft);color:var(--t-primary);display:grid;place-items:center;flex:none}
+.rt-ic svg{width:23px;height:23px}
+.chart-page[data-bw="1"] .rt-ic{background:#fff;border:1.5px solid #B9C0CB;color:#1A202B}
+.rt-txt{flex:1;min-width:0;font-size:13.5px;font-weight:700;line-height:1.2;color:var(--t-ink);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.rt-check{width:29px;height:29px;border-radius:50%;border:2.5px dashed var(--t-primary);background:#fff;flex:none}
+.chart-page[data-bw="1"] .rt-check{border-color:#2A3140}
+.rt-foot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:11px;font-weight:700;color:var(--t-ink);opacity:.72;padding-top:4px}
+.rt-sign{display:inline-flex;align-items:center;gap:8px}
+.rt-line{display:inline-block;width:130px;border-bottom:1.5px solid var(--t-primary);height:12px}
+
+/* ---------- Cut-out reward coupons ---------- */
+.cpn-grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:11px}
+.cpn{position:relative;display:flex;min-height:0;min-width:0;background:rgba(255,253,248,.94);border:2.5px dashed var(--t-primary);border-radius:18px;overflow:hidden}
+.cpn-stub{width:44px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(180deg,var(--t-primary),var(--t-deep));color:#fff}
+.cpn-stub svg{width:18px;height:18px}
+.cpn-vtxt{writing-mode:vertical-rl;font-size:9px;font-weight:800;letter-spacing:.24em;text-transform:uppercase}
+.cpn-main{flex:1;min-width:0;padding:10px 12px 9px 14px;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.cpn-top{display:flex;align-items:center;gap:4px;font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--t-primary)}
+.cpn-top svg{width:11px;height:11px}
+.cpn-text{font-family:var(--font-display);font-weight:700;font-size:19px;line-height:1.12;color:var(--t-deep);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.cpn-by{font-size:9.5px;font-weight:700;color:var(--t-ink);opacity:.6;letter-spacing:.02em}
+.cpn-star{position:absolute;right:10px;top:9px;color:var(--t-primary);opacity:.35}
+.cpn-star svg{width:20px;height:20px}
+.chart-page[data-bw="1"] .cpn{background:#fff;border-color:#2A3140}
+.chart-page[data-bw="1"] .cpn-stub{background:#fff;color:#1A202B;box-shadow:inset -2px 0 0 #2A3140}
+.cpn-tip{flex:none;text-align:center;font-size:10.5px;font-weight:700;color:var(--t-ink);opacity:.66;padding-top:5px}
+
+/* ============================================================
+   Print area
+   ============================================================ */
+#printArea{display:none}
+@media print{
+  html,body{margin:0!important;padding:0!important;height:auto!important;overflow:visible!important;background:#fff!important;background-image:none!important}
+  body > *:not(#printArea){display:none!important}
+  #printArea{display:block!important}
+  #printArea .chart-page{position:static!important;transform:none!important;box-shadow:none!important;border-radius:0!important;margin:0!important;break-after:auto;page-break-after:auto;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  #printArea .chart-page[data-paper="letter"]{width:8.5in!important;height:11in!important}
+  #printArea .chart-page[data-paper="a4"]{width:210mm!important;height:297mm!important}
+  #printArea img{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width:1060px){
+  .nav-links{display:none}
+  .hero{grid-template-columns:1fr;gap:44px;padding-top:42px}
+  .hero-visual{width:100%;max-width:520px;margin:0 auto}
+  .builder-card{grid-template-columns:1fr}
+  .builder-controls{border-right:0;border-bottom:1px solid var(--line)}
+  .why-grid,.steps-grid{grid-template-columns:1fr}
+  .sib-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .nav-in{padding:11px 16px;gap:12px}
+  .nav-free{display:none}
+  .nav-cta .btn{padding:10px 16px;font-size:13.5px;white-space:nowrap}
+  .section{padding:64px 16px}
+  .section-in{padding:0}
+  .hero{padding:34px 16px 52px;gap:38px}
+  .hero h1{font-size:clamp(33px,9vw,46px)}
+  .hero .lead{font-size:17px}
+  .hero-visual{min-height:480px}
+  .hv-frame,.hv-back{width:276px}
+  .hv-badge-1{top:4px;right:0;font-size:12px;padding:8px 11px}
+  .hv-badge-2{bottom:0;left:0}
+  .strip-in{padding:14px 16px;justify-content:flex-start;gap:10px 20px;font-size:12.5px}
+  .sec-head{margin-bottom:32px}
+  .sec-head p{font-size:16px}
+  .builder-card{border-radius:22px}
+  .builder-controls{padding:18px 16px 20px;gap:18px}
+  .builder-preview{padding:14px 12px 16px}
+  .preview-stage{padding:10px;border-radius:14px;min-height:320px}
+  .vs{flex-direction:column;gap:6px}
+  .modal{padding:24px 18px 20px;border-radius:22px;max-height:calc(100vh - 24px)}
+  .modal-backdrop{padding:12px}
+  .modal h2{font-size:24px}
+  .sib-grid{grid-template-columns:1fr}
+  .maker-bar{padding:18px;border-radius:20px}
+  .maker-links{width:100%}
+  .maker-etsy{width:100%;justify-content:center}
+  .foot-in{flex-direction:column;gap:20px}
+  .cta-band{padding:60px 16px}
+}
+@media (max-width:420px){
+  .hero-visual{min-height:440px}
+  .hv-frame,.hv-back{width:248px}
+  .hv-back-1{transform:rotate(6deg) translate(18px,6px)}
+  .hv-back-2{transform:rotate(-7deg) translate(-18px,14px)}
+  .hv-badge-1{font-size:11.5px;padding:7px 10px}
+  .hv-badge-2{padding:8px 12px}
+  .hv-free{font-size:21px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+<style id="pageRule">@page { size: 8.5in 11in; margin: 0; }</style>
+</head>
+<body id="top" data-paper="letter">
+<a class="skip-link" href="#builder">Skip to the chart builder</a>
+
+<!-- ============================ NAV ============================ -->
+<header class="nav">
+  <div class="nav-in">
+    <a class="logo" href="#top" aria-label="ChoreSpark home">
+      <span class="logo-mark"><span data-ui="spark" data-size="20"></span></span>
+      ChoreSpark
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#builder">Chart builder</a>
+      <a href="#why">Why ChoreSpark</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="#gift">More printables</a>
+    </nav>
+    <div class="nav-cta">
+      <span class="nav-free"><span data-ui="gift" data-size="12"></span> 100% free</span>
+      <a class="btn btn-coral" href="#builder">Make my free chart</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ============================ HERO ============================ -->
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="hero-chip"><span class="dot"><span data-ui="spark" data-size="13"></span></span> Custom printable reward charts · Ages 3–10 · 100% free</span>
+      <h1>Printable reward charts kids actually want to fill — <em>ready in 60 seconds.</em></h1>
+      <p class="lead">Type your child’s name, pick a chart style and one of four original storybook scenes, and watch a real, print-ready <strong>sticker board, weekly chore chart or daily routine</strong> appear. <strong>Every style is free</strong> — no signup, no email, no watermark.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-coral btn-lg" href="#builder">Build my free chart</a>
+        <a class="btn btn-ghost btn-lg" href="#why">See what’s inside</a>
+      </div>
+      <div class="hero-pills">
+        <span class="pill"><span data-ui="check" data-size="14"></span> 100% free · no paywall</span>
+        <span class="pill"><span data-ui="check" data-size="14"></span> No signup, no email</span>
+        <span class="pill"><span data-ui="check" data-size="14"></span> 6 chart styles</span>
+        <span class="pill"><span data-ui="check" data-size="14"></span> 4 original storybook scenes</span>
+        <span class="pill"><span data-ui="check" data-size="14"></span> US Letter &amp; A4</span>
+        <span class="pill"><span data-ui="check" data-size="14"></span> B&amp;W ink-saver print</span>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hv-back hv-back-2"></div>
+      <div class="hv-back hv-back-1"></div>
+      <div class="hv-frame"><div class="chart-page" id="hvChart" data-mode="path15" data-theme="peach" data-scene="fairy" data-bw="0" data-paper="letter"></div></div>
+      <div class="hv-badge hv-badge-1"><span data-ui="printer" data-size="17"></span> 1-page print · Letter &amp; A4</div>
+      <div class="hv-badge hv-badge-2">
+        <span class="hv-free">Free</span>
+        <span class="hv-free-sub">All 6 styles unlocked<br>no signup, no email</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ STRIP ============================ -->
+  <div class="strip">
+    <div class="strip-in">
+      <span class="strip-item"><span data-ui="bolt" data-size="16"></span> Ready in 60 seconds</span>
+      <span class="strip-item"><span data-ui="spark" data-size="16"></span> 6 styles · 4 storybook scenes</span>
+      <span class="strip-item"><span data-ui="printer" data-size="16"></span> US Letter &amp; A4 · 1 page</span>
+      <span class="strip-item"><span data-ui="leaf" data-size="16"></span> B&amp;W ink-saver mode</span>
+      <span class="strip-item"><span data-ui="gift" data-size="16"></span> Free · unlimited printing</span>
+    </div>
+  </div>
+
+  <!-- ============================ BUILDER ============================ -->
+  <section class="section" id="builder">
+    <div class="section-in">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Free live builder</span>
+        <h2>Build your child’s chart</h2>
+        <p>Type a name, choose an age and a chart style — the sticker path, chore grid and routine rebuild instantly. Every chart prints on one crisp page, free.</p>
+      </div>
+
+      <div class="builder-card">
+        <div class="builder-controls" role="form" aria-label="Chart builder controls">
+          <div class="field">
+            <label class="f-label" for="childName">Child’s name</label>
+            <input class="text-input" id="childName" type="text" maxlength="16" value="Maya" placeholder="e.g., Maya or Leo" autocomplete="off" spellcheck="false">
+          </div>
+
+          <div class="field">
+            <span class="f-label" id="ageLabel">Age group</span>
+            <div class="seg seg-age" role="group" aria-labelledby="ageLabel" id="ageSeg">
+              <button type="button" data-age="3-4" aria-pressed="false">3–4<small>Toddler</small></button>
+              <button type="button" data-age="5-6" aria-pressed="true">5–6<small>Pre-K / K</small></button>
+              <button type="button" data-age="7-8" aria-pressed="false">7–8<small>G1–G2</small></button>
+              <button type="button" data-age="9-10" aria-pressed="false">9–10<small>G3–G4</small></button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="f-label" id="modeLabel">Chart style</span>
+            <div class="mode-grid" role="group" aria-labelledby="modeLabel" id="modeGrid">
+              <button type="button" class="mode-opt" data-mode="weekly" aria-pressed="false">
+                <span class="mode-glyph"><span data-ui="calendar" data-size="17"></span></span>
+                <span class="mode-text"><strong>Weekly Chore &amp; Reward</strong><small>Mon–Sun check-off grid</small></span>
+              </button>
+              <button type="button" class="mode-opt" data-mode="path15" aria-pressed="true">
+                <span class="mode-glyph"><span data-ui="path" data-size="17"></span></span>
+                <span class="mode-text"><strong>15-Step Winding Path</strong><small>Sticker board · START → GOAL</small></span>
+              </button>
+              <button type="button" class="mode-opt" data-mode="arc10" aria-pressed="false">
+                <span class="mode-glyph"><span data-ui="arc" data-size="17"></span></span>
+                <span class="mode-text"><strong>10-Step Magical Arc</strong><small>Sticker board · little ones</small></span>
+              </button>
+              <button type="button" class="mode-opt" data-mode="star24" aria-pressed="false">
+                <span class="mode-glyph"><span data-ui="star" data-size="17"></span></span>
+                <span class="mode-text"><strong>24-Star Goal Board</strong><small>Milestones &amp; grand prize</small></span>
+              </button>
+              <button type="button" class="mode-opt" data-mode="routine" aria-pressed="false">
+                <span class="mode-glyph"><span data-ui="sun" data-size="17"></span></span>
+                <span class="mode-text"><strong>Morning &amp; Bedtime</strong><small>Visual routine step cards</small></span>
+              </button>
+              <button type="button" class="mode-opt" data-mode="coupons" aria-pressed="false">
+                <span class="mode-glyph"><span data-ui="ticket" data-size="17"></span></span>
+                <span class="mode-text"><strong>Reward Coupons</strong><small>Cut-out coupon sheet</small></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="f-label" id="sceneLabel">Storybook scene</span>
+            <div class="scene-grid" role="group" aria-labelledby="sceneLabel" id="sceneGrid">
+              <button type="button" class="scene-opt" data-scene="fairy" aria-pressed="true">
+                <img src="assets/fairy.jpg" alt="" width="44" height="44" loading="lazy">
+                <span><strong>Starlight Fairy</strong><small>Lavender castle · pink &amp; gold</small></span>
+              </button>
+              <button type="button" class="scene-opt" data-scene="dino" aria-pressed="false">
+                <img src="assets/dino.jpg" alt="" width="44" height="44" loading="lazy">
+                <span><strong>Cozy Dino Explorer</strong><small>Mint valley · sky &amp; butter</small></span>
+              </button>
+              <button type="button" class="scene-opt" data-scene="space" aria-pressed="false">
+                <img src="assets/space.jpg" alt="" width="44" height="44" loading="lazy">
+                <span><strong>Little Space Captain</strong><small>Starry sky · navy &amp; gold</small></span>
+              </button>
+              <button type="button" class="scene-opt" data-scene="woodland" aria-pressed="false">
+                <img src="assets/woodland.jpg" alt="" width="44" height="44" loading="lazy">
+                <span><strong>Woodland Friends</strong><small>Golden woods · peach &amp; sage</small></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="f-label" id="themeLabel">Color theme</span>
+            <div class="theme-grid" role="group" aria-labelledby="themeLabel" id="themeGrid">
+              <button type="button" class="theme-opt" data-theme="peach" style="--tc:#D95F45;--tbg:#FFF3ED" aria-pressed="true"><span class="theme-dots"><i style="background:#D95F45"></i><i style="background:#F5A98E"></i><i style="background:#FFE0C9"></i></span> Warm Peach</button>
+              <button type="button" class="theme-opt" data-theme="sky" style="--tc:#3D7DB6;--tbg:#EEF6FD" aria-pressed="false"><span class="theme-dots"><i style="background:#3D7DB6"></i><i style="background:#8FC1EA"></i><i style="background:#DCEBF8"></i></span> Sky Blue</button>
+              <button type="button" class="theme-opt" data-theme="mint" style="--tc:#4A8D6B;--tbg:#EEF8F2" aria-pressed="false"><span class="theme-dots"><i style="background:#4A8D6B"></i><i style="background:#94C7AC"></i><i style="background:#DCEFE4"></i></span> Mint Garden</button>
+              <button type="button" class="theme-opt" data-theme="butter" style="--tc:#C48A16;--tbg:#FFF9E8" aria-pressed="false"><span class="theme-dots"><i style="background:#C48A16"></i><i style="background:#EBC35F"></i><i style="background:#FBEFC8"></i></span> Sunny Butter</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="bw-toggle" for="bwToggle">
+              <input type="checkbox" id="bwToggle">
+              <span class="bw-switch" aria-hidden="true"></span>
+              <span class="bw-text"><strong>B&amp;W Ink-Saver print</strong><small>Hides the color art fill — prints clean line art for home ink savings</small></span>
+            </label>
+          </div>
+
+          <div class="field">
+            <span class="f-label" id="paperLabel">Paper size</span>
+            <div class="seg seg-paper" role="group" aria-labelledby="paperLabel" id="paperSeg">
+              <button type="button" data-paper="letter" aria-pressed="true">US Letter<small>8.5 × 11 in</small></button>
+              <button type="button" data-paper="a4" aria-pressed="false">A4<small>210 × 297 mm</small></button>
+            </div>
+          </div>
+
+          <div class="field" id="taskField">
+            <div class="task-head">
+              <span class="f-label" id="taskHeadLabel">Chores to track</span>
+              <button type="button" class="mini-link" id="resetTasks">Reset to age defaults</button>
+            </div>
+            <div class="task-list" id="taskEditor"></div>
+          </div>
+        </div>
+
+        <div class="builder-preview">
+          <div class="preview-bar">
+            <span class="preview-label"><span data-ui="bolt" data-size="13"></span> Live preview</span>
+            <span class="preview-mode" id="previewModeName">15-Step Winding Path</span>
+            <span class="spacer"></span>
+            <button type="button" class="btn btn-navy btn-sm" id="printBtn"><span data-ui="printer" data-size="16"></span> Print / Save PDF</button>
+          </div>
+          <div class="preview-stage" id="previewStage">
+            <div class="preview-frame" id="previewFrame"><div class="chart-page" id="chartPage" data-mode="path15" data-theme="peach" data-scene="fairy" data-bw="0" data-paper="letter"></div></div>
+          </div>
+          <div class="preview-foot">
+            <span id="previewSummary">Maya · Ages 5–6 · 15-Step Winding Path · US Letter</span>
+            <span class="preview-tip">Prints on exactly one page — free, unlimited, no watermark.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ WHY ============================ -->
+  <section class="section why" id="why">
+    <div class="section-in">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Why ChoreSpark</span>
+        <h2>Storybook sticker boards — not another clip-art table</h2>
+        <p>Most free reward charts are flat black-and-white grids kids ignore by Tuesday. ChoreSpark turns the same everyday routine into a page they actually want to fill in.</p>
+      </div>
+      <div class="why-grid">
+        <article class="why-card">
+          <div class="why-ic"><span data-ui="spark" data-size="22"></span></div>
+          <h3>Boutique sticker boards, not clip-art</h3>
+          <div class="vs vs-bad"><span class="vs-tag">Typical free printable</span><p>A flat table with seven empty boxes and zero magic.</p></div>
+          <div class="vs vs-good"><span class="vs-tag">ChoreSpark</span><p>Four original pastel storybook scenes with a 15-step winding path, a magical 10-step arc and glowing numbered stickers kids ask to stick.</p></div>
+        </article>
+        <article class="why-card">
+          <div class="why-ic"><span data-ui="users" data-size="22"></span></div>
+          <h3>Grows with your child</h3>
+          <div class="vs vs-bad"><span class="vs-tag">Typical free printable</span><p>One chart for every age — toddlers get lost, big kids lose interest.</p></div>
+          <div class="vs vs-good"><span class="vs-tag">ChoreSpark</span><p>Choosing 3–4 up to 9–10 changes the chores, routine steps, star goal and prize ideas — picture-first for toddlers, weekly grids for grade-schoolers.</p></div>
+        </article>
+        <article class="why-card">
+          <div class="why-ic"><span data-ui="gift" data-size="22"></span></div>
+          <h3>One crisp page, free forever</h3>
+          <div class="vs vs-bad"><span class="vs-tag">Typical free printable</span><p>Watermarks, sign-up walls, or a “Pro” button right on top of the print key.</p></div>
+          <div class="vs vs-good"><span class="vs-tag">ChoreSpark</span><p>Every style and scene is unlocked: exact US Letter &amp; A4 sizing, a B&amp;W ink-saver mode, unlimited printing, and no signup — ever.</p></div>
+        </article>
+      </div>
+      <p class="why-foot">ChoreSpark is a free gift from the PrintSpark family — see the <a href="#gift">other printable tools</a> below.</p>
+    </div>
+  </section>
+
+  <!-- ============================ HOW ============================ -->
+  <section class="section" id="how">
+    <div class="section-in">
+      <div class="sec-head">
+        <span class="sec-eyebrow">How it works</span>
+        <h2>From blank screen to a chart on the fridge in 3 steps</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step">
+          <span class="step-num">1</span>
+          <h3>Type a name &amp; pick an age</h3>
+          <p>The chore list, routine steps, sticker path length and prize ideas switch to fit your child — from 3–4 toddlers to 9–10 grade-schoolers.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <h3>Choose a chart style &amp; storybook scene</h3>
+          <p>Weekly chores, a 15-step winding sticker path, a 10-step magical arc, a 24-star board, morning &amp; bedtime routines, or cut-out reward coupons — on four original illustrated scenes.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <h3>Print one page &amp; start sticking</h3>
+          <p>Prints exactly on US Letter or A4 with no clipping. Flip on B&amp;W ink-saver for home printing, then fill it with stickers, ticks and high-fives.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FAQ ============================ -->
+  <section class="section" id="faq" style="padding-top:24px">
+    <div class="section-in">
+      <div class="sec-head">
+        <span class="sec-eyebrow">FAQ</span>
+        <h2>Simple questions, straight answers</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>Is ChoreSpark really free?</summary>
+          <p class="faq-a">Yes. Every chart style, every storybook scene, unlimited names, edits and printing are free — no account, no email, no watermark, no “Pro” button. ChoreSpark is a free gift for parents from the PrintSpark family.</p>
+        </details>
+        <details class="faq">
+          <summary>Do I need to sign up or give an email?</summary>
+          <p class="faq-a">No. There is no signup, no checkout and no email form anywhere in the builder. Your child’s name, tasks and prize text stay in your browser to build the live preview and print page.</p>
+        </details>
+        <details class="faq">
+          <summary>What chart styles are included?</summary>
+          <p class="faq-a">All six: a Weekly Chore &amp; Reward Chart (Mon–Sun grid, 6 chores, star goal and reward), a 15-Step Winding Sticker Path (START! → 1–14 → big golden star 15 GOAL!), a 10-Step Magical Arc for toddlers and shorter goals, a 24-Star Goal Board with milestone badges and a grand prize, a Morning &amp; Bedtime Visual Routine, and a Cut-Out Reward Coupon Sheet.</p>
+        </details>
+        <details class="faq">
+          <summary>Are the characters original?</summary>
+          <p class="faq-a">Yes. All four storybook scenes — Starlight Fairy, Cozy Dino Explorer, Little Space Captain and Woodland Friends — are original illustrations made for ChoreSpark. There are no licensed characters or brand logos on your child’s chart.</p>
+        </details>
+        <details class="faq">
+          <summary>Can I print it at home?</summary>
+          <p class="faq-a">Yes. Every chart is laid out for exact US Letter (8.5 × 11 in) or A4 (210 × 297 mm) and fits on a single page with no clipping. Use the <strong>B&amp;W Ink-Saver</strong> toggle to print clean line art without the heavy color art fill. For full color, leave it off and print with “Background graphics” enabled.</p>
+        </details>
+        <details class="faq">
+          <summary>How are the charts age-appropriate?</summary>
+          <p class="faq-a">Choosing 3–4, 5–6, 7–8 or 9–10 swaps smart defaults: picture-first routine steps and simple chores for toddlers, bigger responsibilities, longer sticker goals and different prize ideas for older kids. Every task, goal and prize is editable — add, edit or remove chores as you like.</p>
+        </details>
+        <details class="faq">
+          <summary>Is my child’s name stored anywhere?</summary>
+          <p class="faq-a">No. The name, tasks and prize text stay in your browser only for the live preview and printable page — nothing is sent to a server, and no account is created. We recommend using a first name only.</p>
+        </details>
+        <details class="faq">
+          <summary>What else does PrintSpark make?</summary>
+          <p class="faq-a">PrintSpark and its sister tools are one-time-purchase printable apps for families — workbooks, bedtime reading guides, sight-word cards and timed math drills. Links and prices are in the <a href="#gift" style="color:var(--coral-dark);font-weight:600">“More from PrintSpark”</a> section below.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CTA BAND ============================ -->
+  <section class="cta-band">
+    <div class="cta-in">
+      <span class="sec-eyebrow light">Free · no signup · no watermark</span>
+      <h2>Make today’s chart — it’s free, forever.</h2>
+      <p>Pick a style, type a name, print one crisp page. Every chart, scene and sticker board is unlocked for good.</p>
+      <div class="cta-btns">
+        <a class="btn btn-coral btn-lg" href="#builder">Build my free chart</a>
+        <a class="btn btn-light btn-lg" href="https://printspark.site/" target="_blank" rel="noopener">More from PrintSpark</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CROSS-PROMO: MADE BY PRINTSPARK ============================ -->
+  <section class="section gift" id="gift">
+    <div class="section-in">
+      <div class="sec-head" style="margin-bottom:24px">
+        <span class="sec-eyebrow">Made by PrintSpark — Free Gift for Parents</span>
+        <h2>A free gift for parents</h2>
+        <p>ChoreSpark is 100% free — no paywall, no signup, no watermark. If you’d like more printables for your family, here are the paid tools we make — each a one-time purchase, no subscription.</p>
+      </div>
+      <div class="gift-free">
+        <span class="gift-stamp"><span data-ui="gift" data-size="17"></span> ChoreSpark: every chart, every scene, free to print forever</span>
+      </div>
+      <div class="sib-grid">
+        <a class="sib-card sib-print" href="https://printspark.site/" target="_blank" rel="noopener">
+          <span class="sib-ic"><span data-ui="book" data-size="22"></span></span>
+          <h3>PrintSpark</h3>
+          <span class="sib-tag">Printable workbooks</span>
+          <p>Personalized 20-page printable workbooks for ages 3–9 — letters, numbers, tracing and more, built around your child’s name and favorite theme.</p>
+          <span class="sib-foot"><span class="sib-price">$1.99 lifetime</span><span class="sib-go">Visit PrintSpark <span data-ui="arrow" data-size="12"></span></span></span>
+        </a>
+        <a class="sib-card sib-read" href="https://printspark.site/read/" target="_blank" rel="noopener">
+          <span class="sib-ic"><span data-ui="chat" data-size="22"></span></span>
+          <h3>ReadSpark</h3>
+          <span class="sib-tag">Bedtime reading guides</span>
+          <p>Turn any book into a 5-minute bedtime talk — age-appropriate questions, vocabulary flashcards, a chat script and a printable 1-page sheet.</p>
+          <span class="sib-foot"><span class="sib-price">$1.99 lifetime</span><span class="sib-go">Visit ReadSpark <span data-ui="arrow" data-size="12"></span></span></span>
+        </a>
+        <a class="sib-card sib-sight" href="https://printspark.site/sight/" target="_blank" rel="noopener">
+          <span class="sib-ic"><span data-ui="eye" data-size="22"></span></span>
+          <h3>SightSpark</h3>
+          <span class="sib-tag">Sight words &amp; phonics</span>
+          <p>Phonics and sight-word flashcards plus bingo boards — quick, playful reading practice you can print at home in minutes.</p>
+          <span class="sib-foot"><span class="sib-price">$0.99 lifetime</span><span class="sib-go">Visit SightSpark <span data-ui="arrow" data-size="12"></span></span></span>
+        </a>
+        <a class="sib-card sib-quiz" href="https://printspark.site/math/" target="_blank" rel="noopener">
+          <span class="sib-ic"><span data-ui="calc" data-size="22"></span></span>
+          <h3>QuizSpark</h3>
+          <span class="sib-tag">Timed math drills</span>
+          <p>5-minute timed math drills with answer keys — a calm daily habit for busy mornings and homework time.</p>
+          <span class="sib-foot"><span class="sib-price">$0.99 lifetime</span><span class="sib-go">Visit QuizSpark <span data-ui="arrow" data-size="12"></span></span></span>
+        </a>
+      </div>
+
+      <div class="maker-bar">
+        <div class="maker-id">
+          <span class="maker-avatar" aria-hidden="true">W</span>
+          <div>
+            <strong>Made by @biojelly_workingnotion · WorkingNotion</strong>
+            <span>Handmade printable sticker boards, workbooks and digital downloads — browse the full collection on Etsy.</span>
+          </div>
+        </div>
+        <div class="maker-links">
+          <a class="maker-etsy" href="https://www.etsy.com/shop/WorkingNotion" target="_blank" rel="noopener"><span data-ui="shop" data-size="14"></span> Etsy shop · WorkingNotion <span data-ui="arrow" data-size="12"></span></a>
+          <a class="maker-more" href="https://printspark.site/" target="_blank" rel="noopener">More from PrintSpark ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="site-foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a class="logo logo-light" href="#top" aria-label="ChoreSpark home">
+        <span class="logo-mark"><span data-ui="spark" data-size="18"></span></span>
+        ChoreSpark
+      </a>
+      <p>Free printable reward charts, routine boards and storybook sticker boards — ready in 60 seconds. ChoreSpark is part of the PrintSpark family of printable tools for families.</p>
+      <p class="foot-maker">Made by <a href="https://www.etsy.com/shop/WorkingNotion" target="_blank" rel="noopener">@biojelly_workingnotion · WorkingNotion</a></p>
+    </div>
+    <div class="foot-links-wrap">
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#builder">Chart builder</a>
+        <a href="#why">Why ChoreSpark</a>
+        <a href="#how">How it works</a>
+        <a href="#faq">FAQ</a>
+        <a href="#gift">More printables</a>
+      </nav>
+      <nav class="foot-legal" aria-label="Legal and support">
+        <button type="button" class="foot-link-btn js-open-policy" data-policy="privacy">Privacy Policy</button>
+        <button type="button" class="foot-link-btn js-open-policy" data-policy="terms">Terms of Service</button>
+        <a href="mailto:kkrpost87@gmail.com">Support: kkrpost87@gmail.com</a>
+        <a href="https://www.etsy.com/shop/WorkingNotion" target="_blank" rel="noopener">Etsy: WorkingNotion</a>
+      </nav>
+    </div>
+    <div class="foot-meta">
+      <p>ChoreSpark is 100% free — no account, no email, no watermark. Unlimited printing for your family or classroom, personal use only.</p>
+      <a class="more-link" href="https://printspark.site/" target="_blank" rel="noopener">More from PrintSpark <span data-ui="arrow" data-size="12"></span></a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================ PRIVACY POLICY MODAL ============================ -->
+<div class="modal-backdrop" id="privacyBackdrop" hidden>
+  <div class="modal modal-policy" role="dialog" aria-modal="true" aria-labelledby="privacyTitle" id="privacyModal" tabindex="-1">
+    <button type="button" class="modal-close" data-close-policy aria-label="Close Privacy Policy"><span data-ui="x" data-size="18"></span></button>
+    <span class="modal-eyebrow">Legal</span>
+    <h2 id="privacyTitle">Privacy Policy</h2>
+    <span class="policy-updated">Last updated: December 24, 2026</span>
+    <div class="policy-body">
+      <p>ChoreSpark (“we”, “us”, “our”) provides free printable reward charts, routine boards and storybook sticker boards for families. ChoreSpark is part of the PrintSpark family of printable tools for families. This Privacy Policy explains what information we handle when you use this website, how we use it, and how you can ask us about it.</p>
+
+      <h3>1. Information we handle</h3>
+      <ul>
+        <li><strong>Chart details.</strong> The child’s first name, age group, chore and routine text, star goal, reward and prize text you enter are used only in your browser to build the live preview and printable page. They are not sent to a server, and no account is created. We recommend using a first name only.</li>
+        <li><strong>No email, account or payment.</strong> ChoreSpark is free and does not ask for an email address, sign-up, or payment details. We do not collect payments on this site.</li>
+        <li><strong>Cookies and local storage.</strong> ChoreSpark does not set advertising or tracking cookies and does not save your chart details to local storage — everything lives only in the open page and resets when you close or reload it.</li>
+        <li><strong>Hosting logs.</strong> This site is hosted on GitHub Pages. GitHub may process standard technical information (such as IP address and browser type) to deliver and secure the site.</li>
+        <li><strong>External links.</strong> Our sibling tools at printspark.site and our Etsy shop at etsy.com are separate websites with their own privacy policies. Any purchase there is handled by that site (and its payment provider, such as Creem as Merchant of Record) under its own terms.</li>
+      </ul>
+
+      <h3>2. How we use information</h3>
+      <p>We use the information described above only to generate and display your charts and printable pages, keep the site secure, and respond to support requests. We do not sell or rent personal information.</p>
+
+      <h3>3. Sharing</h3>
+      <p>We do not share your chart details with anyone. We rely on GitHub Pages for hosting and share information only where required by law.</p>
+
+      <h3>4. Children’s privacy</h3>
+      <p>ChoreSpark is designed for parents, teachers and guardians. We do not knowingly collect personal information from children under 13. A child’s first name entered by an adult is used only to personalize the chart in the browser.</p>
+
+      <h3>5. Data retention and deletion</h3>
+      <p>We do not store your chart details on our servers. If you have any question or request about information you believe you have provided to us, email <a href="mailto:kkrpost87@gmail.com">kkrpost87@gmail.com</a> and we will respond within 30 days.</p>
+
+      <h3>6. Contact</h3>
+      <p>Questions about this Privacy Policy or your data: <a href="mailto:kkrpost87@gmail.com">kkrpost87@gmail.com</a>.</p>
+
+      <h3>7. Changes to this policy</h3>
+      <p>We may update this Privacy Policy from time to time. The updated version will be posted on this page with a new “Last updated” date.</p>
+    </div>
+    <div class="policy-close-row"><button type="button" class="btn btn-navy" data-close-policy>Close</button></div>
+  </div>
+</div>
+
+<!-- ============================ TERMS OF SERVICE MODAL ============================ -->
+<div class="modal-backdrop" id="termsBackdrop" hidden>
+  <div class="modal modal-policy" role="dialog" aria-modal="true" aria-labelledby="termsTitle" id="termsModal" tabindex="-1">
+    <button type="button" class="modal-close" data-close-policy aria-label="Close Terms of Service"><span data-ui="x" data-size="18"></span></button>
+    <span class="modal-eyebrow">Legal</span>
+    <h2 id="termsTitle">Terms of Service</h2>
+    <span class="policy-updated">Last updated: December 24, 2026</span>
+    <div class="policy-body">
+      <p>By accessing or using ChoreSpark (the “Service”), you agree to these Terms of Service. If you do not agree, please do not use the Service. ChoreSpark is part of the PrintSpark family of printable tools for families.</p>
+
+      <h3>1. The Service</h3>
+      <p>ChoreSpark provides free digital, printable reward charts, routine boards and sticker boards for children: a Weekly Chore &amp; Reward Chart, a 15-Step Winding Sticker Path, a 10-Step Magical Arc, a 24-Star Goal Board, a Morning &amp; Bedtime Visual Routine and a Cut-Out Reward Coupon Sheet, on four original storybook scenes and four color themes. Every chart is generated in your browser and ready to print on US Letter or A4. No physical product is shipped.</p>
+
+      <h3>2. Free to use</h3>
+      <p>ChoreSpark is free to use. There is no account, no subscription and no payment on this site. From time to time we may link to paid sister tools from the PrintSpark family (PrintSpark, ReadSpark, SightSpark, QuizSpark) and to our Etsy shop; those are separate products offered on their own websites under their own terms and prices.</p>
+
+      <h3>3. Personal and classroom use (non-commercial)</h3>
+      <p>You may print unlimited copies for your own child or family and for the students in your own classroom, as many times as you like. You may not resell, redistribute, share, publish or sublicense the charts, sticker boards, illustrations, templates or files, or use them for any commercial purpose.</p>
+
+      <h3>4. Intellectual property</h3>
+      <p>All ChoreSpark storybook illustrations, chart templates, designs and website materials are owned by ChoreSpark / WorkingNotion and are licensed to you free of charge for personal and classroom use, not sold. Your license is subject to these Terms.</p>
+
+      <h3>5. Acceptable use</h3>
+      <p>Do not misuse the Service, interfere with its operation, attempt to copy or reverse engineer the templates or illustrations for redistribution, or use the Service for unlawful purposes.</p>
+
+      <h3>6. Disclaimer</h3>
+      <p>ChoreSpark charts are supplementary parenting and classroom materials provided “as is”, without warranties of any kind. They are not a substitute for professional teaching, behavioral, medical or therapy advice. We aim to keep the Service available and accurate but do not guarantee uninterrupted or error-free operation.</p>
+
+      <h3>7. Limitation of liability</h3>
+      <p>To the fullest extent permitted by law, ChoreSpark’s total liability arising from your use of the Service is limited to the amount you paid to use it, which is zero. We are not responsible for the content, terms or privacy practices of external sites we link to.</p>
+
+      <h3>8. Changes and governing law</h3>
+      <p>We may update these Terms from time to time; the updated version takes effect when posted on this page. These Terms are governed by the laws of the Republic of Korea.</p>
+
+      <h3>9. Contact</h3>
+      <p>Questions about these Terms: <a href="mailto:kkrpost87@gmail.com">kkrpost87@gmail.com</a>.</p>
+    </div>
+    <div class="policy-close-row"><button type="button" class="btn btn-navy" data-close-policy>Close</button></div>
+  </div>
+</div>
+
+<!-- print-only copy of the chart page -->
+<div id="printArea" aria-hidden="true"><div class="chart-page" id="printPage" data-mode="path15" data-theme="peach" data-scene="fairy" data-bw="0" data-paper="letter"></div></div>
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   ChoreSpark — 100% free printable reward charts & sticker boards
+   No account, no paywall, no checkout. Everything runs in the browser.
+   ============================================================ */
+
+var $ = function(id){ return document.getElementById(id); };
+var $$ = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(ch){
+    return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[ch];
+  });
+}
+function clean(s){ return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function poss(name, suffix){
+  var n = clean(name);
+  return n ? n + '’s ' + suffix : 'My ' + suffix;
+}
+
+/* ============================================================
+   Inline line-art icons (24×24, stroke = currentColor)
+   ============================================================ */
+var ICONS = {
+  spark:'<path d="M12 2.8l1.9 5.1 5.1 1.9-5.1 1.9L12 16.8l-1.9-5.1L5 9.8l5.1-1.9z"/><path d="M18.5 15.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>',
+  check:'<path d="M5 12.5l4.2 4.2L19 7"/>',
+  x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  heart:'<path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.7a4.3 4.3 0 0 1 7.5 2.6C19.5 15.9 12 20.5 12 20.5z"/>',
+  star:'<path d="M12 3.4l2.5 5.2 5.7.8-4.1 4 1 5.7L12 16.4l-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/>',
+  printer:'<path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="9" rx="2"/><path d="M7 14h10v7H7z"/>',
+  bolt:'<path d="M13 2.5L5 13.5h5.5L10 21.5l8-11h-5.5z"/>',
+  leaf:'<path d="M5 19c0-8 4-13 14-14 0 9-4 14-11 14"/><path d="M5 19l7-7"/>',
+  gift:'<rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12"/><path d="M12 8c-1.5-3.5-5-3.5-5-1.3S9.5 8 12 8zM12 8c1.5-3.5 5-3.5 5-1.3S14.5 8 12 8z"/>',
+  arrow:'<path d="M7 17L17 7M9 7h8v8"/>',
+  shop:'<path d="M4.5 9.5L5.6 4.5h12.8l1.1 5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-5h5v5"/><path d="M4.5 9.5a2.5 2.5 0 0 0 5 0M9.5 9.5a2.5 2.5 0 0 0 5 0M14.5 9.5a2.5 2.5 0 0 0 5 0"/>',
+  calendar:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14l2.5 2.5L16 12"/>',
+  path:'<circle cx="5.5" cy="18" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="18.5" cy="6" r="2.2"/><path d="M7.5 16.5C9 14.5 10 13.5 12 12s3.5-3.5 5-5"/>',
+  arc:'<path d="M4 16a8 8 0 0 1 16 0"/><circle cx="4.5" cy="16.5" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="19.5" cy="16.5" r="2"/>',
+  sun:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>',
+  moon:'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/><path d="M17 4.5l.5 1.4 1.4.5-1.4.5-.5 1.4-.5-1.4-1.4-.5 1.4-.5z"/>',
+  ticket:'<path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v2M14 11v2M14 16v2"/>',
+  scissors:'<circle cx="6" cy="7" r="2.6"/><circle cx="6" cy="17" r="2.6"/><path d="M8 8.6L20 18M8 15.4L20 6"/>',
+  book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/><path d="M8.5 7.5h7"/>',
+  chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+  eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+  calc:'<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h2M12 12h2M15.5 12h.01M8.5 16h2M12 16h2M15.5 16h.01"/>',
+  users:'<circle cx="9" cy="8.5" r="3"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="16.5" cy="9.5" r="2.4"/><path d="M15 14.5a4.5 4.5 0 0 1 5.5 4.5"/>',
+  toys:'<rect x="3.5" y="12.5" width="8" height="7.5" rx="1.5"/><rect x="12.5" y="12.5" width="8" height="7.5" rx="1.5"/><rect x="8" y="4.5" width="8" height="8" rx="1.5"/>',
+  tooth:'<path d="M7 4c-2 0-3 1.5-3 4 0 4 1.5 6 2 9 .3 1.8 1 3 2 3s1.3-2 1.5-4.5c.2-1.5.8-2 1.5-2s1.3.5 1.5 2C13 18 13.7 20 14.7 20c1 0 1.7-1.2 2-3 .5-3 2-5 2-9 0-2.5-1-4-3-4-1.5 0-2 .8-3.5.8S8.5 4 7 4z"/>',
+  shirt:'<path d="M9 4l-5 3.5 2.6 3.8L9 9.6V20h10V9.6l2.4 1.7L20 7.5 15 4a3 3 0 0 1-6 0z"/>',
+  pajama:'<path d="M9 4l-5 3.5 2.6 3.8L9 9.6V20h10V9.6l2.4 1.7L20 7.5 15 4a3 3 0 0 1-6 0z"/><path d="M9.5 12h5M9.5 15.5h5"/>',
+  bowl:'<path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M8 8.5c0-1.5 1-1.5 1-3M12 8.5c0-1.5 1-1.5 1-3M16 8.5c0-1.5 1-1.5 1-3"/>',
+  backpack:'<path d="M7 9.5a5 5 0 0 1 10 0V20H7z"/><path d="M9.5 9.5V7a2.5 2.5 0 0 1 5 0v2.5"/><path d="M10 15h4v3.5h-4z"/>',
+  shoes:'<path d="M3 16.5c0-2 1-4 3-4h3l2-3 3 2 5 1c1.5.3 2 1.5 2 3v2H3z"/><path d="M3 18.5h18"/>',
+  bath:'<path d="M4 13h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M6 13V6a3 3 0 0 1 6 0"/><path d="M8.5 9.5v1.3M11 11.5v1.3M6 11.5v1.3"/>',
+  bed:'<path d="M3 7v11M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="10.5" r="1.7"/>',
+  plate:'<circle cx="10" cy="12" r="6.5"/><circle cx="10" cy="12" r="3.5"/><path d="M19 4v7a2 2 0 0 1-4 0V4M17 4v16"/>',
+  laundry:'<rect x="4" y="3.5" width="16" height="17" rx="2.5"/><circle cx="12" cy="13.5" r="4.5"/><path d="M8 7h2"/><path d="M13 13.5a1.6 1.6 0 1 0 1.3-2.6"/>',
+  pet:'<circle cx="7" cy="9" r="1.9"/><circle cx="12" cy="6.3" r="1.9"/><circle cx="17" cy="9" r="1.9"/><path d="M12 11.2c-2.8 0-5 2.2-5 4.5 0 1.6 1.3 2.5 2.7 2.5 1 0 1.5-.5 2.3-.5s1.3.5 2.3.5c1.4 0 2.7-.9 2.7-2.5 0-2.3-2.2-4.5-5-4.5z"/>',
+  plant:'<path d="M12 20.5V9"/><path d="M12 12.2c0-3.5 2.5-6 6-6 0 3.5-2.5 6-6 6z"/><path d="M12 15.2c0-3-2-5.5-5.5-5.5 0 3 2 5.5 5.5 5.5z"/><path d="M8 20.5h8"/>',
+  trash:'<path d="M5 7h14M9 7V4.5h6V7M7 7l1 13h8l1-13M10 11v5M14 11v5"/>',
+  pencil:'<path d="M4 20l1.2-4.8L16.8 3.6a2 2 0 0 1 2.9 2.9L8.1 18.1z"/><path d="M14.5 5.9l2.9 2.9"/>',
+  screenoff:'<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M3 3l18 18"/>',
+  water:'<path d="M12 3.5s5.5 6 5.5 10.2A5.5 5.5 0 0 1 6.5 13.7C6.5 9.5 12 3.5 12 3.5z"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/>'
+};
+
+function ic(name, cls){
+  var p = ICONS[name] || ICONS.star;
+  return '<svg class="ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
+}
+function hydrateIcons(root){
+  $$('[data-ui]', root).forEach(function(el){
+    var name = el.getAttribute('data-ui');
+    var size = parseInt(el.getAttribute('data-size') || '16', 10);
+    var p = ICONS[name] || ICONS.star;
+    el.innerHTML = '<svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
+  });
+}
+
+/* ============================================================
+   Data
+   ============================================================ */
+var AGES = {
+  '3-4':  { label:'3–4',  sub:'Toddler',  full:'Ages 3–4 (Toddler)' },
+  '5-6':  { label:'5–6',  sub:'Pre-K / K', full:'Ages 5–6 (Pre-K / K)' },
+  '7-8':  { label:'7–8',  sub:'G1–G2',    full:'Ages 7–8 (G1–G2)' },
+  '9-10': { label:'9–10', sub:'G3–G4',    full:'Ages 9–10 (G3–G4)' }
+};
+var PAPER = {
+  letter: { label:'US Letter · 8.5 × 11 in', short:'US Letter' },
+  a4:     { label:'A4 · 210 × 297 mm', short:'A4' }
+};
+var SCENES = {
+  fairy:    { name:'Starlight Fairy',      img:'assets/fairy.jpg',    theme:'peach' },
+  dino:     { name:'Cozy Dino Explorer',   img:'assets/dino.jpg',     theme:'mint' },
+  space:    { name:'Little Space Captain', img:'assets/space.jpg',    theme:'sky' },
+  woodland: { name:'Woodland Friends',     img:'assets/woodland.jpg', theme:'butter' }
+};
+var MODES = [
+  { id:'weekly',  name:'Weekly Chore & Reward',    glyph:'calendar' },
+  { id:'path15',  name:'15-Step Winding Path',     glyph:'path' },
+  { id:'arc10',   name:'10-Step Magical Arc',      glyph:'arc' },
+  { id:'star24',  name:'24-Star Goal Board',       glyph:'star' },
+  { id:'routine', name:'Morning & Bedtime Routine', glyph:'sun' },
+  { id:'coupons', name:'Reward Coupons',           glyph:'ticket' }
+];
+
+var DEFAULTS = {
+  '3-4': {
+    weekly: [
+      { text:'Put toys away', icon:'toys' },
+      { text:'Brush my teeth', icon:'tooth' },
+      { text:'Get dressed', icon:'shirt' },
+      { text:'Wash my hands', icon:'water' },
+      { text:'Put books back', icon:'book' },
+      { text:'Big helper hug', icon:'heart' }
+    ],
+    morning: [
+      { text:'Wake up & big stretch', icon:'sun' },
+      { text:'Potty & wash hands', icon:'water' },
+      { text:'Brush my teeth', icon:'tooth' },
+      { text:'Get dressed', icon:'shirt' },
+      { text:'Eat my breakfast', icon:'bowl' },
+      { text:'Shoes & bye-bye!', icon:'shoes' }
+    ],
+    bedtime: [
+      { text:'Bath time', icon:'bath' },
+      { text:'Pajamas on', icon:'pajama' },
+      { text:'Brush my teeth', icon:'tooth' },
+      { text:'Put toys away', icon:'toys' },
+      { text:'Story time', icon:'book' },
+      { text:'Lights out & cuddle', icon:'moon' }
+    ],
+    goal: 20, reward: 'Pick a small treat at the market', prize: 'Sticker party & a small treat'
+  },
+  '5-6': {
+    weekly: [
+      { text:'Make my bed', icon:'bed' },
+      { text:'Brush my teeth', icon:'tooth' },
+      { text:'Put toys away', icon:'toys' },
+      { text:'Get dressed', icon:'shirt' },
+      { text:'Feed the pet', icon:'pet' },
+      { text:'Set the table', icon:'plate' }
+    ],
+    morning: [
+      { text:'Wake up & make my bed', icon:'sun' },
+      { text:'Brush my teeth', icon:'tooth' },
+      { text:'Get dressed', icon:'shirt' },
+      { text:'Eat my breakfast', icon:'bowl' },
+      { text:'Pack my backpack', icon:'backpack' },
+      { text:'Shoes & coat', icon:'shoes' }
+    ],
+    bedtime: [
+      { text:'Bath or wash up', icon:'bath' },
+      { text:'Pajamas on', icon:'pajama' },
+      { text:'Brush my teeth', icon:'tooth' },
+      { text:'Tidy my toys', icon:'toys' },
+      { text:'Read a story', icon:'book' },
+      { text:'Lights out', icon:'moon' }
+    ],
+    goal: 30, reward: 'Family movie night with popcorn', prize: 'Family movie night with popcorn'
+  },
+  '7-8': {
+    weekly: [
+      { text:'Make my bed', icon:'bed' },
+      { text:'Brush teeth (AM & PM)', icon:'tooth' },
+      { text:'Tidy my room', icon:'toys' },
+      { text:'Set the table', icon:'plate' },
+      { text:'Take out the trash', icon:'trash' },
+      { text:'Read for 15 minutes', icon:'book' }
+    ],
+    morning: [
+      { text:'Alarm & make my bed', icon:'sun' },
+      { text:'Brush teeth & wash', icon:'tooth' },
+      { text:'Get dressed', icon:'shirt' },
+      { text:'Breakfast & water', icon:'bowl' },
+      { text:'Pack bag & lunch', icon:'backpack' },
+      { text:'Shoes on by the door', icon:'shoes' }
+    ],
+    bedtime: [
+      { text:'Shower or bath', icon:'bath' },
+      { text:'Pajamas on', icon:'pajama' },
+      { text:'Brush & floss', icon:'tooth' },
+      { text:'Tidy desk & school bag', icon:'backpack' },
+      { text:'Read for 15 minutes', icon:'book' },
+      { text:'Lights out, screen off', icon:'moon' }
+    ],
+    goal: 35, reward: 'Choose a Saturday family outing', prize: 'Choose a Saturday family outing'
+  },
+  '9-10': {
+    weekly: [
+      { text:'Make my bed', icon:'bed' },
+      { text:'Tidy my room', icon:'toys' },
+      { text:'Do the dishes', icon:'plate' },
+      { text:'Take out the trash', icon:'trash' },
+      { text:'Walk the dog', icon:'pet' },
+      { text:'Homework first', icon:'pencil' }
+    ],
+    morning: [
+      { text:'Up on time & make my bed', icon:'sun' },
+      { text:'Brush teeth & wash', icon:'tooth' },
+      { text:'Get dressed', icon:'shirt' },
+      { text:'Breakfast & vitamins', icon:'bowl' },
+      { text:'Pack bag & homework', icon:'backpack' },
+      { text:'Out the door on time', icon:'shoes' }
+    ],
+    bedtime: [
+      { text:'Shower', icon:'bath' },
+      { text:'Pajamas & laundry', icon:'laundry' },
+      { text:'Brush & floss', icon:'tooth' },
+      { text:'Tidy desk & pack bag', icon:'backpack' },
+      { text:'Read for 20 minutes', icon:'book' },
+      { text:'Lights out, screens off', icon:'screenoff' }
+    ],
+    goal: 42, reward: 'A new book or a day trip', prize: 'A new book or a day trip'
+  }
+};
+var COUPONS = [
+  { text:'30 min extra screen time', icon:'ticket' },
+  { text:'Pick the bedtime story', icon:'book' },
+  { text:'Stay up 15 minutes late', icon:'moon' },
+  { text:'Bake cookies with a grown-up', icon:'bowl' },
+  { text:'Choose the family movie', icon:'star' },
+  { text:'Sticker surprise from the jar', icon:'gift' }
+];
+
+/* ============================================================
+   State
+   ============================================================ */
+var state = {
+  name: 'Maya', age: '5-6', mode: 'path15', scene: 'fairy', theme: 'peach',
+  bw: false, paper: 'letter', tasks: {}, goal: 30, reward: '', prize: ''
+};
+
+function setAgeDefaults(age){
+  var d = DEFAULTS[age];
+  state.tasks = {
+    weekly: clone(d.weekly),
+    morning: clone(d.morning),
+    bedtime: clone(d.bedtime),
+    coupons: clone(COUPONS)
+  };
+  state.goal = d.goal;
+  state.reward = d.reward;
+  state.prize = d.prize;
+}
+
+/* ============================================================
+   Geometry helpers
+   ============================================================ */
+function starPts(cx, cy, R, r, n){
+  var pts = [];
+  for (var i = 0; i < n * 2; i++){
+    var rad = (i % 2 === 0) ? R : r;
+    var a = -Math.PI / 2 + i * Math.PI / n;
+    pts.push((cx + rad * Math.cos(a)).toFixed(1) + ',' + (cy + rad * Math.sin(a)).toFixed(1));
+  }
+  return pts.join(' ');
+}
+var STAR_OUT = starPts(60, 62, 54, 26.5, 5);
+var STAR_IN  = starPts(60, 62, 43, 21, 5);
+
+function goalStarHTML(){
+  return '<svg class="star" viewBox="0 0 120 120" aria-hidden="true">' +
+    '<defs><linearGradient id="csGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4B8"/><stop offset=".45" stop-color="#FFD54A"/><stop offset="1" stop-color="#F0A21E"/></linearGradient></defs>' +
+    '<polygon class="gs-fill" points="' + STAR_OUT + '" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>' +
+    '<polygon class="gs-shine" points="' + STAR_IN + '" fill="none" stroke="#fff" stroke-width="2" opacity=".55" stroke-linejoin="round"/>' +
+  '</svg>';
+}
+
+function toPx(pts){ return pts.map(function(p){ return [ p[0] / 100 * 816, p[1] / 100 * 1056 ]; }); }
+function smoothPath(pts){
+  if (!pts.length) return '';
+  var d = 'M ' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
+  for (var i = 0; i < pts.length - 1; i++){
+    var p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    var c1x = p1[0] + (p2[0] - p0[0]) / 6, c1y = p1[1] + (p2[1] - p0[1]) / 6;
+    var c2x = p2[0] - (p3[0] - p1[0]) / 6, c2y = p2[1] - (p3[1] - p1[1]) / 6;
+    d += ' C ' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ', ' + c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ', ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
+  }
+  return d;
+}
+
+function trailHTML(pts){
+  var d = smoothPath(toPx(pts));
+  return '<svg class="sb-trail" viewBox="0 0 816 1056" preserveAspectRatio="none" aria-hidden="true">' +
+    '<path class="tr-glow" d="' + d + '" fill="none" stroke="var(--t-trail-glow)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>' +
+    '<path class="tr-dots" d="' + d + '" fill="none" stroke="var(--t-trail)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.1 21"/>' +
+    '<path class="tr-shine" d="' + d + '" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.1 21" opacity=".92"/>' +
+  '</svg>';
+}
+
+function scallopSVG(){
+  var n = 16, w = 816 / n, rx = +(w / 2).toFixed(1), ry = 10, base = 12;
+  var d = 'M0,22 L0,' + base;
+  for (var i = 0; i < n; i++){
+    d += ' A ' + rx + ' ' + ry + ' 0 0 1 ' + ((i + 1) * w).toFixed(1) + ',' + base;
+  }
+  d += ' L816,22 Z';
+  return '<svg class="band-scallop" viewBox="0 0 816 22" preserveAspectRatio="none" aria-hidden="true"><path d="' + d + '" fill="currentColor"/></svg>';
+}
+
+/* ============================================================
+   Chart page renderers
+   ============================================================ */
+function bandHTML(st){
+  return '<div class="cp-band"><img class="cp-band-img" src="' + SCENES[st.scene].img + '" alt=""><div class="cp-band-veil"></div></div>' + scallopSVG();
+}
+function sbBanner(eyebrow, name, sub){
+  return '<div class="sb-banner"><span class="sb-eyebrow">' + eyebrow + '</span>' +
+    '<div class="sb-name">' + esc(name) + '</div>' +
+    '<div class="sb-sub">' + esc(sub) + '</div><i class="sb-lace"></i></div>';
+}
+function sbNode(x, y, num){
+  return '<div class="sb-node" style="left:' + x + '%;top:' + y + '%">' + num + '</div>';
+}
+function sbStart(x, y){
+  return '<div class="sb-start" style="left:' + x + '%;top:' + y + '%">' + ic('star') + ' START!</div>';
+}
+function sbGoal(x, y, num){
+  return '<div class="sb-goal" style="left:' + x + '%;top:' + y + '%">' + goalStarHTML() +
+    '<span class="goal-num">' + num + '</span><span class="goal-word">GOAL!</span></div>';
+}
+function prizeRibbon(prize){
+  return '<div class="sb-ribbon">' +
+    '<span class="sb-rb-tag">' + ic('star') + ' GRAND PRIZE</span>' +
+    '<span class="sb-rb-text">' + esc(clean(prize) || 'A special treat!') + '</span>' +
+    '<span class="sb-rb-brand">ChoreSpark</span>' +
+  '</div>';
+}
+
+/* ---------- 15-step winding path ---------- */
+var P15 = {
+  start: [10.2, 21.2],
+  nodes: [[43,21],[59.5,21],[76,21],[92.5,21],[92.5,35.5],[76,35.5],[59.5,35.5],[43,35.5],[43,50],[59.5,50],[76,50],[92.5,50],[76,63.5],[92.5,63.5]],
+  goal: [79, 81]
+};
+function path15HTML(st){
+  var pts = [P15.start].concat(P15.nodes, [P15.goal]);
+  var h = '<img class="cp-art" src="' + SCENES[st.scene].img + '" alt="">';
+  h += sbBanner('★ Sticker Adventure ★', poss(st.name, 'Sticker Path'), '15 stickers to the big star!');
+  h += trailHTML(pts);
+  h += sbStart(P15.start[0], P15.start[1]);
+  P15.nodes.forEach(function(p, i){ h += sbNode(p[0], p[1], i + 1); });
+  h += sbGoal(P15.goal[0], P15.goal[1], 15);
+  h += prizeRibbon(st.prize);
+  return h;
+}
+
+/* ---------- 10-step magical arc ---------- */
+var A10 = {
+  start: [9.2, 42],
+  nodes: [[16,31],[26.5,22],[39.5,17.5],[53.5,16.5],[67.5,19],[79.5,26],[87.5,37],[90.5,50],[87,63.5]],
+  goal: [75, 80.5]
+};
+function arc10HTML(st){
+  var pts = [A10.start].concat(A10.nodes, [A10.goal]);
+  var h = '<img class="cp-art" src="' + SCENES[st.scene].img + '" alt="">';
+  h += sbBanner('★ Magical Sticker Arc ★', poss(st.name, 'Sticker Arc'), '10 stickers around the starry arc!');
+  h += trailHTML(pts);
+  h += sbStart(A10.start[0], A10.start[1]);
+  A10.nodes.forEach(function(p, i){ h += sbNode(p[0], p[1], i + 1); });
+  h += sbGoal(A10.goal[0], A10.goal[1], 10);
+  h += prizeRibbon(st.prize);
+  return h;
+}
+
+/* ---------- 24-star goal board ---------- */
+var S24 = {
+  cols: [12, 27.2, 42.4, 57.6, 72.8, 88],
+  rows: [21.5, 31.5, 41.5, 51.5]
+};
+function star24HTML(st){
+  var h = '<img class="cp-art" src="' + SCENES[st.scene].img + '" alt="">';
+  h += sbBanner('★ 24-Star Goal Board ★', poss(st.name, '24-Star Board'), 'Collect 24 stickers to win the grand prize!');
+  h += '<div class="ms-bar">' +
+    '<span class="ms-chip"><span class="ms-num">6</span> Small treat</span>' +
+    '<span class="ms-chip"><span class="ms-num">12</span> Halfway hero</span>' +
+    '<span class="ms-chip"><span class="ms-num">18</span> Almost there</span>' +
+    '<span class="ms-chip ms-top"><span class="ms-num">24</span> Grand prize!</span>' +
+  '</div>';
+  var n = 1;
+  for (var r = 0; r < S24.rows.length; r++){
+    for (var c = 0; c < S24.cols.length; c++){
+      h += sbNode(S24.cols[c], S24.rows[r], n++);
+    }
+  }
+  h += prizeRibbon(st.prize);
+  return h;
+}
+
+/* ---------- Weekly chore & reward chart ---------- */
+function weeklyHTML(st){
+  var tasks = st.tasks.weekly;
+  var days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  var h = bandHTML(st);
+  h += '<div class="cp-inner">';
+  h += '<header class="cp-hero"><span class="cp-eyebrow">Weekly Chore &amp; Reward Chart</span>' +
+    '<div class="cp-title">' + esc(poss(st.name, 'Week')) + '</div>' +
+    '<div class="cp-meta"><span>' + esc(AGES[st.age].full) + '</span><span class="dot"></span><span>Week of</span><span class="cp-writeline"></span></div></header>';
+  h += '<div class="cp-main">';
+  h += '<div class="wk-frame"><div class="wk-grid">';
+  h += '<div class="wk-row wk-head"><div class="wk-cell wk-chore">Chore</div>' + days.map(function(d){ return '<div class="wk-dh">' + d + '</div>'; }).join('') + '</div>';
+  tasks.forEach(function(t){
+    h += '<div class="wk-row"><div class="wk-cell wk-chore"><span class="wk-cic">' + ic(t.icon) + '</span><span class="wk-ctext">' + esc(clean(t.text) || 'Chore') + '</span></div>' +
+      days.map(function(){ return '<div class="wk-cell wk-day"><span class="wk-check"></span></div>'; }).join('') + '</div>';
+  });
+  h += '</div></div>';
+  var stars = '';
+  for (var i = 0; i < 10; i++) stars += ic('star');
+  h += '<div class="wk-bottom">' +
+    '<div class="wk-panel"><span class="p-eyebrow">My Star Goal</span>' +
+      '<div class="wk-goal-top"><span class="wk-goal-big">' + esc(String(st.goal === '' ? '—' : st.goal)) + '</span><span class="wk-goal-lbl">stars by Sunday</span></div>' +
+      '<div class="wk-stars">' + stars + '</div></div>' +
+    '<div class="wk-panel"><span class="wk-bow">' + ic('gift') + '</span><span class="p-eyebrow">My Reward</span>' +
+      '<div class="wk-reward-text">' + esc(clean(st.reward) || 'A special treat!') + '</div>' +
+      '<span class="wk-reward-sub">Earned when I reach my star goal</span></div>' +
+  '</div>';
+  h += '</div>';
+  h += '<footer class="cp-foot"><span>Great job, ' + esc(clean(st.name) || 'superstar') + '! ' + ic('star') + '</span><span><b>ChoreSpark</b> · Weekly Chore &amp; Reward Chart</span></footer>';
+  h += '</div>';
+  return h;
+}
+
+/* ---------- Morning & bedtime visual routine ---------- */
+function routineCol(title, icon, items){
+  var s = '<div class="rt-col"><div class="rt-head">' + ic(icon) + esc(title) + '</div>';
+  items.forEach(function(t){
+    s += '<div class="rt-step"><span class="rt-ic">' + ic(t.icon) + '</span><span class="rt-txt">' + esc(clean(t.text) || 'Step') + '</span><span class="rt-check"></span></div>';
+  });
+  s += '</div>';
+  return s;
+}
+function routineHTML(st){
+  var h = bandHTML(st);
+  h += '<div class="cp-inner">';
+  h += '<header class="cp-hero"><span class="cp-eyebrow">Morning &amp; Bedtime Routine</span>' +
+    '<div class="cp-title">' + esc(poss(st.name, 'Day')) + '</div>' +
+    '<div class="cp-meta"><span>' + esc(AGES[st.age].full) + '</span><span class="dot"></span><span>Check each step as you go!</span></div></header>';
+  h += '<div class="cp-main"><div class="rt-grid">';
+  h += routineCol('Morning Routine', 'sun', st.tasks.morning);
+  h += routineCol('Bedtime Routine', 'moon', st.tasks.bedtime);
+  h += '</div>';
+  h += '<div class="rt-foot"><span class="rt-sign">Grown-up check <span class="rt-line"></span></span><span>' + ic('star') + ' One step at a time, ' + esc(clean(st.name) || 'superstar') + '!</span></div>';
+  h += '</div>';
+  h += '<footer class="cp-foot"><span>Morning &amp; Bedtime Routine</span><span><b>ChoreSpark</b> · ' + esc(poss(st.name, 'day')) + '</span></footer>';
+  h += '</div>';
+  return h;
+}
+
+/* ---------- Cut-out reward coupons ---------- */
+function couponsHTML(st){
+  var h = bandHTML(st);
+  h += '<div class="cp-inner">';
+  h += '<header class="cp-hero"><span class="cp-eyebrow">Cut-Out Reward Coupon Sheet</span>' +
+    '<div class="cp-title">' + esc(poss(st.name, 'Reward Coupons')) + '</div>' +
+    '<div class="cp-meta"><span>' + esc(AGES[st.age].full) + '</span><span class="dot"></span><span>Cut along the dashed lines</span></div></header>';
+  h += '<div class="cp-main"><div class="cpn-grid">';
+  st.tasks.coupons.forEach(function(c){
+    h += '<div class="cpn"><div class="cpn-stub">' + ic('scissors') + '<span class="cpn-vtxt">Ticket</span></div>' +
+      '<div class="cpn-main"><span class="cpn-top">' + ic('star') + ' Reward Coupon</span>' +
+      '<div class="cpn-text">' + esc(clean(c.text) || 'A special treat') + '</div>' +
+      '<span class="cpn-by">' + esc(clean(st.name) || 'My') + ' · ChoreSpark · No expiry</span></div>' +
+      '<span class="cpn-star">' + ic('star') + '</span></div>';
+  });
+  h += '</div><div class="cpn-tip">' + ic('scissors') + ' Cut out a coupon whenever your child earns it — then redeem it together.</div></div>';
+  h += '<footer class="cp-foot"><span>Cut-Out Reward Coupons</span><span><b>ChoreSpark</b> · ' + esc(poss(st.name, 'coupon sheet')) + '</span></footer>';
+  h += '</div>';
+  return h;
+}
+
+function renderChartHTML(st){
+  switch (st.mode){
+    case 'path15': return path15HTML(st);
+    case 'arc10': return arc10HTML(st);
+    case 'star24': return star24HTML(st);
+    case 'routine': return routineHTML(st);
+    case 'coupons': return couponsHTML(st);
+    default: return weeklyHTML(st);
+  }
+}
+
+/* ============================================================
+   Preview mount + scaling
+   ============================================================ */
+var lastStageW = -1;
+
+function setPageRule(paper){
+  $('pageRule').textContent = paper === 'a4' ? '@page { size: 210mm 297mm; margin: 0; }' : '@page { size: 8.5in 11in; margin: 0; }';
+}
+function modeObj(id){
+  for (var i = 0; i < MODES.length; i++) if (MODES[i].id === id) return MODES[i];
+  return MODES[0];
+}
+
+function updatePreview(){
+  var page = $('chartPage');
+  page.setAttribute('data-mode', state.mode);
+  page.setAttribute('data-theme', state.theme);
+  page.setAttribute('data-scene', state.scene);
+  page.setAttribute('data-bw', state.bw ? '1' : '0');
+  page.setAttribute('data-paper', state.paper);
+  page.innerHTML = renderChartHTML(state);
+
+  var pp = $('printPage');
+  pp.setAttribute('data-mode', state.mode);
+  pp.setAttribute('data-theme', state.theme);
+  pp.setAttribute('data-scene', state.scene);
+  pp.setAttribute('data-bw', state.bw ? '1' : '0');
+  pp.setAttribute('data-paper', state.paper);
+  pp.innerHTML = page.innerHTML;
+
+  var m = modeObj(state.mode);
+  $('previewModeName').textContent = m.name;
+  $('previewSummary').textContent = (clean(state.name) || 'My child') + ' · ' + AGES[state.age].full + ' · ' + m.name + ' · ' + PAPER[state.paper].short;
+  setPageRule(state.paper);
+  fitPreview();
+}
+
+function fitPreview(){
+  var stage = $('previewStage'), frame = $('previewFrame'), page = $('chartPage');
+  if (!stage || !frame || !page) return;
+  lastStageW = stage.clientWidth;
+  var avail = Math.max(180, stage.clientWidth - 32);
+  var w = Math.min(avail, 620);
+  var pw = page.offsetWidth || 816, ph = page.offsetHeight || 1056;
+  var scale = w / pw;
+  frame.style.width = Math.round(pw * scale) + 'px';
+  frame.style.height = Math.round(ph * scale) + 'px';
+  page.style.transform = 'scale(' + scale + ')';
+}
+
+function fitHero(){
+  var f = document.querySelector('.hv-frame'), c = $('hvChart');
+  if (!f || !c) return;
+  var w = f.clientWidth || 322;
+  c.style.transform = 'scale(' + (w / 816) + ')';
+}
+
+function renderHero(){
+  var el = $('hvChart');
+  var hv = {
+    name: 'Maya', age: '5-6', mode: 'path15', scene: 'fairy', theme: 'peach',
+    bw: false, paper: 'letter', tasks: state.tasks, goal: 30, reward: 'Family movie night with popcorn',
+    prize: 'Family movie night with popcorn'
+  };
+  el.setAttribute('data-mode', hv.mode);
+  el.setAttribute('data-theme', hv.theme);
+  el.setAttribute('data-scene', hv.scene);
+  el.setAttribute('data-bw', '0');
+  el.setAttribute('data-paper', 'letter');
+  el.innerHTML = renderChartHTML(hv);
+  fitHero();
+}
+
+/* ============================================================
+   Controls: sync, editor, events
+   ============================================================ */
+function syncAll(){
+  $$('#ageSeg button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-age') === state.age ? 'true' : 'false'); });
+  $$('#modeGrid button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-mode') === state.mode ? 'true' : 'false'); });
+  $$('#sceneGrid button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-scene') === state.scene ? 'true' : 'false'); });
+  $$('#themeGrid button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-theme') === state.theme ? 'true' : 'false'); });
+  $$('#paperSeg button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-paper') === state.paper ? 'true' : 'false'); });
+  $('bwToggle').checked = !!state.bw;
+  document.body.setAttribute('data-paper', state.paper);
+  if ($('childName').value !== state.name) $('childName').value = state.name;
+}
+
+function taskRows(key, items, max){
+  var h = '<div class="task-rows" data-key="' + key + '">';
+  items.forEach(function(t, i){
+    h += '<div class="task-row">' +
+      '<span class="task-ic">' + ic(t.icon) + '</span>' +
+      '<input class="task-input" type="text" maxlength="34" value="' + esc(t.text) + '" data-idx="' + i + '" aria-label="' + (key === 'coupons' ? 'Coupon ' : 'Task ') + (i + 1) + '">' +
+      '<button type="button" class="task-del" data-del="' + i + '" aria-label="Remove ' + (key === 'coupons' ? 'coupon ' : 'task ') + (i + 1) + '">' + ic('x') + '</button>' +
+    '</div>';
+  });
+  if (items.length < max){
+    h += '<button type="button" class="add-task" data-add="' + key + '">' + ic('plus') + ' Add ' + (key === 'coupons' ? 'coupon' : 'task') + '</button>';
+  }
+  h += '</div>';
+  return h;
+}
+
+function renderEditor(){
+  var host = $('taskEditor');
+  var label = $('taskHeadLabel');
+  var html = '';
+  if (state.mode === 'weekly'){
+    label.textContent = 'Star goal, reward & chores';
+    html += '<div class="two-field" style="margin-bottom:10px">' +
+      '<div class="field"><label class="f-label" for="goalInput" style="margin-bottom:6px">Star goal</label><input class="text-input" id="goalInput" type="text" inputmode="numeric" maxlength="2" value="' + esc(String(state.goal)) + '"></div>' +
+      '<div class="field"><label class="f-label" for="rewardInput" style="margin-bottom:6px">Reward</label><input class="text-input" id="rewardInput" type="text" maxlength="46" value="' + esc(state.reward) + '"></div>' +
+    '</div>';
+    html += taskRows('weekly', state.tasks.weekly, 6);
+  } else if (state.mode === 'routine'){
+    label.textContent = 'Morning & bedtime steps';
+    html += '<div class="task-group-label">' + ic('sun') + ' Morning routine</div>' + taskRows('morning', state.tasks.morning, 6);
+    html += '<div class="task-group-label">' + ic('moon') + ' Bedtime routine</div>' + taskRows('bedtime', state.tasks.bedtime, 6);
+  } else if (state.mode === 'coupons'){
+    label.textContent = 'Reward coupons';
+    html += taskRows('coupons', state.tasks.coupons, 6);
+  } else {
+    label.textContent = 'Sticker board grand prize';
+    html += '<div class="field"><label class="f-label" for="prizeInput" style="margin-bottom:6px">Grand prize when the board is full</label>' +
+      '<input class="text-input" id="prizeInput" type="text" maxlength="56" value="' + esc(state.prize) + '"></div>' +
+      '<p class="task-cap">' + (state.mode === 'arc10'
+        ? '10 glowing steps around the hero — a shorter goal for toddlers and little ones.'
+        : state.mode === 'path15'
+          ? '15 winding steps from START! to the big golden GOAL star.'
+          : '24 numbered stars with milestone badges at 6, 12, 18 and 24.') + '</p>';
+  }
+  host.innerHTML = html;
+}
+
+function init(){
+  hydrateIcons(document);
+  setAgeDefaults(state.age);
+  renderEditor();
+  syncAll();
+  updatePreview();
+  renderHero();
+
+  /* name */
+  $('childName').addEventListener('input', function(){
+    state.name = this.value;
+    updatePreview();
+  });
+
+  /* age */
+  $('ageSeg').addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('button[data-age]') : null;
+    if (!b) return;
+    var age = b.getAttribute('data-age');
+    if (age === state.age) return;
+    state.age = age;
+    setAgeDefaults(age);
+    renderEditor();
+    syncAll();
+    updatePreview();
+  });
+
+  /* chart style */
+  $('modeGrid').addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('button[data-mode]') : null;
+    if (!b) return;
+    var mode = b.getAttribute('data-mode');
+    if (mode === state.mode) return;
+    state.mode = mode;
+    renderEditor();
+    syncAll();
+    updatePreview();
+  });
+
+  /* storybook scene (auto-matches its color theme) */
+  $('sceneGrid').addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('button[data-scene]') : null;
+    if (!b) return;
+    var scene = b.getAttribute('data-scene');
+    state.scene = scene;
+    state.theme = SCENES[scene].theme;
+    syncAll();
+    updatePreview();
+  });
+
+  /* color theme */
+  $('themeGrid').addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('button[data-theme]') : null;
+    if (!b) return;
+    state.theme = b.getAttribute('data-theme');
+    syncAll();
+    updatePreview();
+  });
+
+  /* B&W ink-saver */
+  $('bwToggle').addEventListener('change', function(){
+    state.bw = this.checked;
+    updatePreview();
+  });
+
+  /* paper size */
+  $('paperSeg').addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('button[data-paper]') : null;
+    if (!b) return;
+    state.paper = b.getAttribute('data-paper');
+    syncAll();
+    updatePreview();
+  });
+
+  /* task / reward editor (delegated) */
+  $('taskField').addEventListener('input', function(e){
+    var el = e.target;
+    if (el.id === 'goalInput'){
+      state.goal = el.value.replace(/[^0-9]/g, '').slice(0, 2);
+      updatePreview();
+      return;
+    }
+    if (el.id === 'rewardInput'){ state.reward = el.value; updatePreview(); return; }
+    if (el.id === 'prizeInput'){ state.prize = el.value; updatePreview(); return; }
+    if (el.classList && el.classList.contains('task-input')){
+      var rows = el.closest('.task-rows');
+      if (!rows) return;
+      var key = rows.getAttribute('data-key');
+      var idx = parseInt(el.getAttribute('data-idx'), 10);
+      if (state.tasks[key] && state.tasks[key][idx]) state.tasks[key][idx].text = el.value;
+      updatePreview();
+    }
+  });
+  $('taskField').addEventListener('click', function(e){
+    var addBtn = e.target.closest ? e.target.closest('[data-add]') : null;
+    if (addBtn){
+      var key = addBtn.getAttribute('data-add');
+      if (state.tasks[key] && state.tasks[key].length < 6){
+        state.tasks[key].push({ text: key === 'coupons' ? 'New reward coupon' : 'New task', icon: key === 'coupons' ? 'ticket' : 'star' });
+        renderEditor();
+        updatePreview();
+      }
+      return;
+    }
+    var del = e.target.closest ? e.target.closest('[data-del]') : null;
+    if (del){
+      var rows = del.closest('.task-rows');
+      if (!rows) return;
+      var k = rows.getAttribute('data-key');
+      var i = parseInt(del.getAttribute('data-del'), 10);
+      if (state.tasks[k] && state.tasks[k].length > 1){
+        state.tasks[k].splice(i, 1);
+        renderEditor();
+        updatePreview();
+      }
+      return;
+    }
+  });
+  $('resetTasks').addEventListener('click', function(){
+    setAgeDefaults(state.age);
+    renderEditor();
+    updatePreview();
+  });
+
+  /* print */
+  $('printBtn').addEventListener('click', function(){
+    window.print();
+  });
+
+  /* policy modals */
+  document.addEventListener('click', function(e){
+    var opener = e.target.closest ? e.target.closest('.js-open-policy') : null;
+    if (opener){
+      var which = opener.getAttribute('data-policy');
+      openBackdrop($(which === 'terms' ? 'termsBackdrop' : 'privacyBackdrop'));
+      return;
+    }
+    var closer = e.target.closest ? e.target.closest('[data-close-policy]') : null;
+    if (closer){
+      var bd = closer.closest('.modal-backdrop');
+      if (bd) closeBackdrop(bd);
+      return;
+    }
+    if (e.target.classList && e.target.classList.contains('modal-backdrop')){
+      closeBackdrop(e.target);
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' || e.keyCode === 27){
+      $$('.modal-backdrop').forEach(function(b){ if (!b.hidden) closeBackdrop(b); });
+    }
+  });
+
+  /* resize */
+  window.addEventListener('resize', function(){ fitPreview(); fitHero(); });
+  if (window.ResizeObserver){
+    try {
+      new ResizeObserver(function(){
+        if ($('previewStage').clientWidth !== lastStageW) fitPreview();
+      }).observe($('previewStage'));
+    } catch (err){}
+  }
+  if (document.fonts && document.fonts.ready){
+    document.fonts.ready.then(function(){ fitPreview(); fitHero(); });
+  }
+}
+
+/* ---------- modal helpers ---------- */
+function anyModalOpen(){
+  return $$('.modal-backdrop').some(function(b){ return !b.hidden; });
+}
+function openBackdrop(el){
+  el.hidden = false;
+  document.documentElement.classList.add('modal-open');
+  try { var m = el.querySelector('.modal'); if (m) m.focus({ preventScroll: true }); } catch (err){}
+}
+function closeBackdrop(el){
+  el.hidden = true;
+  if (!anyModalOpen()) document.documentElement.classList.remove('modal-open');
+}
+
+/* expose a tiny hook for QA / debugging */
+window.ChoreSpark = {
+  getState: function(){ return state; },
+  getModes: function(){ return MODES.map(function(m){ return m.id; }); }
+};
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+
+})();
+</script>
+</body>
+</html>

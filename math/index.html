@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuizSpark — 5-Minute Timed Math Drills &amp; Auto Answer Keys (Pre-K to Grade 4)</title>
+<meta name="description" content="QuizSpark turns your child's name, level and operation mix into a print-ready 5-minute math drill on US Letter or A4 — with subtraction that never goes negative and division that always comes out exact. Preview Page 1 free — unlock auto answer keys, 5-Day Week Packets and a score tracker with the $0.99 Founder Pass, one time, no subscription.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   QuizSpark — design tokens & base
+   ============================================================ */
+:root{
+  --cream:#FAF5EC; --cream-2:#F4ECDF; --paper:#FFFDF8;
+  --navy:#1B2A45; --navy-2:#2C3D5C; --muted:#5E6B80;
+  --line:#E6DDCD; --line-2:#D8CCB8;
+  --coral:#F2684A; --coral-dark:#D24F33; --coral-soft:#FDE7E0;
+  --sage:#6F9A7E; --sage-soft:#E6F0E8;
+  --butter:#F5C45E; --butter-soft:#FCF1D8; --butter-line:#EDD699;
+  --white:#fff;
+  --shadow-sm:0 1px 2px rgba(27,42,69,.06),0 4px 14px rgba(27,42,69,.06);
+  --shadow-md:0 2px 4px rgba(27,42,69,.05),0 14px 34px rgba(27,42,69,.10);
+  --shadow-lg:0 30px 70px rgba(27,42,69,.20);
+  --font-display:'Fraunces',Georgia,'Times New Roman',serif;
+  --font-body:'DM Sans',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --container:1160px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html.modal-open{overflow:hidden}
+body{
+  margin:0;color:var(--navy);font-family:var(--font-body);font-size:16px;line-height:1.6;
+  background-color:var(--cream);
+  background-image:radial-gradient(900px 480px at 90% -60px,#F7E7CC 0,transparent 62%),radial-gradient(720px 420px at -8% 26%,#E7F0E8 0,transparent 55%);
+  background-repeat:no-repeat;
+  -webkit-font-smoothing:antialiased;
+}
+[hidden]{display:none!important}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0;color:var(--navy)}
+p{margin:0}
+a{color:inherit}
+button{font-family:inherit}
+img,svg{display:block}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:6px}
+.skip-link{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 14px;border-radius:10px;z-index:200}
+.skip-link:focus{left:12px}
+.container{max-width:var(--container);margin:0 auto;padding:0 24px}
+
+/* ============================================================
+   Buttons & small bits
+   ============================================================ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid transparent;border-radius:999px;
+  padding:13px 24px;font:600 15.5px/1.1 var(--font-body);cursor:pointer;text-decoration:none;white-space:nowrap;
+  transition:transform .15s ease,box-shadow .15s ease,background .15s ease,border-color .15s ease}
+.btn:active{transform:translateY(1px)}
+.btn svg{flex:none}
+.btn-coral{background:var(--coral);color:#fff;box-shadow:0 10px 24px rgba(242,104,74,.32)}
+.btn-coral:hover{background:var(--coral-dark);box-shadow:0 12px 28px rgba(210,79,51,.34)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:#13203a}
+.btn-ghost{background:#fff;color:var(--navy);border-color:var(--line-2)}
+.btn-ghost:hover{border-color:var(--navy);background:#fff}
+.btn-light{background:#fff;color:var(--navy)}
+.btn-light:hover{background:#F4ECDF}
+.btn-lg{padding:17px 30px;font-size:17px}
+.btn-sm{padding:9px 15px;font-size:13.5px}
+.sec-eyebrow{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--coral)}
+.sec-eyebrow.light{color:var(--butter)}
+.sec-head{text-align:center;max-width:720px;margin:0 auto 46px}
+.sec-head h2{font-size:clamp(30px,3.5vw,45px);margin:10px 0 14px}
+.sec-head p{color:var(--muted);font-size:17.5px}
+
+/* ============================================================
+   Nav
+   ============================================================ */
+.nav{position:sticky;top:0;z-index:60;background:rgba(250,245,236,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(230,221,205,.85)}
+.nav-in{max-width:var(--container);margin:0 auto;padding:13px 24px;display:flex;align-items:center;gap:24px}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--font-display);font-weight:700;font-size:23px;color:var(--navy);letter-spacing:-.02em}
+.logo-mark{width:36px;height:36px;border-radius:12px;background:var(--navy);color:var(--butter);display:grid;place-items:center;box-shadow:0 3px 0 rgba(27,42,69,.25)}
+.nav-links{display:flex;gap:26px;margin-left:10px}
+.nav-links a{color:var(--navy-2);text-decoration:none;font-weight:500;font-size:15px}
+.nav-links a:hover{color:var(--coral)}
+.nav-cta{margin-left:auto;display:flex;align-items:center;gap:14px}
+.nav-price{font-size:13.5px;color:var(--muted);font-weight:500}
+.nav-price strong{color:var(--navy)}
+.founder-pill{display:inline-flex;align-items:center;gap:5px;background:var(--sage-soft);color:#2F5A43;border:1px solid #CBDFCF;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;white-space:nowrap}
+
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero{max-width:var(--container);margin:0 auto;padding:64px 24px 76px;display:grid;grid-template-columns:1.04fr .96fr;gap:48px;align-items:center}
+.hero-chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 10px;font-size:13px;font-weight:600;color:var(--navy-2);box-shadow:var(--shadow-sm)}
+.hero-chip .dot{width:22px;height:22px;border-radius:50%;background:var(--coral-soft);color:var(--coral);display:grid;place-items:center}
+.hero h1{font-size:clamp(38px,4.5vw,60px);line-height:1.04;margin:22px 0 20px;letter-spacing:-.025em}
+.hero h1 em{font-style:italic;color:var(--coral)}
+.hero .lead{font-size:18.5px;color:var(--muted);max-width:560px;margin-bottom:28px}
+.hero .lead strong{color:var(--navy);font-weight:600}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;color:var(--navy-2)}
+.pill svg{color:var(--sage)}
+
+/* hero visual */
+.hero-visual{position:relative;min-height:560px;display:flex;align-items:center;justify-content:center}
+.hv-back{position:absolute;width:322px;aspect-ratio:816/1056;border-radius:20px;box-shadow:var(--shadow-md)}
+.hv-back-1{background:#F5CDBE;transform:rotate(6deg) translate(36px,6px)}
+.hv-back-2{background:#D5E7D9;transform:rotate(-7deg) translate(-36px,14px)}
+.hv-main{position:relative;width:322px;aspect-ratio:816/1056;background:#FFFEFA;border:1px solid #E1D9C8;border-radius:20px;box-shadow:var(--shadow-lg);transform:rotate(-2deg);
+  padding:17px 17px 14px;display:flex;flex-direction:column;gap:7px;overflow:hidden;color:#1B2A45;z-index:2}
+.hv-top{display:flex;justify-content:space-between;align-items:center;font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6E7889}
+.hv-brand{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-display);font-size:13px;letter-spacing:0;text-transform:none;color:#1B2A45}
+.hv-brand span:first-child{width:20px;height:20px;border-radius:6px;background:#1B2A45;color:#FDE7E0;display:inline-grid;place-items:center}
+.hv-eyebrow{align-self:flex-start;font-size:8.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:#FDE7E0;color:#C2462C;padding:3px 8px;border-radius:999px;margin-top:3px}
+.hv-title{font-family:var(--font-display);font-weight:700;font-size:21px;line-height:1.06;color:#1B2A45;margin:0;letter-spacing:-.02em}
+.hv-timer{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;font-size:9.5px;font-weight:700;color:#C2462C;background:#FDE7E0;border-radius:999px;padding:3px 9px 3px 7px}
+.hv-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;margin-top:4px}
+.hv-q{display:flex;align-items:center;gap:4px;height:28px;font-family:var(--font-display);font-weight:600;font-size:13.5px;color:#1B2A45;white-space:nowrap}
+.hv-q i{width:15px;height:15px;border-radius:50%;background:#E6F0E8;color:#3F6B51;font:700 7.5px var(--font-body);display:inline-grid;place-items:center;flex:none;font-style:normal}
+.hv-q span{flex:1}
+.hv-q b{width:24px;height:20px;border:1.5px solid #D6C9B4;border-radius:5px;background:#fff;flex:none}
+.hv-key{margin-top:auto;border:1.5px solid #E6DDCD;border-radius:11px;padding:7px 9px 8px;background:#FFFDF8}
+.hv-key-top{display:flex;justify-content:space-between;align-items:center;font-size:7.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6E7889;margin-bottom:5px}
+.hv-key-tag{color:#D24F33}
+.hv-key-ans{display:grid;grid-template-columns:repeat(3,1fr);gap:3px 8px;font-size:9px;font-weight:600;color:#6E7889}
+.hv-key-ans span{display:flex;align-items:center;gap:4px}
+.hv-key-ans b{font-family:var(--font-display);font-weight:700;font-size:11.5px;color:#D24F33}
+.hv-badge{position:absolute;display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;box-shadow:var(--shadow-md);padding:10px 14px;font-size:13px;font-weight:600;color:var(--navy);z-index:3;border:1px solid rgba(230,221,205,.7)}
+.hv-badge-1{top:34px;right:0;transform:rotate(3deg)}
+.hv-badge-1 svg{color:var(--coral)}
+.hv-badge-2{bottom:24px;left:0;transform:rotate(-3deg);padding:9px 16px}
+.hv-price{font-family:var(--font-display);font-size:26px;font-weight:700;color:var(--coral);line-height:1}
+.hv-price-sub{font-size:10.5px;line-height:1.25;color:var(--muted);font-weight:600}
+
+/* feature strip */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper)}
+.strip-in{max-width:var(--container);margin:0 auto;padding:17px 24px;display:flex;gap:14px 30px;flex-wrap:wrap;justify-content:space-between;font-size:13.5px;font-weight:500;color:var(--navy-2)}
+.strip-item{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.strip-item svg{color:var(--coral)}
+
+/* ============================================================
+   Sections
+   ============================================================ */
+.section{padding:88px 24px;scroll-margin-top:76px}
+.section-in{max-width:var(--container);margin:0 auto}
+
+/* ---------- Builder ---------- */
+.builder-card{background:var(--paper);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow-md);overflow:hidden;display:grid;grid-template-columns:388px minmax(0,1fr)}
+.builder-controls{padding:24px 24px 26px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px;background:linear-gradient(180deg,#FFFDF8,#FBF5EC)}
+.field{min-width:0}
+.f-label{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--navy-2);margin-bottom:8px}
+.f-label .opt{font-weight:600;letter-spacing:.04em;text-transform:none;color:var(--muted);font-size:11.5px;margin-left:4px}
+.text-input{width:100%;padding:13px 16px;border-radius:14px;border:1.5px solid var(--line-2);background:#fff;font:500 17px var(--font-body);color:var(--navy);transition:border-color .15s,box-shadow .15s}
+.text-input::placeholder{color:#98A2B3}
+.text-input:focus{outline:none;border-color:var(--coral);box-shadow:0 0 0 4px rgba(242,104,74,.15)}
+.level-desc{margin-top:7px;font-size:12.5px;line-height:1.4;color:var(--muted);min-height:17px}
+.seg{display:flex;gap:5px;background:#EFE8DC;padding:5px;border-radius:14px}
+.seg button{flex:1;padding:10px 4px;border-radius:10px;border:0;background:transparent;font:600 14px var(--font-body);color:var(--navy-2);cursor:pointer;line-height:1.25;min-height:44px;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--navy);box-shadow:var(--shadow-sm)}
+.seg-levels button{font-size:12.5px;padding:9px 1px;letter-spacing:-.01em}
+.seg-paper button{font-size:13.5px}
+.seg-paper button small{display:block;font-weight:500;font-size:11.5px;color:var(--muted);margin-top:2px}
+.op-list{display:flex;flex-direction:column;gap:7px}
+.op-opt{display:flex;align-items:center;gap:11px;padding:8px 11px;min-height:52px;border-radius:14px;border:1.5px solid var(--line-2);background:#fff;cursor:pointer;text-align:left;font-family:var(--font-body);color:var(--navy);width:100%}
+.op-opt[aria-pressed="true"]{border-color:var(--coral);background:#FFF7F3;box-shadow:0 0 0 3px rgba(242,104,74,.14)}
+.op-opt:disabled{cursor:not-allowed;background:#FBF8F2;border-style:dashed;color:var(--muted)}
+.op-glyph{width:38px;height:38px;border-radius:11px;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 19px var(--font-display);flex:none;line-height:1}
+.op-opt[aria-pressed="true"] .op-glyph{background:var(--coral)}
+.op-opt:disabled .op-glyph{background:#DED4C4;color:#8D8475}
+.op-text{flex:1;min-width:0}
+.op-text strong{display:block;font-size:14.5px;font-weight:700;line-height:1.25}
+.op-text small{display:block;font-size:12px;color:var(--muted);line-height:1.3}
+.op-lock{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--muted);background:#F1EADF;border-radius:999px;padding:3px 8px;white-space:nowrap;flex:none}
+
+.switch-stack{display:flex;flex-direction:column;gap:8px}
+.switch-row{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line-2);background:#fff;border-radius:14px;padding:10px 12px;cursor:pointer;width:100%;text-align:left;font-family:var(--font-body);color:var(--navy);transition:border-color .15s,box-shadow .15s,background .15s}
+.switch-row[aria-checked="true"]{border-color:var(--sage);box-shadow:0 0 0 3px rgba(111,154,126,.15);background:#FCFDFB}
+.switch-row.locked{border-style:dashed;background:#FBF8F2}
+.switch{width:42px;height:24px;border-radius:999px;background:#E3D9C9;position:relative;flex:none;transition:background .15s}
+.switch::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(27,42,69,.25);transition:transform .15s}
+.switch-row[aria-checked="true"] .switch{background:var(--sage)}
+.switch-row[aria-checked="true"] .switch::after{transform:translateX(18px)}
+.with-lock{display:inline-flex;align-items:center;gap:7px}
+.sw-text{flex:1;min-width:0}
+.sw-text strong{display:block;font-size:14px;font-weight:700;line-height:1.25}
+.sw-text small{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--muted);line-height:1.35}
+.switch-row.locked .sw-text small{color:#9A6A1C;font-weight:700}
+.gen-btn{width:100%;padding:15px 20px;font-size:16px}
+.gen-note{font-size:12px;color:var(--muted);text-align:center;margin:9px 0 0;line-height:1.45}
+
+.builder-preview{padding:22px 24px 20px;display:flex;flex-direction:column;gap:12px;min-width:0;background:radial-gradient(900px 380px at 92% -10%,#F3E9D8,transparent 62%)}
+.preview-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.preview-label{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#3F6B51;background:var(--sage-soft);padding:7px 12px;border-radius:999px}
+.preview-bar .spacer{flex:1}
+.preview-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:18px 16px;background:#ECE3D4;border-radius:18px;overflow:hidden;min-height:320px}
+.preview-frame{position:relative;overflow:hidden;border-radius:5px;box-shadow:0 18px 40px rgba(27,42,69,.22),0 2px 6px rgba(27,42,69,.14);flex:none}
+#previewPage,#keyPage{position:absolute;left:0;top:0;transform-origin:top left}
+.key-block{display:flex;flex-direction:column;align-items:center;gap:9px;width:100%}
+.key-cap{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--coral-dark);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.preview-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);font-weight:500}
+.preview-foot .preview-tip{color:var(--sage);font-weight:600}
+
+/* ---------- Locked strip ---------- */
+.locked-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:48px 0 18px}
+.locked-head h3{font-size:clamp(23px,2.4vw,30px);margin-top:6px}
+.locked-note{font-size:14px;color:var(--muted);max-width:430px}
+.locked-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.locked-card{position:relative;display:grid;grid-template-columns:126px minmax(0,1fr);gap:0;background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-align:left;cursor:pointer;padding:0;transition:transform .18s ease,box-shadow .18s ease;font-family:var(--font-body);color:var(--navy)}
+.locked-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.locked-card:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.lc-thumb{position:relative;display:block;background:#EFE7D9;overflow:hidden;border-right:1px solid var(--line)}
+.lc-scale{position:absolute;left:0;top:0;transform-origin:top left;display:block;filter:blur(2.2px) saturate(.95);opacity:.72;pointer-events:none}
+.lc-scale .wkpage{position:relative}
+.lc-lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:linear-gradient(180deg,rgba(250,245,236,.05),rgba(250,245,236,.55))}
+.lock-ic{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow-sm);color:var(--coral)}
+.lc-info{display:flex;flex-direction:column;padding:15px 16px 14px 15px;min-width:0}
+.lc-num{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--coral)}
+.lc-info strong{font-family:var(--font-display);font-weight:600;font-size:18px;letter-spacing:-.01em;margin-top:3px;line-height:1.15}
+.lc-desc{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.45}
+.lc-chip{margin-top:auto;padding-top:10px;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--navy-2)}
+
+.unlock-banner{margin-top:22px;background:var(--navy);color:#fff;border-radius:24px;padding:26px 30px;display:flex;align-items:center;gap:24px;justify-content:space-between;flex-wrap:wrap;box-shadow:var(--shadow-md)}
+.unlock-banner > div:first-child{flex:1 1 480px;min-width:0}
+.unlock-banner h3{font-family:var(--font-display);font-weight:600;font-size:26px;color:#fff;margin:0 0 5px}
+.unlock-banner p{margin:0;color:#C6D1E2;font-size:14.5px;max-width:580px}
+.ub-actions{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
+.ub-alt{font-size:12.5px;color:#B7C3D6}
+.ub-alt strong{color:var(--butter)}
+
+/* ---------- Founder · 5-Day Week Packet ---------- */
+.week-sec{background:var(--cream-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.week-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;margin:-16px 0 28px}
+.week-note{font-size:12.5px;color:var(--muted)}
+.packet-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.packet-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:12px 12px 14px;min-width:0}
+.packet-tag{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;padding-left:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.packet-tag.key{color:var(--coral-dark)}
+.packet-tag.tracker{color:#3F6B51}
+.packet-body{min-width:0}
+.wk-frame{position:relative;overflow:hidden;border-radius:5px;box-shadow:0 12px 30px rgba(27,42,69,.16),0 2px 6px rgba(27,42,69,.12);background:#fff;margin:0 auto}
+.wk-frame .wkpage{position:absolute;left:0;top:0;transform-origin:top left}
+
+/* ---------- Why ---------- */
+.why{background:var(--cream-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.why-card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:26px 24px 24px;display:flex;flex-direction:column}
+.why-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--coral-soft);color:var(--coral)}
+.why-card:nth-child(2) .why-ic{background:var(--sage-soft);color:#3F6B51}
+.why-card:nth-child(3) .why-ic{background:var(--butter-soft);color:#A27212}
+.why-card h3{font-size:23px;margin:14px 0 16px}
+.vs{display:flex;gap:10px;border-radius:13px;padding:12px 14px;font-size:14px;line-height:1.5}
+.vs + .vs{margin-top:8px}
+.vs p{margin:0}
+.vs-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border-radius:999px;height:fit-content;margin-top:2px;flex:none}
+.vs-bad{background:#F4EEE5;color:var(--muted)}
+.vs-bad .vs-tag{background:#E7DFD2;color:#7A6F5F}
+.vs-good{background:var(--sage-soft);color:var(--navy);font-weight:500}
+.vs-good .vs-tag{background:var(--sage);color:#fff}
+.why-foot{margin-top:22px;text-align:center;font-size:12.5px;color:var(--muted)}
+
+/* ---------- Steps ---------- */
+.steps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.step{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:28px 26px}
+.step-num{width:46px;height:46px;border-radius:14px;background:var(--coral);color:#fff;font-family:var(--font-display);font-weight:700;font-size:22px;display:grid;place-items:center;box-shadow:0 4px 0 rgba(210,79,51,.35)}
+.step:nth-child(2) .step-num{background:var(--sage);box-shadow:0 4px 0 #4f7a61}
+.step:nth-child(3) .step-num{background:var(--navy);box-shadow:0 4px 0 #0f1a2e}
+.step h3{font-size:22px;margin:16px 0 8px}
+.step p{color:var(--muted);font-size:15px}
+
+/* ---------- FAQ ---------- */
+.faq-list{max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+details.faq{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:0 20px}
+details.faq summary{list-style:none;cursor:pointer;padding:18px 0;font-weight:600;font-size:16.5px;display:flex;justify-content:space-between;gap:16px;align-items:center;color:var(--navy)}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:'+';font-size:24px;color:var(--coral);font-weight:400;line-height:1;flex:none}
+details.faq[open] summary::after{content:'–'}
+details.faq[open]{border-color:var(--line-2);box-shadow:var(--shadow-sm)}
+details.faq .faq-a{padding:0 0 18px;color:var(--muted);font-size:15px;line-height:1.65}
+details.faq .faq-a strong{color:var(--navy)}
+
+/* ---------- CTA band ---------- */
+.cta-band{background:var(--navy);color:#fff;padding:80px 24px;text-align:center;position:relative;overflow:hidden}
+.cta-band::before{content:'';position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(242,104,74,.30) 0,transparent 68%);top:-220px;right:-140px}
+.cta-band::after{content:'';position:absolute;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(245,196,94,.20) 0,transparent 68%);bottom:-240px;left:-120px}
+.cta-in{position:relative;z-index:1;max-width:740px;margin:0 auto}
+.cta-band h2{color:#fff;font-size:clamp(30px,3.8vw,46px);margin:12px 0 14px}
+.cta-band p{color:#C6D1E2;font-size:17.5px;max-width:580px;margin:0 auto 28px}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* ---------- Footer ---------- */
+footer{background:#131D30;color:#93A0B5;padding:38px 24px 30px;font-size:13.5px}
+.foot-in{max-width:var(--container);margin:0 auto;display:flex;justify-content:space-between;gap:26px 40px;flex-wrap:wrap;align-items:flex-start}
+.logo-light{color:#fff;font-size:21px}
+.logo-light .logo-mark{background:var(--butter);color:var(--navy);box-shadow:none;width:32px;height:32px}
+.foot-brand p{margin-top:10px;max-width:280px;color:#8A98AE}
+.foot-links{display:flex;gap:10px 22px;flex-wrap:wrap}
+.foot-links a{color:#C9D3E3;text-decoration:none}
+.foot-links a:hover{color:#fff}
+.foot-links-wrap{display:flex;flex-direction:column;gap:12px}
+.foot-legal{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center;font-size:13px}
+.foot-legal a,.foot-link-btn{color:#C9D3E3;text-decoration:none;background:none;border:0;padding:0;font:inherit;cursor:pointer}
+.foot-legal a:hover,.foot-link-btn:hover{color:#fff;text-decoration:underline;text-underline-offset:2px}
+.foot-family{color:var(--butter)!important;font-weight:600}
+.foot-meta p{max-width:330px;color:#7F8DA4;font-size:12.5px;line-height:1.55}
+
+/* ============================================================
+   Modals
+   ============================================================ */
+.modal-backdrop{position:fixed;inset:0;z-index:120;background:rgba(15,24,42,.46);-webkit-backdrop-filter:blur(2.5px);backdrop-filter:blur(2.5px);display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.modal{background:var(--paper);border-radius:26px;width:min(590px,100%);max-height:calc(100vh - 40px);overflow-y:auto;box-shadow:var(--shadow-lg);padding:30px 30px 26px;position:relative;animation:modal-pop .22s ease;margin:auto}
+.modal:focus,.modal:focus-visible{outline:none}
+@keyframes modal-pop{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+.modal-close{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;border:0;background:#F0E9DD;cursor:pointer;display:grid;place-items:center;color:var(--navy);z-index:2}
+.modal-close:hover{background:#E6DDCD}
+.modal-eyebrow{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--coral);padding-right:44px}
+.modal h2{font-size:28px;margin:6px 0 6px;padding-right:40px;line-height:1.12}
+.modal-sub{color:var(--muted);font-size:14.5px;margin-bottom:16px}
+.modal-sub strong{color:var(--navy)}
+.demo-note{display:flex;gap:10px;background:var(--butter-soft);border:1px solid var(--butter-line);color:#614610;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.5;margin-bottom:18px}
+.demo-note svg{flex:none;margin-top:2px;color:#A27212}
+.demo-note strong{color:#4A350A}
+.plan-options{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+.plan-opt{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line-2);border-radius:16px;padding:15px 16px 14px;cursor:pointer;position:relative;background:#fff;transition:border-color .15s,box-shadow .15s,background .15s}
+.plan-opt input{position:absolute;opacity:0;pointer-events:none}
+.plan-opt.selected{border-color:var(--coral);background:#FFF9F6;box-shadow:0 0 0 4px rgba(242,104,74,.10)}
+.plan-radio{width:22px;height:22px;border-radius:50%;border:2px solid var(--line-2);flex:none;margin-top:2px;display:grid;place-items:center;background:#fff}
+.plan-opt.selected .plan-radio{border-color:var(--coral)}
+.plan-opt.selected .plan-radio::after{content:'';width:11px;height:11px;border-radius:50%;background:var(--coral)}
+.plan-body{display:block;flex:1;min-width:0}
+.plan-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.plan-name{font-weight:700;font-size:16.5px}
+.plan-price{font-family:var(--font-display);font-weight:700;font-size:25px;line-height:1;text-align:right;flex:none}
+.plan-price small{display:block;font-family:var(--font-body);font-weight:500;font-size:11px;color:var(--muted);margin-top:3px}
+.plan-sub{display:block;font-size:13.5px;color:var(--muted);margin-top:4px;line-height:1.4}
+.plan-perk{display:inline-block;font-size:11.5px;font-weight:600;color:#3F6B51;background:var(--sage-soft);border-radius:999px;padding:2px 9px;margin-top:6px}
+.plan-flag{display:inline-block;font-family:var(--font-body);font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8A5A12;background:var(--butter-soft);border:1px solid var(--butter-line);border-radius:999px;padding:2px 7px;margin-left:6px;vertical-align:3px;white-space:nowrap}
+.founder-fine{margin:-6px 0 16px;font-size:12.5px;line-height:1.55;color:var(--navy-2);background:var(--sage-soft);border:1px solid #CBDFCF;border-radius:12px;padding:10px 12px}
+.founder-fine strong{color:#2F5A43}
+.form-err{color:#C0392B;font-size:13px;font-weight:600;margin:6px 0 0}
+.co-submit{width:100%;margin-top:14px;white-space:normal;line-height:1.25}
+.co-fine{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5;text-align:center}
+.co-fine code{background:#F0E9DD;border-radius:4px;padding:1px 5px;font-size:11.5px}
+.text-link{color:var(--coral-dark);font-weight:600;background:none;border:0;padding:0;font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+
+#coSuccessView{text-align:left}
+.success-ic{width:56px;height:56px;border-radius:50%;background:var(--sage-soft);color:#3F6B51;display:grid;place-items:center;margin-bottom:12px}
+.success-email{font-weight:700;font-size:16px;color:var(--navy);margin:0 0 6px;word-break:break-all}
+.success-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 6px}
+.success-card{border:1.5px solid var(--line);border-radius:16px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.success-card strong{color:var(--navy);font-size:14.5px}
+.sc-ic{width:34px;height:34px;border-radius:10px;background:var(--coral-soft);color:var(--coral);display:grid;place-items:center;margin-bottom:4px}
+.success-card:nth-child(2) .sc-ic{background:var(--butter-soft);color:#A27212}
+#coCoupon{display:inline-block;font-family:var(--font-display);font-weight:700;font-size:16px;letter-spacing:.03em;color:var(--navy);background:var(--butter-soft);border:1.5px dashed #D9B665;border-radius:8px;padding:3px 9px;margin-top:3px}
+
+/* ---------- Policy modals ---------- */
+.modal-policy{width:min(720px,100%)}
+.policy-updated{display:inline-block;font-size:12px;font-weight:600;color:var(--muted);background:#F0E9DD;border-radius:999px;padding:3px 10px;margin-top:2px}
+.policy-body{margin-top:14px;font-size:14px;line-height:1.65;color:var(--navy-2)}
+.policy-body h3{font-family:var(--font-body);font-size:14.5px;font-weight:700;letter-spacing:0;color:var(--navy);margin:18px 0 4px}
+.policy-body h3:first-child{margin-top:0}
+.policy-body p{margin:0 0 8px;color:var(--muted)}
+.policy-body ul{margin:4px 0 8px;padding-left:18px;color:var(--muted)}
+.policy-body li{margin-bottom:5px}
+.policy-body a{color:var(--coral-dark);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.policy-close-row{display:flex;justify-content:flex-end;margin-top:18px}
+
+/* ============================================================
+   Worksheet page (logical page = 816×1056 Letter / 794×1123 A4)
+   ============================================================ */
+.wkpage{
+  --w-bg:#FFFEFA; --w-ink:#1B2A45; --w-muted:#6E7889; --w-line:#D6C9B4; --w-soft:#EFE7D9;
+  --w-accent:#F2684A; --w-accent-ink:#D24F33; --w-chip:#FDE7E0; --w-chip-ink:#C2462C;
+  --w-num-bg:#E6F0E8; --w-num-ink:#3F6B51; --w-boxbg:#FFFFFF; --w-rule:#E9E0D0;
+  position:relative;display:flex;flex-direction:column;background:var(--w-bg);color:var(--w-ink);
+  padding:40px 44px 24px;overflow:hidden;font-family:var(--font-body);
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+.wkpage.ink{
+  --w-bg:#fff; --w-ink:#000; --w-muted:#222; --w-line:#111; --w-soft:#111;
+  --w-accent:#000; --w-accent-ink:#000; --w-chip:#fff; --w-chip-ink:#000;
+  --w-num-bg:#fff; --w-num-ink:#000; --w-boxbg:#fff; --w-rule:#111;
+}
+.wk-top{display:flex;align-items:center;justify-content:space-between;gap:12px;height:28px;flex:none}
+.wk-brand{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-display);font-weight:700;font-size:17px;letter-spacing:-.01em;color:var(--w-ink)}
+.wk-logo{width:24px;height:24px;border-radius:8px;background:var(--w-ink);color:#FFF1EC;display:inline-grid;place-items:center}
+.wkpage.ink .wk-logo{background:#000;color:#fff}
+.wk-badge{display:inline-flex;align-items:center;gap:6px;font:700 12px var(--font-body);letter-spacing:.02em;color:var(--w-chip-ink);background:var(--w-chip);border-radius:999px;padding:5px 12px 5px 9px;white-space:nowrap}
+.wk-badge.none{color:var(--w-muted);background:var(--w-soft)}
+.wkpage.ink .wk-badge{background:#fff;color:#000;border:1.5px solid #000;padding:3.5px 10.5px 3.5px 7.5px}
+.wk-heading{margin-top:10px;flex:none}
+.wk-title{font-family:var(--font-display);font-weight:700;font-size:31px;line-height:1.08;letter-spacing:-.02em;margin:0;color:var(--w-ink)}
+.wk-tracker .wk-title{font-size:34px}
+.wkpage.wk-key .wk-title{color:var(--w-accent-ink)}
+.wk-sub{margin:4px 0 0;font-size:13.5px;font-weight:600;color:var(--w-muted);letter-spacing:.01em}
+.wk-fields{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 26px;margin-top:12px;flex:none;font-size:13px;font-weight:600;color:var(--w-muted)}
+.wk-field{display:inline-flex;align-items:flex-end;gap:6px;white-space:nowrap}
+.wk-field b{font-family:var(--font-display);font-weight:700;font-size:18px;color:var(--w-ink);border-bottom:1.5px solid var(--w-line);padding:0 12px 1px;min-width:88px;text-align:center;line-height:1.15}
+.wk-write{display:inline-block;width:112px;height:20px;border-bottom:1.5px solid var(--w-line)}
+.wk-write.short{width:56px}
+.wk-blank-name{display:inline-block;width:150px;height:20px;border-bottom:1.5px solid var(--w-line)}
+.wk-rule{margin:12px 0 10px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--w-accent) 0 44px,var(--w-rule) 44px);flex:none}
+.wkpage.ink .wk-rule{background:#000;height:1.5px}
+
+.wk-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;flex:1 1 auto;min-height:0;grid-auto-rows:minmax(0,1fr)}
+.wk-p{display:flex;align-items:center;gap:.22em;min-width:0;min-height:0;white-space:nowrap;font-family:var(--font-display);font-weight:600;font-size:var(--fs,26px);line-height:1;color:var(--w-ink)}
+.wk-p > *{flex:none}
+.wk-p .wk-eq{margin-left:auto;font-weight:500;opacity:.6}
+.wk-p .wk-eq.inl{margin-left:0}
+.wk-t{font-variant-numeric:tabular-nums}
+.wk-n{display:inline-grid;place-items:center;border-radius:50%;background:var(--w-num-bg);color:var(--w-num-ink);font-family:var(--font-body);font-weight:700;line-height:1;flex:none;margin-right:.16em}
+.wk-grid.c12 .wk-n{width:27px;height:27px;font-size:12px}
+.wk-grid.c20 .wk-n{width:24px;height:24px;font-size:11px}
+.wk-grid.c30 .wk-n{width:21px;height:21px;font-size:10px}
+.wkpage.ink .wk-n{border:1px solid #000;background:#fff;color:#000}
+.wk-ans{display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--w-line);background:var(--w-boxbg);border-radius:10px;color:var(--w-accent-ink);font-family:var(--font-display);font-weight:700;line-height:1;flex:none;letter-spacing:-.01em}
+.wk-grid.c12 .wk-ans{width:78px;height:58px;border-radius:12px}
+.wk-grid.c20 .wk-ans{width:62px;height:46px;border-radius:10px}
+.wk-grid.c30 .wk-ans{width:52px;height:36px;border-radius:8px}
+.wk-ans.filled{font-size:calc(var(--fs,26px) * .8)}
+.wk-grid.c12 .wk-ans.inline{width:66px;height:46px}
+.wk-grid.c20 .wk-ans.inline{width:56px;height:40px}
+.wk-grid.c30 .wk-ans.inline{width:46px;height:32px}
+.wkpage.ink .wk-ans{border-color:#000}
+.wk-comma{opacity:.55;margin:0 -.08em}
+.wk-grid .wk-p .wk-ans.num-ans{width:auto;min-width:1.5em;height:1.35em;padding:0 5px;border-radius:7px;font-size:1em;border-width:2px}
+.fr{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;vertical-align:middle;font-size:.74em;flex:none}
+.fr-n{padding:0 5px 1px;border-bottom:2px solid currentColor;min-width:.95em;text-align:center;display:inline-flex;justify-content:center}
+.fr-d{padding-top:1px;min-width:.95em;text-align:center}
+.wk-ans .fr{color:var(--w-accent-ink);font-size:.78em}
+.wk-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex:none;font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--w-muted);opacity:.85}
+
+/* ---------- Score tracker page ---------- */
+.tr-goal{display:flex;gap:10px;align-items:center;border:1.5px solid var(--w-line);border-radius:14px;padding:11px 16px;margin:2px 0 16px;font-size:14.5px;font-weight:600;color:var(--w-ink);flex:none}
+.tr-goal svg{color:var(--w-accent);flex:none}
+.tr-goal p{margin:0}
+table.tr-table{width:100%;border-collapse:separate;border-spacing:0;border:1.5px solid var(--w-line);border-radius:16px;overflow:hidden;font-size:13px;flex:none}
+.tr-table th{background:var(--w-soft);color:var(--w-ink);font:700 11.5px var(--font-body);letter-spacing:.09em;text-transform:uppercase;text-align:left;padding:11px 14px}
+.wkpage.ink .tr-table th{background:#fff;color:#000;border-bottom:2px solid #000}
+.tr-table td{border-top:1px solid var(--w-rule);padding:9px 14px;height:88px;vertical-align:middle;color:var(--w-ink)}
+.tr-table tbody tr:first-child td{border-top:0}
+.tr-day{font-family:var(--font-display);font-weight:700;font-size:20px;white-space:nowrap}
+.tr-cell{display:flex;align-items:flex-end;justify-content:flex-end;height:100%;min-height:48px}
+.tr-hint{font-size:11.5px;font-weight:600;color:var(--w-muted)}
+.tr-hit .tr-cell{justify-content:center;align-items:center}
+.tr-hit i{width:26px;height:26px;border-radius:50%;border:2px solid var(--w-line);background:var(--w-boxbg);display:inline-block}
+.tr-bottom{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px;flex:none}
+.tr-box{border:1.5px dashed var(--w-line);border-radius:14px;padding:14px 16px 12px;display:flex;flex-direction:column;gap:8px;min-height:150px}
+.tr-box-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--w-muted)}
+.tr-line{flex:1;border-bottom:1.5px solid var(--w-line)}
+.tr-box small{font-size:11px;color:var(--w-muted);font-weight:600}
+.tr-stars{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:24px;flex:none;font-size:13.5px;font-weight:600;color:var(--w-ink)}
+.tr-starrow{font-size:28px;letter-spacing:7px;color:var(--w-accent);line-height:1;white-space:nowrap}
+
+/* ============================================================
+   Print area
+   ============================================================ */
+#printArea{display:none}
+@media print{
+  html,body{margin:0!important;padding:0!important;height:auto!important;overflow:visible!important;background:#fff!important;background-image:none!important}
+  body > *:not(#printArea){display:none!important}
+  #printArea{display:block!important}
+  #printPages .wkpage{box-shadow:none!important;margin:0!important;border-radius:0!important;transform:none!important}
+  body[data-paper="letter"] #printPages .wkpage{width:8.5in!important;height:11in!important}
+  body[data-paper="a4"] #printPages .wkpage{width:210mm!important;height:297mm!important}
+  #printPages .wkpage + .wkpage{break-before:page!important;page-break-before:always!important}
+  #printPages .wkpage.wk-key{break-before:page!important;page-break-before:always!important}
+  #printPages .wkpage{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width:1060px){
+  .nav-links{display:none}
+  .hero{grid-template-columns:1fr;gap:44px;padding-top:42px}
+  .hero-visual{width:100%;max-width:520px;margin:0 auto}
+  .builder-card{grid-template-columns:1fr}
+  .builder-controls{border-right:0;border-bottom:1px solid var(--line)}
+  .locked-grid{grid-template-columns:1fr 1fr}
+  .packet-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .why-grid,.steps-grid{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .nav-in{padding:11px 16px;gap:12px}
+  .nav-price{display:none}
+  .founder-pill{display:none}
+  .nav-cta .btn{padding:10px 16px;font-size:13.5px}
+  .section{padding:64px 16px}
+  .section-in{padding:0}
+  .hero{padding:34px 16px 52px;gap:38px}
+  .hero h1{font-size:clamp(33px,9vw,46px)}
+  .hero .lead{font-size:17px}
+  .hero-visual{min-height:476px}
+  .hv-main,.hv-back{width:268px}
+  .hv-main{padding:14px}
+  .hv-title{font-size:18px}
+  .hv-badge-1{top:6px;right:0;font-size:12px;padding:8px 11px}
+  .hv-badge-2{bottom:4px;left:0}
+  .strip-in{padding:14px 16px;justify-content:flex-start;gap:10px 20px;font-size:12.5px}
+  .sec-head{margin-bottom:32px}
+  .sec-head p{font-size:16px}
+  .builder-card{border-radius:22px}
+  .builder-controls{padding:18px 16px 20px;gap:18px}
+  .builder-preview{padding:14px 12px 16px}
+  .preview-stage{padding:12px 10px;border-radius:14px}
+  .locked-grid{grid-template-columns:1fr}
+  .locked-card{grid-template-columns:112px minmax(0,1fr)}
+  .unlock-banner{padding:20px;border-radius:20px}
+  .unlock-banner h3{font-size:22px}
+  .ub-actions{align-items:stretch;width:100%}
+  .ub-actions .btn{width:100%;font-size:15.5px;padding:15px 16px;white-space:normal}
+  .packet-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .packet-card{padding:9px 9px 11px;border-radius:14px}
+  .week-bar{align-items:stretch}
+  .week-bar .btn{flex:1 1 auto}
+  .week-note{flex-basis:100%;text-align:center}
+  .vs{flex-direction:column;gap:6px}
+  .modal{padding:24px 18px 20px;border-radius:22px;max-height:calc(100vh - 24px)}
+  .modal-backdrop{padding:12px}
+  .modal h2{font-size:24px}
+  .success-grid{grid-template-columns:1fr}
+  .foot-in{flex-direction:column;gap:20px}
+  .cta-band{padding:60px 16px}
+}
+@media (max-width:420px){
+  .hero-visual{min-height:440px}
+  .hv-main,.hv-back{width:248px}
+  .hv-back-1{transform:rotate(6deg) translate(18px,6px)}
+  .hv-back-2{transform:rotate(-7deg) translate(-18px,14px)}
+  .hv-badge-1{font-size:11.5px;padding:7px 10px}
+  .hv-badge-2{padding:8px 12px}
+  .hv-price{font-size:23px}
+  .seg-levels{flex-wrap:wrap}
+  .seg-levels button{flex:1 1 29%;min-height:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+<style id="pageRule">@page { size: 8.5in 11in; margin: 0; }</style>
+</head>
+<body id="top" data-paper="letter">
+<a class="skip-link" href="#builder">Skip to the drill builder</a>
+
+<!-- ============================ NAV ============================ -->
+<header class="nav">
+  <div class="nav-in">
+    <a class="logo" href="#top" aria-label="QuizSpark home">
+      <span class="logo-mark"><span data-ui="spark" data-size="20"></span></span>
+      QuizSpark
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#builder">Builder</a>
+      <a href="#why">Why QuizSpark</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <span class="founder-pill" id="founderFlag" hidden><span data-ui="check" data-size="12"></span> Founder preview</span>
+      <span class="nav-price"><strong>$0.99</strong> Founder Pass · one-time</span>
+      <a class="btn btn-coral" href="#builder">Try free preview</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ============================ HERO ============================ -->
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="hero-chip"><span class="dot"><span data-ui="spark" data-size="13"></span></span> 5-minute timed math drills · Pre-K to Grade 4</span>
+      <h1>Five-minute math drills, with the <em>answer key already done.</em></h1>
+      <p class="lead">Type your child’s name, pick a level from Pre-K–K to Grade 4, and watch a real, print-ready math drill appear. <strong>Preview Page 1 free</strong> — then unlock <strong>auto answer keys, 5-Day Week Packets and a printable score tracker</strong> with the <strong>$0.99 Founder Pass, once.</strong></p>
+      <div class="hero-ctas">
+        <a class="btn btn-coral btn-lg" href="#builder">Build my free drill</a>
+        <a class="btn btn-ghost btn-lg" href="#how">See how it works</a>
+      </div>
+      <div class="hero-pills">
+        <span class="pill"><span data-ui="check" data-size="14"></span> $0.99 Founder Pass · one-time</span>
+        <span class="pill"><span data-ui="check" data-size="14"></span> No subscription</span>
+        <span class="pill"><span data-ui="check" data-size="14"></span> US Letter &amp; A4</span>
+        <span class="pill"><span data-ui="check" data-size="14"></span> Never negative · never a remainder</span>
+        <span class="pill"><span data-ui="check" data-size="14"></span> 12 · 20 · 30 problems</span>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hv-back hv-back-2"></div>
+      <div class="hv-back hv-back-1"></div>
+      <div class="hv-main">
+        <div class="hv-top"><span class="hv-brand"><span><span data-ui="spark" data-size="12"></span></span> QuizSpark</span><span>Page 1</span></div>
+        <span class="hv-eyebrow">Grade 1 · Addition · 12 problems</span>
+        <h3 class="hv-title">Maya’s 5-Minute Drill</h3>
+        <div class="hv-timer"><span data-ui="clock" data-size="12"></span> 5-minute goal</div>
+        <div class="hv-grid">
+          <div class="hv-q"><i>1</i><span>8 + 7</span><b></b></div>
+          <div class="hv-q"><i>2</i><span>14 − 6</span><b></b></div>
+          <div class="hv-q"><i>3</i><span>9 + 6</span><b></b></div>
+          <div class="hv-q"><i>4</i><span>12 − 5</span><b></b></div>
+          <div class="hv-q"><i>5</i><span>7 + 8</span><b></b></div>
+          <div class="hv-q"><i>6</i><span>15 − 9</span><b></b></div>
+          <div class="hv-q"><i>7</i><span>6 + 6</span><b></b></div>
+          <div class="hv-q"><i>8</i><span>11 − 4</span><b></b></div>
+        </div>
+        <div class="hv-key">
+          <div class="hv-key-top"><span class="hv-key-tag">Answer Key · Page 2</span><span>Auto-matched</span></div>
+          <div class="hv-key-ans">
+            <span>1 <b>15</b></span><span>2 <b>8</b></span><span>3 <b>15</b></span>
+            <span>4 <b>7</b></span><span>5 <b>15</b></span><span>6 <b>6</b></span>
+          </div>
+        </div>
+      </div>
+      <div class="hv-badge hv-badge-1"><span data-ui="check" data-size="17"></span> Answer key included</div>
+      <div class="hv-badge hv-badge-2">
+        <span class="hv-price">$0.99</span>
+        <span class="hv-price-sub">Founder Pass<br>one-time</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ STRIP ============================ -->
+  <div class="strip">
+    <div class="strip-in">
+      <span class="strip-item"><span data-ui="bolt" data-size="16"></span> Ready in 10 seconds</span>
+      <span class="strip-item"><span data-ui="printer" data-size="16"></span> Real US Letter &amp; A4 pages</span>
+      <span class="strip-item"><span data-ui="leaf" data-size="16"></span> B&amp;W ink-saver mode</span>
+      <span class="strip-item"><span data-ui="shield" data-size="16"></span> Exact answers · no remainders</span>
+      <span class="strip-item"><span data-ui="infinity" data-size="16"></span> Answer keys &amp; 5-day packets</span>
+    </div>
+  </div>
+
+  <!-- ============================ BUILDER ============================ -->
+  <section class="section" id="builder">
+    <div class="section-in">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Free live preview</span>
+        <h2>Build a 5-minute math drill</h2>
+        <p>Type a name, pick a level, an operation mix and a timer — Page 1 redraws instantly, exactly as it will print.</p>
+      </div>
+
+      <div class="builder-card">
+        <div class="builder-controls" role="form" aria-label="Drill builder">
+          <div class="field">
+            <label class="f-label" for="childName">Child’s name</label>
+            <input class="text-input" id="childName" type="text" value="Maya" maxlength="14" placeholder="e.g. Maya or Leo" autocomplete="off" spellcheck="false">
+          </div>
+
+          <div class="field">
+            <span class="f-label" id="levelLabel">Grade / Level</span>
+            <div class="seg seg-levels" role="group" aria-labelledby="levelLabel">
+              <button type="button" data-level="prek" aria-pressed="false">Pre-K–K</button>
+              <button type="button" data-level="g1" aria-pressed="true">Grade 1</button>
+              <button type="button" data-level="g2" aria-pressed="false">Grade 2</button>
+              <button type="button" data-level="g3" aria-pressed="false">Grade 3</button>
+              <button type="button" data-level="g4" aria-pressed="false">Grade 4</button>
+            </div>
+            <p class="level-desc" id="levelDesc">Addition &amp; subtraction within 20, missing addends</p>
+          </div>
+
+          <div class="field">
+            <span class="f-label" id="opLabel">Operation mix</span>
+            <div class="op-list" role="group" aria-labelledby="opLabel">
+              <button type="button" class="op-opt" data-op="add" aria-pressed="true">
+                <span class="op-glyph">+</span>
+                <span class="op-text"><strong>Addition</strong><small>Column &amp; mental adds</small></span>
+              </button>
+              <button type="button" class="op-opt" data-op="sub" aria-pressed="false">
+                <span class="op-glyph">−</span>
+                <span class="op-text"><strong>Subtraction</strong><small>Never below zero</small></span>
+              </button>
+              <button type="button" class="op-opt" data-op="mul" aria-pressed="false">
+                <span class="op-glyph">×</span>
+                <span class="op-text"><strong>Multiplication</strong><small>Facts 1–10 &amp; beyond</small></span>
+                <span class="op-lock" hidden><span data-ui="lock" data-size="12"></span> Grade 3+</span>
+              </button>
+              <button type="button" class="op-opt" data-op="div" aria-pressed="false">
+                <span class="op-glyph">÷</span>
+                <span class="op-text"><strong>Division</strong><small>Exact · zero remainders</small></span>
+                <span class="op-lock" hidden><span data-ui="lock" data-size="12"></span> Grade 3+</span>
+              </button>
+              <button type="button" class="op-opt" data-op="mix" aria-pressed="false">
+                <span class="op-glyph">★</span>
+                <span class="op-text"><strong>Mixed Drill</strong><small>A bit of everything</small></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="f-label" id="countLabel">Problem count</span>
+            <div class="seg" role="group" aria-labelledby="countLabel">
+              <button type="button" data-count="12" aria-pressed="false">12</button>
+              <button type="button" data-count="20" aria-pressed="true">20</button>
+              <button type="button" data-count="30" aria-pressed="false">30</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="f-label" id="timerLabel">Timer goal</span>
+            <div class="seg" role="group" aria-labelledby="timerLabel">
+              <button type="button" data-timer="3" aria-pressed="false">3 min</button>
+              <button type="button" data-timer="5" aria-pressed="true">5 min</button>
+              <button type="button" data-timer="none" aria-pressed="false">No timer</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="f-label" id="paperLabel">Paper size</span>
+            <div class="seg seg-paper" role="group" aria-labelledby="paperLabel">
+              <button type="button" data-paper="letter" aria-pressed="true">US Letter<small>8.5 × 11 in</small></button>
+              <button type="button" data-paper="a4" aria-pressed="false">A4<small>210 × 297 mm</small></button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="f-label">Print &amp; page options</span>
+            <div class="switch-stack">
+              <button type="button" class="switch-row locked" id="ansSwitch" role="switch" aria-checked="false">
+                <span class="switch" aria-hidden="true"></span>
+                <span class="sw-text"><strong>Auto Answer Key</strong><small id="ansNote">Founder Pass</small></span>
+                <span class="with-lock" id="ansLock"><span data-ui="lock" data-size="14"></span></span>
+              </button>
+              <button type="button" class="switch-row" id="inkSwitch" role="switch" aria-checked="false">
+                <span class="switch" aria-hidden="true"></span>
+                <span class="sw-text"><strong>B&amp;W Ink-Saver</strong><small id="inkNote">Colour accents on · prints crisp</small></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <button type="button" class="btn btn-navy gen-btn" id="genBtn"><span data-ui="refresh" data-size="18"></span> Generate New Sheet</button>
+            <p class="gen-note">Every click builds a fresh drill — answers stay exact, no problem repeats.</p>
+          </div>
+        </div>
+
+        <div class="builder-preview">
+          <div class="preview-bar">
+            <span class="preview-label" id="previewLabel"><span data-ui="bolt" data-size="13"></span> Free preview · Page 1</span>
+            <span class="spacer"></span>
+            <button type="button" class="btn btn-ghost btn-sm" id="printBtn"><span data-ui="printer" data-size="16"></span> Test Print Page 1</button>
+          </div>
+          <div class="preview-stage" id="previewStage">
+            <div class="preview-frame" id="previewFrame">
+              <div class="wkpage" id="previewPage" aria-label="Live preview of Page 1 of your math drill"></div>
+            </div>
+            <div class="key-block" id="keyBlock" hidden>
+              <span class="key-cap"><span data-ui="check" data-size="12"></span> Page 2 · Answer Key</span>
+              <div class="preview-frame" id="keyFrame">
+                <div class="wkpage wk-key" id="keyPage" aria-label="Live preview of Page 2, the answer key"></div>
+              </div>
+            </div>
+          </div>
+          <div class="preview-foot">
+            <span id="previewSummary">Maya · Grade 1 · Addition · 20 problems · 5-min goal · US Letter 8.5 × 11 in</span>
+            <span class="preview-tip">Prints on one sheet — exactly like this.</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="lockedStrip">
+        <div class="locked-head">
+          <div>
+            <span class="sec-eyebrow">Founder Pass unlocks</span>
+            <h3>Answer keys, 5-day packets &amp; a score tracker</h3>
+          </div>
+          <p class="locked-note">Page 1 is free forever. The Founder Pass adds the pages that save you the most time — print as many as you like.</p>
+        </div>
+        <div class="locked-grid" id="lockedGrid">
+          <button type="button" class="locked-card js-open-checkout">
+            <span class="lc-thumb" id="lcThumbKey"><span class="lc-scale" data-thumb="key"></span><span class="lc-lock"><span class="lock-ic"><span data-ui="lock" data-size="16"></span></span></span></span>
+            <span class="lc-info">
+              <span class="lc-num">Founder Pass</span>
+              <strong>Auto Answer Keys</strong>
+              <span class="lc-desc">Every sheet gets a matching Page 2 key — same problems, same order, ready to print.</span>
+              <span class="lc-chip"><span data-ui="lock" data-size="12"></span> Unlock</span>
+            </span>
+          </button>
+          <button type="button" class="locked-card js-open-checkout">
+            <span class="lc-thumb" id="lcThumbWeek"><span class="lc-scale" data-thumb="week"></span><span class="lc-lock"><span class="lock-ic"><span data-ui="lock" data-size="16"></span></span></span></span>
+            <span class="lc-info">
+              <span class="lc-num">Founder Pass</span>
+              <strong>5-Day Week Packet</strong>
+              <span class="lc-desc">Five unique sheets for the week, each with its own answer key — printed in one go.</span>
+              <span class="lc-chip"><span data-ui="lock" data-size="12"></span> Unlock</span>
+            </span>
+          </button>
+          <button type="button" class="locked-card js-open-checkout">
+            <span class="lc-thumb" id="lcThumbTracker"><span class="lc-scale" data-thumb="tracker"></span><span class="lc-lock"><span class="lock-ic"><span data-ui="lock" data-size="16"></span></span></span></span>
+            <span class="lc-info">
+              <span class="lc-num">Founder Pass</span>
+              <strong>Score Tracker</strong>
+              <span class="lc-desc">A printable 5-day tracker for score, time and goals hit — watch them beat their own best.</span>
+              <span class="lc-chip"><span data-ui="lock" data-size="12"></span> Unlock</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="unlock-banner" id="unlockBanner">
+        <div>
+          <h3>Unlock Answer Keys, 5-Day Packets &amp; the Score Tracker — $0.99</h3>
+          <p id="unlockLine">Maya’s drill is ready. The $0.99 Founder Pass (one-time, no subscription) unlocks auto answer keys on Page 2, 5-Day Week Packets (5 unique sheets + 5 answer keys), a printable score tracker and unlimited new sheets across every level and operation, forever.</p>
+        </div>
+        <div class="ub-actions">
+          <button type="button" class="btn btn-coral btn-lg js-open-checkout">Get the Founder Pass — $0.99</button>
+          <span class="ub-alt">Early-Bird Launch Price · <strong>Lifetime Unlimited Math Drills</strong></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FOUNDER · 5-DAY WEEK PACKET ============================ -->
+  <section class="section week-sec" id="weekPacket" hidden>
+    <div class="section-in">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Founder Pass · 5-Day Week Packet</span>
+        <h2 id="weekTitle">Maya’s 5-Day Grade 1 Addition Week</h2>
+        <p id="weekSub">Addition · Grade 1 · 20 problems · 5-minute goal · US Letter — 5 unique sheets, 5 answer keys and a printable score tracker.</p>
+      </div>
+      <div class="week-bar">
+        <button type="button" class="btn btn-coral btn-lg" id="printWeekBtn"><span data-ui="printer" data-size="18"></span> Print 5-Day Packet</button>
+        <button type="button" class="btn btn-ghost btn-lg" id="weekRegenBtn"><span data-ui="refresh" data-size="17"></span> New week</button>
+        <span class="week-note" id="weekNote">Founder preview mode (?founder=1) — unlocked for this session.</span>
+      </div>
+      <div class="packet-list" id="packetList"></div>
+    </div>
+  </section>
+
+  <!-- ============================ WHY ============================ -->
+  <section class="section why" id="why">
+    <div class="section-in">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Why QuizSpark</span>
+        <h2>Why parents choose QuizSpark over ChatGPT</h2>
+        <p>Asking a chatbot for a worksheet can work — until the math slips, the layout breaks, or you are paying every month. QuizSpark fixes all three.</p>
+      </div>
+      <div class="why-grid">
+        <article class="why-card">
+          <div class="why-ic"><span data-ui="shield" data-size="22"></span></div>
+          <h3>Every answer is math-checked</h3>
+          <div class="vs vs-bad"><span class="vs-tag">ChatGPT</span><p>It hands you 7 − 12, division with leftovers, or the same problem twice on one sheet.</p></div>
+          <div class="vs vs-good"><span class="vs-tag">QuizSpark</span><p>Built-in rules guarantee it: subtraction never drops below zero, division always comes out exact, and no problem repeats on a sheet.</p></div>
+        </article>
+        <article class="why-card">
+          <div class="why-ic"><span data-ui="check" data-size="22"></span></div>
+          <h3>The answer key makes itself</h3>
+          <div class="vs vs-bad"><span class="vs-tag">ChatGPT</span><p>You still have to solve all 30 problems yourself to check their work.</p></div>
+          <div class="vs vs-good"><span class="vs-tag">QuizSpark</span><p>Every sheet gets a matching answer key on Page 2 — same numbers, same order, ready to print.</p></div>
+        </article>
+        <article class="why-card">
+          <div class="why-ic"><span data-ui="wallet" data-size="22"></span></div>
+          <h3>No subscription</h3>
+          <div class="vs vs-bad"><span class="vs-tag">ChatGPT</span><p>ChatGPT Plus: $20/month for a pile of tools you don’t need.</p></div>
+          <div class="vs vs-good"><span class="vs-tag">QuizSpark</span><p>$0.99 Founder Pass (early-bird launch price) — one time: unlimited new sheets, answer keys, 5-Day Week Packets and a score tracker across Pre-K–K to Grade 4.</p></div>
+        </article>
+      </div>
+      <p class="why-foot">ChatGPT Plus pricing shown for comparison, as of December 2026.</p>
+    </div>
+  </section>
+
+  <!-- ============================ HOW ============================ -->
+  <section class="section" id="how">
+    <div class="section-in">
+      <div class="sec-head">
+        <span class="sec-eyebrow">How it works</span>
+        <h2>From name to printed drill in 3 steps</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step">
+          <span class="step-num">1</span>
+          <h3>Pick name, level &amp; operation</h3>
+          <p>Choose Pre-K–K to Grade 4, an operation mix, 12, 20 or 30 problems, and a 3-minute, 5-minute or no-timer goal.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <h3>Preview Page 1 free</h3>
+          <p>The real, print-ready US Letter or A4 page updates live — in colour or B&amp;W ink-saver. Test-print it before you spend a cent.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <h3>Unlock the Founder Pass — $0.99</h3>
+          <p>One time, no subscription: auto answer keys on Page 2, 5-Day Week Packets (5 unique sheets + 5 answer keys), a printable score tracker and unlimited new sheets.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FAQ ============================ -->
+  <section class="section" id="faq" style="padding-top:24px">
+    <div class="section-in">
+      <div class="sec-head">
+        <span class="sec-eyebrow">FAQ</span>
+        <h2>Simple questions, straight answers</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq">
+          <summary>Is QuizSpark a subscription?</summary>
+          <p class="faq-a">No. The Founder Pass is a one-time <strong>$0.99</strong> early-bird launch price and includes <strong>Lifetime Unlimited Math Drills</strong> — unlimited new sheets, auto answer keys, 5-Day Week Packets and the score tracker across all current and future printable drill templates (Pre-K–K to Grade 4). Optional future AI activity packs are sold separately. There is no recurring charge and nothing to cancel.</p>
+        </details>
+        <details class="faq">
+          <summary>What do I get for $0.99?</summary>
+          <p class="faq-a">The Founder Pass unlocks: <strong>auto answer keys</strong> for every sheet (Page 2, matched problem-for-problem), <strong>5-Day Week Packets</strong> (5 unique sheets + 5 answer keys printed in one go), a printable <strong>5-Day Score Tracker</strong>, and unlimited “Generate New Sheet” and printing for any name, level (Pre-K–K to Grade 4), operation, problem count and timer, on US Letter or A4.</p>
+        </details>
+        <details class="faq">
+          <summary>Are the problems really math-checked?</summary>
+          <p class="faq-a">Yes — every problem is generated by exact rules in your browser and checked as it is built. <strong>Subtraction</strong> never goes below zero. <strong>Division</strong> always divides evenly (zero remainders). <strong>Multiplication</strong> stays inside the level’s facts. <strong>Grade 4 fractions</strong> use common denominators and exact equivalence. No problem repeats on the same sheet, and no answer is ever left blank or undefined.</p>
+        </details>
+        <details class="faq">
+          <summary>What levels and operations are included?</summary>
+          <p class="faq-a"><strong>Pre-K–K</strong> — counting on, addition and subtraction within 10. <strong>Grade 1</strong> — addition and subtraction within 20, including missing addends like 8 + ___ = 15. <strong>Grade 2</strong> — 2-digit addition and subtraction with regrouping, plus intro skip counting (2s, 5s, 10s). <strong>Grade 3</strong> — multiplication and division facts 1–10, 3-digit addition and subtraction. <strong>Grade 4</strong> — multi-digit multiplication, clean exact division, and fraction basics (adding, subtracting and equivalent fractions). Multiplication and division start in Grade 3; on lower levels Mixed Drill focuses on + and − with counting or skip counting.</p>
+        </details>
+        <details class="faq">
+          <summary>Can I print this at home?</summary>
+          <p class="faq-a">Yes. Every page is laid out for ordinary home printers with generous margins, and the B&amp;W Ink-Saver switch drops all colour for pure black-and-white printing. Choose US Letter (8.5 × 11 in) or A4 (210 × 297 mm). Page 1 prints exactly as previewed, and the answer key prints cleanly as Page 2 with a page break in between — nothing cut off.</p>
+        </details>
+        <details class="faq">
+          <summary>Is checkout live? What happens after I pay?</summary>
+          <p class="faq-a">Yes — checkout is live. Every $0.99 Founder Pass button opens secure checkout by <strong>Creem</strong>, our Merchant of Record, who collects payment and handles applicable taxes. After payment you return to QuizSpark in Founder mode (?founder=1), where all levels, exact answer keys, 5-day week packets and the score tracker are unlocked.</p>
+        </details>
+        <details class="faq">
+          <summary>Can teachers and homeschoolers use it?</summary>
+          <p class="faq-a">Absolutely. Print copies for your own students or children as often as you like, and press “Generate New Sheet” whenever you need a different version for a different child or a fresh day of practice. Unlimited new sheets and printing are included with the Founder Pass.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CTA BAND ============================ -->
+  <section class="cta-band">
+    <div class="cta-in">
+      <span class="sec-eyebrow light">Ready in 10 seconds</span>
+      <h2>Give them a 5-minute drill with the answer key already done.</h2>
+      <p>Preview Page 1 free — no email needed. Unlock answer keys, 5-day packets and the score tracker with the $0.99 Founder Pass, once.</p>
+      <div class="cta-btns">
+        <a class="btn btn-coral btn-lg" href="#builder">Build my free drill</a>
+        <button type="button" class="btn btn-light btn-lg js-open-checkout">Get the Founder Pass — $0.99</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer>
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a class="logo logo-light" href="#top" aria-label="QuizSpark home">
+        <span class="logo-mark"><span data-ui="spark" data-size="18"></span></span>
+        QuizSpark
+      </a>
+      <p>5-minute timed math drills &amp; auto answer keys for Pre-K to Grade 4 — ready in 10 seconds.</p>
+    </div>
+    <div class="foot-links-wrap">
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#builder">Builder</a>
+        <a href="#why">Why QuizSpark</a>
+        <a href="#how">How it works</a>
+        <a href="#faq">FAQ</a>
+        <a class="foot-family" href="https://printspark.site/" target="_blank" rel="noopener">More from PrintSpark ↗</a>
+      </nav>
+      <nav class="foot-legal" aria-label="Legal and support">
+        <button type="button" class="foot-link-btn js-open-policy" data-policy="privacy">Privacy Policy</button>
+        <button type="button" class="foot-link-btn js-open-policy" data-policy="terms">Terms of Service</button>
+        <a href="mailto:kkrpost87@gmail.com">Support: kkrpost87@gmail.com</a>
+      </nav>
+    </div>
+    <div class="foot-meta">
+      <p>Checkout is live via Creem (Merchant of Record). The Founder Pass is $0.99 one-time in USD — applicable taxes are added at checkout.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================ CHECKOUT MODAL ============================ -->
+<div class="modal-backdrop" id="checkoutBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="coTitle" id="checkoutModal" tabindex="-1">
+    <button type="button" class="modal-close" data-close-checkout aria-label="Close checkout"><span data-ui="x" data-size="18"></span></button>
+
+    <div id="coFormView">
+      <span class="modal-eyebrow">Founder Pass · Early-Bird Launch Price</span>
+      <h2 id="coTitle">Unlock the Founder Pass</h2>
+      <p class="modal-sub" id="coSubtitle">Grade 1 · Addition · 20 problems · 5-minute goal · US Letter</p>
+
+      <div class="demo-note">
+        <span data-ui="info" data-size="18"></span>
+        <div><strong>Checkout link is being connected.</strong> No payment is processed in this window and we never ask for card details. When live checkout is connected (Creem), this button opens secure checkout right away — until then, reserve below for your launch link and a free week-packet coupon.</div>
+      </div>
+
+      <div class="plan-options" role="radiogroup" aria-label="Choose a plan">
+        <label class="plan-opt selected" data-plan="founder">
+          <input type="radio" name="plan" value="founder" checked>
+          <span class="plan-radio" aria-hidden="true"></span>
+          <span class="plan-body">
+            <span class="plan-top"><span class="plan-name">Founder Pass <span class="plan-flag">Early-Bird Launch Price</span></span><span class="plan-price">$0.99<small>one-time · lifetime</small></span></span>
+            <span class="plan-sub">Unlimited math drills · Auto answer keys · 5-Day Week Packets · Score Tracker</span>
+            <span class="plan-perk">Lifetime Unlimited Math Drills · No Subscription</span>
+          </span>
+        </label>
+      </div>
+      <p class="founder-fine"><strong>Founder Pass includes</strong> unlimited new sheets and printing for any name, level (Pre-K–K to Grade 4), operation, problem count (12 · 20 · 30) and timer goal — plus auto answer keys on Page 2, 5-Day Week Packets (5 unique sheets + 5 answer keys), the printable 5-Day Score Tracker, and all current &amp; future printable drill templates, forever. Optional future AI activity packs sold separately. No subscription.</p>
+
+      <form id="coForm" novalidate>
+        <label class="f-label" for="coEmail">Email for your launch link &amp; free week-packet coupon</label>
+        <input class="text-input" type="email" id="coEmail" placeholder="you@example.com" autocomplete="email" inputmode="email" required>
+        <p class="form-err" id="coError" hidden>Please enter a valid email address.</p>
+        <button type="submit" class="btn btn-coral btn-lg co-submit" id="coSubmit">Reserve my Founder Pass &amp; get the free coupon</button>
+        <p class="co-fine">Nothing is charged today. In preview mode this also unlocks the Founder pages for this browser session. We’ll email you once when checkout goes live — no spam.</p>
+        <p class="co-fine">By reserving, you agree to our <button type="button" class="text-link js-open-policy" data-policy="privacy">Privacy Policy</button> and <button type="button" class="text-link js-open-policy" data-policy="terms">Terms of Service</button>.</p>
+      </form>
+    </div>
+
+    <div id="coSuccessView" hidden>
+      <div class="success-ic"><span data-ui="check" data-size="26"></span></div>
+      <span class="modal-eyebrow">Saved · you’re on the list</span>
+      <h2>Your Founder preview is ready!</h2>
+      <p class="success-email" id="coSuccessEmail">you@example.com</p>
+      <p class="modal-sub" id="coSuccessLine">We saved your interest in the Founder Pass ($0.99, one-time). Nothing was charged today.</p>
+      <div class="success-grid">
+        <div class="success-card">
+          <span class="sc-ic"><span data-ui="mail" data-size="18"></span></span>
+          <strong>Launch link</strong>
+          <span>We’ll email you the moment live checkout opens.</span>
+        </div>
+        <div class="success-card">
+          <span class="sc-ic"><span data-ui="ticket" data-size="18"></span></span>
+          <strong>Free week-packet coupon</strong>
+          <span>Your code: <code id="coCoupon">QUIZSPARK-FREE</code></span>
+        </div>
+      </div>
+      <button type="button" class="btn btn-coral btn-lg co-submit" id="openWeekBtn"><span data-ui="spark" data-size="18"></span> Open my 5-Day Week Packet (preview)</button>
+      <button type="button" class="btn btn-navy btn-lg co-submit" data-close-checkout style="margin-top:10px">Back to my drill</button>
+      <p class="co-fine">Preview only — no email was sent and no payment was taken. Your reservation is stored in this browser (localStorage: <code>quizspark_leads</code>).</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ PRIVACY POLICY MODAL ============================ -->
+<div class="modal-backdrop" id="privacyBackdrop" hidden>
+  <div class="modal modal-policy" role="dialog" aria-modal="true" aria-labelledby="privacyTitle" id="privacyModal" tabindex="-1">
+    <button type="button" class="modal-close" data-close-policy aria-label="Close Privacy Policy"><span data-ui="x" data-size="18"></span></button>
+    <span class="modal-eyebrow">Legal</span>
+    <h2 id="privacyTitle">Privacy Policy</h2>
+    <span class="policy-updated">Last updated: December 24, 2026</span>
+    <div class="policy-body">
+      <p>QuizSpark (“we”, “us”, “our”) provides printable timed math drills and answer keys for children. This Privacy Policy explains what information we collect when you use this website, how we use it, and how you can ask us to delete it.</p>
+
+      <h3>1. Information we collect</h3>
+      <ul>
+        <li><strong>Reservation email.</strong> While QuizSpark’s live checkout is being connected, the email address you enter in the Founder Pass window is saved only in your own browser (browser localStorage: <code>quizspark_leads</code>, <code>quizspark_last_email</code>). It is not sent to a server. When live checkout opens, the email you provide is used only to send your launch link and free week-packet coupon.</li>
+        <li><strong>Drill details.</strong> The child’s name, level, operation mix, problem count, timer goal, paper size and print options you choose are used only in your browser to generate your preview and printable pages. No account is required. We recommend using a first name only.</li>
+        <li><strong>Payment information (live checkout).</strong> When live checkout is connected, payments are processed by <strong>Creem</strong>, our third-party payment provider and Merchant of Record (MoR). Creem collects and processes your payment and billing details (such as card information and billing address) directly under Creem’s own privacy policy. We do not receive or store your full card number.</li>
+        <li><strong>Cookies and local storage.</strong> QuizSpark uses browser local storage to remember your reservation and last email on your device, and session storage to remember a Founder preview unlocked in the current tab. We do not use advertising or cross-site tracking cookies. You can clear this data at any time from your browser settings.</li>
+        <li><strong>Hosting logs.</strong> This site is hosted on GitHub Pages. GitHub may process standard technical information (such as IP address and browser type) to deliver and secure the site.</li>
+      </ul>
+
+      <h3>2. How we use information</h3>
+      <p>We use the information described above to generate and display your math drills, send the launch link and coupon you asked for, process your purchase through Creem, respond to your support requests, and meet our legal obligations. We do not sell or rent personal information.</p>
+
+      <h3>3. Sharing</h3>
+      <p>We share information only with service providers who help us run QuizSpark — Creem (payments, as Merchant of Record) and GitHub Pages (hosting) — and where required by law.</p>
+
+      <h3>4. Children’s privacy</h3>
+      <p>QuizSpark is designed for parents, teachers and guardians. We do not knowingly collect personal information from children under 13. A child’s first name entered by an adult is used only to personalize the drill page and stays in the browser.</p>
+
+      <h3>5. Data retention and deletion</h3>
+      <p>Reservation data stored in your browser remains on your device until you clear it. To request access to, correction of, or deletion of any personal information you have provided (such as an email address for a launch link), email <a href="mailto:kkrpost87@gmail.com">kkrpost87@gmail.com</a>. We will act on deletion requests within 30 days.</p>
+
+      <h3>6. Contact</h3>
+      <p>Questions about this Privacy Policy or your data: <a href="mailto:kkrpost87@gmail.com">kkrpost87@gmail.com</a>.</p>
+
+      <h3>7. Changes to this policy</h3>
+      <p>We may update this Privacy Policy from time to time. The updated version will be posted on this page with a new “Last updated” date.</p>
+    </div>
+    <div class="policy-close-row"><button type="button" class="btn btn-navy" data-close-policy>Close</button></div>
+  </div>
+</div>
+
+<!-- ============================ TERMS OF SERVICE MODAL ============================ -->
+<div class="modal-backdrop" id="termsBackdrop" hidden>
+  <div class="modal modal-policy" role="dialog" aria-modal="true" aria-labelledby="termsTitle" id="termsModal" tabindex="-1">
+    <button type="button" class="modal-close" data-close-policy aria-label="Close Terms of Service"><span data-ui="x" data-size="18"></span></button>
+    <span class="modal-eyebrow">Legal</span>
+    <h2 id="termsTitle">Terms of Service</h2>
+    <span class="policy-updated">Last updated: December 24, 2026</span>
+    <div class="policy-body">
+      <p>By accessing or using QuizSpark (the “Service”), you agree to these Terms of Service. If you do not agree, please do not use the Service.</p>
+
+      <h3>1. The Service</h3>
+      <p>QuizSpark sells digital, printable timed math drills for children. Every drill is a digital product — print-ready pages generated in your browser, ready to print on US Letter or A4. No physical product is shipped.</p>
+
+      <h3>2. Founder Pass — what you get</h3>
+      <p>The Founder Pass is a one-time <strong>$0.99</strong> purchase (early-bird launch price, no subscription). It grants you a lifetime, unlimited license to generate and print math drills in QuizSpark: unlimited new sheets across all 5 levels (Pre-K–K to Grade 4), all operations, 12, 20 or 30 problems and 3-minute, 5-minute or no-timer goals, plus auto answer keys on Page 2, 5-Day Week Packets (5 unique sheets + 5 answer keys) and the printable 5-Day Score Tracker, across all current and future printable drill templates. Optional future AI activity packs are sold separately and are not included in the Founder Pass.</p>
+
+      <h3>3. Personal and classroom use (non-commercial)</h3>
+      <p>You may print unlimited copies for your own child or family and for the students in your own classroom, as many times as you like. You may not resell, redistribute, share, publish or sublicense the drills, answer keys, templates or files, or use them for any commercial purpose.</p>
+
+      <h3>4. Payments</h3>
+      <p>Payments are securely processed by <strong>Creem</strong> as our Merchant of Record (MoR). Creem handles your payment method and applicable taxes, and your purchase is also subject to Creem’s terms and policies. Card details are entered only on Creem’s secure checkout and are never requested on this page.</p>
+
+      <h3>5. Refunds</h3>
+      <p>Because the drills are digital products delivered instantly, all sales are generally final. However, if you have any problem with your purchase — a payment issue, a page that will not open or print, or anything that is not working as described — email <a href="mailto:kkrpost87@gmail.com">kkrpost87@gmail.com</a> within 14 days of purchase and we will fix the issue or issue a refund.</p>
+
+      <h3>6. Intellectual property</h3>
+      <p>All drill content, layouts, templates and website materials are owned by QuizSpark and are licensed to you, not sold. Your license is subject to these Terms.</p>
+
+      <h3>7. Acceptable use</h3>
+      <p>Do not misuse the Service, interfere with its operation, attempt to copy or reverse engineer the templates for redistribution, or use the Service for unlawful purposes.</p>
+
+      <h3>8. Disclaimer</h3>
+      <p>QuizSpark drills are supplementary educational materials provided “as is”, without warranties of any kind. They are not a substitute for professional teaching or therapy advice. We aim to keep the Service available and accurate but do not guarantee uninterrupted or error-free operation.</p>
+
+      <h3>9. Limitation of liability</h3>
+      <p>To the fullest extent permitted by law, QuizSpark’s total liability arising from your use of the Service is limited to the amount you paid for the Founder Pass.</p>
+
+      <h3>10. Changes and governing law</h3>
+      <p>We may update these Terms from time to time; the updated version takes effect when posted on this page. These Terms are governed by the laws of the Republic of Korea.</p>
+
+      <h3>11. Contact</h3>
+      <p>Questions about these Terms: <a href="mailto:kkrpost87@gmail.com">kkrpost87@gmail.com</a>.</p>
+    </div>
+    <div class="policy-close-row"><button type="button" class="btn btn-navy" data-close-policy>Close</button></div>
+  </div>
+</div>
+
+<!-- print-only pages -->
+<div id="printArea" aria-hidden="true"><div id="printPages"></div></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   UI icon set (24×24 viewBox, stroke currentColor)
+   ============================================================ */
+var UI = {
+  spark:'<path d="M12 2 C13 8 16 11 22 12 C16 13 13 16 12 22 C11 16 8 13 2 12 C8 11 11 8 12 2 Z"/>',
+  check:'<path d="M4.5 12.5 L9.5 17.5 L19.5 6.5"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7 V12 L15.5 14"/>',
+  x:'<path d="M6 6 L18 18 M18 6 L6 18"/>',
+  lock:'<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5 V7.5 A4 4 0 0 1 16 7.5 V10.5"/>',
+  printer:'<path d="M7 9 V4 h10 v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14 h10 v6 H7 z"/>',
+  refresh:'<path d="M20 12 A8 8 0 1 1 17.3 6"/><path d="M20 3.5 V7.5 H16"/>',
+  bolt:'<path d="M13 2 L4 14 h6 l-1 8 9-12 h-6 z"/>',
+  leaf:'<path d="M20 4 C10 4 4 10 4 20 C14 20 20 14 20 4 Z"/><path d="M4 20 L13 11"/>',
+  heart:'<path d="M12 20 C5 15 3 11 3 8.5 A4.5 4.5 0 0 1 12 6.5 A4.5 4.5 0 0 1 21 8.5 C21 11 19 15 12 20 Z"/>',
+  infinity:'<path d="M8 15 C5 15 3.5 13.5 3.5 12 C3.5 10.5 5 9 8 9 C11 9 13 15 16 15 C19 15 20.5 13.5 20.5 12 C20.5 10.5 19 9 16 9 C13 9 11 15 8 15 Z"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7 L12 13 L20 7"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11 V17 M12 7.5 v.5"/>',
+  ticket:'<path d="M3 8 a2 2 0 0 0 2 -2 h14 a2 2 0 0 0 2 2 v8 a2 2 0 0 0 -2 2 h-14 a2 2 0 0 0 -2 -2 z"/><path d="M14 6 v12" stroke-dasharray="2 2"/>',
+  shield:'<path d="M12 3 L19.5 6 V11.5 C19.5 16.4 16.4 19.9 12 21 C7.6 19.9 4.5 16.4 4.5 11.5 V6 Z"/><path d="M8.6 12.2 L11 14.6 L15.6 9.6"/>',
+  wallet:'<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10 H21 M16 14.5 h2"/>',
+  layout:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9 H21 M9 9 V20"/>',
+  star:'<path d="M12 2.5 L14.9 8.6 L21.5 9.5 L16.7 14.2 L17.9 20.9 L12 17.7 L6.1 20.9 L7.3 14.2 L2.5 9.5 L9.1 8.6 Z"/>',
+  arrow:'<path d="M5 12 H19 M13 6 L19 12 L13 18"/>'
+};
+var UI_FILLED = { spark:true };
+function uiIcon(name, size){
+  var s = size || 18;
+  var inner = UI[name] || '';
+  var fill = UI_FILLED[name] ? 'currentColor' : 'none';
+  return '<svg viewBox="0 0 24 24" width="' + s + '" height="' + s + '" fill="' + fill + '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + inner + '</svg>';
+}
+
+/* ============================================================
+   Drill configuration
+   ============================================================ */
+var LEVELS = {
+  prek:{ label:'Pre-K–K', desc:'Counting, addition & subtraction within 10', sub:'Counting · add & subtract within 10', ops:['add','sub','mix'] },
+  g1:{ label:'Grade 1', desc:'Addition & subtraction within 20, missing addends', sub:'Add & subtract within 20 · missing addends', ops:['add','sub','mix'] },
+  g2:{ label:'Grade 2', desc:'2-digit addition & subtraction, intro skip counting', sub:'2-digit add & subtract · skip counting', ops:['add','sub','mix'] },
+  g3:{ label:'Grade 3', desc:'Multiplication & division facts 1–10, 3-digit add & subtract', sub:'× ÷ facts 1–10 · 3-digit add & subtract', ops:['add','sub','mul','div','mix'] },
+  g4:{ label:'Grade 4', desc:'Multi-digit multiplication, exact division, fraction basics', sub:'Multi-digit × & exact ÷ · fraction basics', ops:['add','sub','mul','div','mix'] }
+};
+var LEVEL_ORDER = ['prek','g1','g2','g3','g4'];
+var OPS = {
+  add:{ label:'Addition', glyph:'+', desc:'Column & mental adds' },
+  sub:{ label:'Subtraction', glyph:'−', desc:'Never below zero' },
+  mul:{ label:'Multiplication', glyph:'×', desc:'Facts 1–10 & beyond' },
+  div:{ label:'Division', glyph:'÷', desc:'Exact · zero remainders' },
+  mix:{ label:'Mixed Drill', glyph:'★', desc:'A bit of everything' }
+};
+var OP_ORDER = ['add','sub','mul','div','mix'];
+var OP_SIGN = { add:'+', sub:'−', mul:'×', div:'÷' };
+var COUNTS = [12, 20, 30];
+var TIMERS = {
+  '3':{ label:'3 min', long:'3-minute goal', short:'3-min goal' },
+  '5':{ label:'5 min', long:'5-minute goal', short:'5-min goal' },
+  'none':{ label:'No timer', long:'No timer', short:'No timer' }
+};
+var PAPERS = {
+  letter:{ label:'US Letter', dim:'8.5 × 11 in', rule:'8.5in 11in', w:816, h:1056 },
+  a4:{ label:'A4', dim:'210 × 297 mm', rule:'210mm 297mm', w:794, h:1123 }
+};
+
+/* Live checkout — Creem payment link for the $0.99 Founder Pass. When set, every
+   $0.99 Founder Pass button sends the visitor straight to secure Creem checkout.
+   After payment Creem returns them to ?founder=1 in Founder mode. */
+var CHECKOUT_CONFIG = { creemUrl: 'https://www.creem.io/product/prod_Dvk6M4sLC5gvBBSB2wf4o?discount_code=QUIZSPARK99' };
+window.CHECKOUT_CONFIG = CHECKOUT_CONFIG;
+var COUPON = 'QUIZSPARK-FREE';
+var LS_KEY = 'quizspark_leads';
+var LS_EMAIL = 'quizspark_last_email';
+var SS_FOUNDER = 'quizspark_founder';
+
+/* ============================================================
+   Seeded randomness
+   ============================================================ */
+function hashSeed(str){
+  var h = 2166136261 >>> 0;
+  str = String(str);
+  for (var i = 0; i < str.length; i++){
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+function mulberry32(a){
+  return function(){
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    var t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function rngFor(seed){ return mulberry32(hashSeed(seed)); }
+function randInt(rng, min, max){ return min + Math.floor(rng() * (max - min + 1)); }
+function pick(rng, arr){ return arr[Math.floor(rng() * arr.length)]; }
+function shuffle(rng, arr){
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--){
+    var j = Math.floor(rng() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+/* ============================================================
+   Problem builders — every answer is exact by construction
+   ============================================================ */
+function mkAdd(level, rng){
+  if (level === 'prek'){
+    var a = randInt(rng, 1, 8), b = randInt(rng, 1, 10 - a);
+    return { kind:'add', a:a, b:b, text: a + ' + ' + b, answer: String(a + b) };
+  }
+  if (level === 'g1'){
+    if (rng() < 0.3){
+      var am = randInt(rng, 2, 14), c = randInt(rng, am + 1, 20), bm = c - am;
+      return { kind:'add', a:am, b:bm, c:c, missing:true, text: am + ' + ___ = ' + c, answer: String(bm) };
+    }
+    var a1 = randInt(rng, 2, 15), b1 = randInt(rng, 1, 20 - a1);
+    return { kind:'add', a:a1, b:b1, text: a1 + ' + ' + b1, answer: String(a1 + b1) };
+  }
+  if (level === 'g2'){
+    var a2, b2;
+    for (var t = 0; t < 14; t++){
+      a2 = randInt(rng, 10, 89); b2 = randInt(rng, 10, 99 - a2);
+      if ((a2 % 10) + (b2 % 10) >= 10) break;   /* prefer regrouping */
+    }
+    return { kind:'add', a:a2, b:b2, text: a2 + ' + ' + b2, answer: String(a2 + b2) };
+  }
+  if (level === 'g3'){
+    var a3 = randInt(rng, 100, 799), b3 = randInt(rng, 100, 999 - a3);
+    return { kind:'add', a:a3, b:b3, text: a3 + ' + ' + b3, answer: String(a3 + b3) };
+  }
+  var a4 = randInt(rng, 100, 8999), b4 = randInt(rng, 100, Math.min(8999, 9999 - a4));
+  return { kind:'add', a:a4, b:b4, text: a4 + ' + ' + b4, answer: String(a4 + b4) };
+}
+
+function mkSub(level, rng){
+  if (level === 'prek'){
+    var a = randInt(rng, 2, 10), b = randInt(rng, 1, a - 1);
+    return { kind:'sub', a:a, b:b, text: a + ' − ' + b, answer: String(a - b) };
+  }
+  if (level === 'g1'){
+    var a1 = randInt(rng, 5, 20), b1 = randInt(rng, 1, a1 - 1);
+    return { kind:'sub', a:a1, b:b1, text: a1 + ' − ' + b1, answer: String(a1 - b1) };
+  }
+  if (level === 'g2'){
+    var a2, b2;
+    for (var t = 0; t < 14; t++){
+      a2 = randInt(rng, 30, 99); b2 = randInt(rng, 10, a2 - 10);
+      if ((a2 % 10) < (b2 % 10)) break;   /* prefer borrowing */
+    }
+    return { kind:'sub', a:a2, b:b2, text: a2 + ' − ' + b2, answer: String(a2 - b2) };
+  }
+  if (level === 'g3'){
+    var a3 = randInt(rng, 300, 999), b3 = randInt(rng, 100, a3 - 100);
+    return { kind:'sub', a:a3, b:b3, text: a3 + ' − ' + b3, answer: String(a3 - b3) };
+  }
+  var a4 = randInt(rng, 300, 9999), b4 = randInt(rng, 100, a4 - 100);
+  return { kind:'sub', a:a4, b:b4, text: a4 + ' − ' + b4, answer: String(a4 - b4) };
+}
+
+function mkMul(level, rng){
+  if (level !== 'g4'){
+    var a = randInt(rng, 2, 10), b = randInt(rng, 2, 10);
+    return { kind:'mul', a:a, b:b, text: a + ' × ' + b, answer: String(a * b) };
+  }
+  var r = rng(), x, y;
+  if (r < 0.35){ x = randInt(rng, 12, 99); y = randInt(rng, 2, 9); }
+  else if (r < 0.65){ x = randInt(rng, 100, 999); y = randInt(rng, 2, 9); }
+  else { x = randInt(rng, 11, 49); y = randInt(rng, 11, 29); }
+  return { kind:'mul', a:x, b:y, text: x + ' × ' + y, answer: String(x * y) };
+}
+
+function mkDiv(level, rng){
+  if (level !== 'g4'){
+    var d = randInt(rng, 2, 10), q = randInt(rng, 2, 10);
+    var n = d * q;
+    return { kind:'div', a:n, b:d, q:q, text: n + ' ÷ ' + d, answer: String(q) };
+  }
+  var d2 = randInt(rng, 2, 9), q2 = randInt(rng, 12, 99);
+  var n2 = d2 * q2;   /* 24 … 891 — always exact */
+  return { kind:'div', a:n2, b:d2, q:q2, text: n2 + ' ÷ ' + d2, answer: String(q2) };
+}
+
+function mkSkip(rng){
+  var step = pick(rng, [2, 5, 10]);
+  var start = step * randInt(rng, 1, 4);
+  var terms = [0, 1, 2, 3, 4].map(function(i){ return start + i * step; });
+  var blank = 3;
+  return { kind:'skip', step:step, terms:terms, blank:blank, a:start, b:step,
+    text: terms.map(function(t, i){ return i === blank ? '___' : t; }).join(', '), answer: String(terms[blank]) };
+}
+
+function mkCount(rng){
+  var start = randInt(rng, 1, 6);
+  var terms = [0, 1, 2, 3, 4].map(function(i){ return start + i; });
+  var blank = randInt(rng, 2, 3);
+  return { kind:'count', terms:terms, blank:blank, a:start, b:1,
+    text: terms.map(function(t, i){ return i === blank ? '___' : t; }).join(', '), answer: String(terms[blank]) };
+}
+
+function mkFrac(rng){
+  var sub = pick(rng, ['add','sub','equiv']);
+  if (sub === 'add'){
+    var c = randInt(rng, 3, 12);
+    var a = randInt(rng, 1, c - 2);
+    var b = randInt(rng, 1, c - 1 - a);
+    return { kind:'frac', sub:'add', a:a, b:b, c:c, text: a + '/' + c + ' + ' + b + '/' + c, answer: (a + b) + '/' + c };
+  }
+  if (sub === 'sub'){
+    var c2 = randInt(rng, 3, 12);
+    var a2 = randInt(rng, 2, c2 - 1);
+    var b2 = randInt(rng, 1, a2 - 1);
+    return { kind:'frac', sub:'sub', a:a2, b:b2, c:c2, text: a2 + '/' + c2 + ' − ' + b2 + '/' + c2, answer: (a2 - b2) + '/' + c2 };
+  }
+  var den = randInt(rng, 2, 6);
+  var num = randInt(rng, 1, den - 1);
+  var k = randInt(rng, 2, Math.floor(12 / den));
+  return { kind:'frac', sub:'equiv', a:num, b:den, k:k, text: num + '/' + den + ' = ___/' + (den * k), answer: String(num * k) };
+}
+
+function makeProblem(level, kind, rng){
+  if (kind === 'add') return mkAdd(level, rng);
+  if (kind === 'sub') return mkSub(level, rng);
+  if (kind === 'mul') return mkMul(level, rng);
+  if (kind === 'div') return mkDiv(level, rng);
+  if (kind === 'skip') return mkSkip(rng);
+  if (kind === 'count') return mkCount(rng);
+  if (kind === 'frac') return mkFrac(rng);
+  return mkAdd(level, rng);
+}
+
+function buildKinds(level, op, count, rng){
+  var kinds = [], i;
+  if (op !== 'mix'){
+    for (i = 0; i < count; i++) kinds.push(op);
+    return kinds;
+  }
+  if (level === 'prek'){
+    var seq = 0;
+    for (i = 0; i < count; i++){
+      if (i % 5 === 4) kinds.push('count');
+      else { kinds.push(seq % 2 === 0 ? 'add' : 'sub'); seq++; }
+    }
+    return kinds;
+  }
+  if (level === 'g1'){
+    for (i = 0; i < count; i++) kinds.push(i % 2 === 0 ? 'add' : 'sub');
+    return kinds;
+  }
+  if (level === 'g2'){
+    var seq2 = 0;
+    for (i = 0; i < count; i++){
+      if (i % 5 === 4) kinds.push('skip');
+      else { kinds.push(seq2 % 2 === 0 ? 'add' : 'sub'); seq2++; }
+    }
+    return kinds;
+  }
+  if (level === 'g3'){
+    var bag = [];
+    while (bag.length < count) bag = bag.concat(shuffle(rng, ['add','sub','mul','div']));
+    return bag.slice(0, count);
+  }
+  /* g4 mix: four operations + fraction basics every sixth problem */
+  var base = [];
+  while (base.length < count) base = base.concat(shuffle(rng, ['add','sub','mul','div']));
+  var gi = 0;
+  for (i = 0; i < count; i++){
+    if (i % 6 === 5) kinds.push('frac');
+    else kinds.push(base[gi++]);
+  }
+  return kinds;
+}
+
+function effectiveOp(level, op){
+  if (!LEVELS[level]) level = 'g1';
+  if (!OPS[op]) op = 'mix';
+  if (LEVELS[level].ops.indexOf(op) < 0) op = 'mix';
+  return op;
+}
+
+function generateSheet(opts){
+  opts = opts || {};
+  var level = LEVELS[opts.level] ? opts.level : 'g1';
+  var op = effectiveOp(level, opts.op);
+  var count = COUNTS.indexOf(Number(opts.count)) >= 0 ? Number(opts.count) : 20;
+  var timer = TIMERS[String(opts.timer)] ? String(opts.timer) : '5';
+  var seed = opts.seed == null ? 'qs' : String(opts.seed);
+  var rng = rngFor(seed + '|' + level + '|' + op + '|' + count + '|' + timer);
+  var kinds = buildKinds(level, op, count, rng);
+  var used = {};
+  var problems = kinds.map(function(kind){
+    var p = null;
+    for (var t = 0; t < 160; t++){
+      var cand = makeProblem(level, kind, rng);
+      if (!used[cand.text]){ used[cand.text] = true; p = cand; break; }
+    }
+    if (!p){ p = makeProblem(level, kind, rng); used[p.text] = true; }
+    return p;
+  });
+  return { level:level, op:op, count:count, timer:timer, seed:seed, problems:problems };
+}
+
+function fingerprint(sheet){
+  return sheet.problems.map(function(p){ return p.text + '=' + p.answer; }).join('|');
+}
+
+function generateWeek(opts){
+  opts = opts || {};
+  var base = opts.seed == null ? 'week' : String(opts.seed);
+  var out = [], seen = {};
+  for (var d = 1; d <= 5; d++){
+    var sheet = null;
+    for (var t = 0; t < 12; t++){
+      var cand = generateSheet({ level:opts.level, op:opts.op, count:opts.count, timer:opts.timer, seed: base + ':day' + d + (t ? ':' + t : '') });
+      var fp = fingerprint(cand);
+      if (!seen[fp]){ seen[fp] = true; sheet = cand; break; }
+    }
+    if (!sheet) sheet = generateSheet({ level:opts.level, op:opts.op, count:opts.count, timer:opts.timer, seed: base + ':day' + d });
+    sheet.day = d;
+    out.push(sheet);
+  }
+  return out;
+}
+
+/* ============================================================
+   Helpers
+   ============================================================ */
+function esc(v){
+  return String(v == null ? '' : v)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function cleanName(v){
+  return String(v == null ? '' : v).replace(/[\u0000-\u001f]/g,'').replace(/\s+/g,' ').trim().slice(0, 14);
+}
+function poss(nm){ return nm + (/s$/i.test(nm) ? '’' : '’s'); }
+
+/* ============================================================
+   Page renderers
+   ============================================================ */
+var BASE_FS = { 12: 35, 20: 28, 30: 22 };
+function fitFs(count, textLen){
+  var base = BASE_FS[count] || 28;
+  var f = textLen <= 6 ? 1 : textLen <= 8 ? 0.9 : textLen <= 10 ? 0.8 : textLen <= 12 ? 0.72 : 0.64;
+  return Math.round(base * f * 10) / 10;
+}
+/* visual width estimate (in characters) for the tightest problem type */
+function effLen(p){
+  if (p.kind === 'frac') return p.sub === 'equiv' ? 7 : 5;
+  if (p.kind === 'skip') return 10;
+  if (p.kind === 'count') return 7;
+  if (p.missing) return 8;
+  return String(p.text).length;
+}
+/* one uniform size per sheet so every line reads at the same scale */
+function sheetFontSize(sheet){
+  var maxLen = 0;
+  sheet.problems.forEach(function(p){ maxLen = Math.max(maxLen, effLen(p)); });
+  return fitFs(sheet.count, maxLen);
+}
+function fracHTML(numHtml, den){
+  return '<span class="fr"><span class="fr-n">' + numHtml + '</span><span class="fr-d">' + den + '</span></span>';
+}
+function ansHTML(p){
+  if (p.kind === 'frac' && p.sub !== 'equiv'){
+    var pr = p.answer.split('/');
+    return fracHTML(pr[0], pr[1]);
+  }
+  return esc(p.answer);
+}
+function problemHTML(p, i, isKey, count, fs){
+  if (fs == null) fs = fitFs(count, effLen(p));
+  var filled = isKey ? ' filled' : '';
+  var ans = isKey ? ansHTML(p) : '';
+  var body = '';
+  if (p.kind === 'frac' && p.sub !== 'equiv'){
+    body = fracHTML(p.a, p.c) + '<span class="wk-op">' + (p.sub === 'add' ? '+' : '−') + '</span>' + fracHTML(p.b, p.c) +
+      '<span class="wk-eq">=</span><span class="wk-ans' + filled + '">' + ans + '</span>';
+  } else if (p.kind === 'frac' && p.sub === 'equiv'){
+    body = fracHTML(p.a, p.b) + '<span class="wk-eq inl">=</span>' +
+      fracHTML('<span class="wk-ans num-ans' + filled + '">' + ans + '</span>', p.b * p.k);
+  } else if (p.kind === 'skip' || p.kind === 'count'){
+    body = p.terms.map(function(t, idx){
+      if (idx === p.blank) return '<span class="wk-ans inline' + filled + '">' + ans + '</span>';
+      return '<span class="wk-t">' + t + '</span>';
+    }).join('<span class="wk-comma">,</span>');
+  } else if (p.missing){
+    body = '<span class="wk-t">' + p.a + '</span><span class="wk-op">+</span><span class="wk-ans inline' + filled + '">' + ans + '</span>' +
+      '<span class="wk-eq inl">=</span><span class="wk-t">' + p.c + '</span>';
+  } else {
+    body = '<span class="wk-t">' + p.a + '</span><span class="wk-op">' + OP_SIGN[p.kind] + '</span><span class="wk-t">' + p.b + '</span>' +
+      '<span class="wk-eq">=</span><span class="wk-ans' + filled + '">' + ans + '</span>';
+  }
+  return '<li class="wk-p' + (isKey ? ' wk-keyp' : '') + '" style="--fs:' + fs + 'px" data-i="' + (i + 1) + '" data-expr="' + esc(p.text) + '" data-ans="' + esc(p.answer) + '" data-kind="' + p.kind + '">' +
+    '<span class="wk-n">' + (i + 1) + '</span>' + body + '</li>';
+}
+
+function sheetInner(sheet, isKey, opt){
+  var lv = LEVELS[sheet.level], paper = PAPERS[opt.paper], tm = TIMERS[sheet.timer];
+  var name = cleanName(opt.name);
+  var nameHTML = name ? '<b>' + esc(name) + '</b>' : '<span class="wk-blank-name"></span>';
+  var fs = sheetFontSize(sheet);
+  var items = sheet.problems.map(function(p, i){ return problemHTML(p, i, isKey, sheet.count, fs); }).join('');
+  var heading = isKey ? 'Answer Key' : (sheet.op === 'mix' ? 'Mixed Drill' : OPS[sheet.op].label + ' Drill');
+  var badge = sheet.timer === 'none'
+    ? '<span class="wk-badge none">' + uiIcon('clock', 14) + ' No timer · take your time</span>'
+    : '<span class="wk-badge">' + uiIcon('clock', 14) + ' ' + tm.label + ' goal</span>';
+  var footL = opt.day ? ('Day ' + opt.day + ' · ') + (isKey ? 'Answer Key' : 'Worksheet') : (isKey ? 'Answer Key · Page 2' : 'Worksheet · Page 1');
+  var footR = paper.label + ' · ' + paper.dim;
+  return '<div class="wk-top"><span class="wk-brand"><span class="wk-logo">' + uiIcon('spark', 13) + '</span>QuizSpark</span>' + badge + '</div>' +
+    '<div class="wk-heading"><div class="wk-title">' + heading + '</div><p class="wk-sub">' + lv.label + ' · ' + sheet.count + ' problems · ' + lv.sub + '</p></div>' +
+    '<div class="wk-fields">' +
+      '<span class="wk-field wk-fname">Name: ' + nameHTML + '</span>' +
+      '<span class="wk-field">Date: <span class="wk-write"></span></span>' +
+      '<span class="wk-field">Score: <span class="wk-write short"></span> / ' + sheet.count + '</span>' +
+    '</div>' +
+    '<div class="wk-rule"></div>' +
+    '<ol class="wk-grid c' + sheet.count + '">' + items + '</ol>' +
+    '<div class="wk-foot"><span>' + footL + '</span><span>' + footR + '</span></div>';
+}
+
+function trackerInner(opt){
+  var paper = PAPERS[opt.paper], lv = LEVELS[opt.level], tm = TIMERS[opt.timer];
+  var name = cleanName(opt.name);
+  var nameHTML = name ? '<b>' + esc(name) + '</b>' : '<span class="wk-blank-name"></span>';
+  var goal = opt.timer === 'none'
+    ? 'My goal: finish all ' + opt.count + ' problems and check my work.'
+    : 'My goal: finish ' + opt.count + ' problems in ' + opt.timer + ' minutes — then beat my best time.';
+  var rows = '';
+  for (var d = 1; d <= 5; d++){
+    rows += '<tr><td class="tr-day">Day ' + d + '</td><td><span class="tr-cell"></span></td>' +
+      '<td><span class="tr-cell"><span class="tr-hint">/ ' + opt.count + '</span></span></td>' +
+      '<td><span class="tr-cell"><span class="tr-hint">min</span></span></td>' +
+      '<td class="tr-hit"><span class="tr-cell"><i></i></span></td></tr>';
+  }
+  return '<div class="wk-top"><span class="wk-brand"><span class="wk-logo">' + uiIcon('spark', 13) + '</span>QuizSpark</span><span class="wk-badge">' + uiIcon('star', 14) + ' Founder Pass</span></div>' +
+    '<div class="wk-heading"><div class="wk-title">My 5-Day Score Tracker</div><p class="wk-sub">' + lv.label + ' · ' + OPS[opt.op].label + ' · ' + opt.count + ' problems · ' + tm.long + '</p></div>' +
+    '<div class="wk-fields"><span class="wk-field wk-fname">Name: ' + nameHTML + '</span><span class="wk-field">Week of: <span class="wk-write"></span></span></div>' +
+    '<div class="wk-rule"></div>' +
+    '<div class="tr-goal">' + uiIcon('bolt', 18) + '<p>' + goal + '</p></div>' +
+    '<table class="tr-table"><thead><tr><th>Day</th><th>Date</th><th>Score</th><th>Time</th><th>Goal hit</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+    '<div class="tr-bottom">' +
+      '<div class="tr-box"><span class="tr-box-label">Best time this week</span><span class="tr-line"></span><span class="tr-line"></span><small>minutes and seconds</small></div>' +
+      '<div class="tr-box"><span class="tr-box-label">Weekly win</span><span class="tr-line"></span><span class="tr-line"></span><small>one thing I got faster at</small></div>' +
+    '</div>' +
+    '<div class="tr-stars"><span>Colour a star each day you hit your goal:</span><span class="tr-starrow">☆ ☆ ☆ ☆ ☆</span></div>' +
+    '<div class="wk-foot"><span>Score Tracker · Founder Pass</span><span>' + paper.label + ' · ' + paper.dim + '</span></div>';
+}
+
+function pageAttrs(paper, ink, extraCls){
+  return 'class="wkpage' + (ink ? ' ink' : '') + (extraCls ? ' ' + extraCls : '') + '" style="width:' + paper.w + 'px;height:' + paper.h + 'px"';
+}
+
+/* ============================================================
+   DOM refs + state
+   ============================================================ */
+var $ = function(id){ return document.getElementById(id); };
+var nameInput = $('childName');
+var previewStage = $('previewStage');
+var previewFrame = $('previewFrame');
+var previewPage = $('previewPage');
+var keyBlock = $('keyBlock');
+var keyFrame = $('keyFrame');
+var keyPage = $('keyPage');
+var previewLabel = $('previewLabel');
+var previewSummary = $('previewSummary');
+var printBtn = $('printBtn');
+var levelDesc = $('levelDesc');
+var ansSwitch = $('ansSwitch');
+var ansNote = $('ansNote');
+var ansLock = $('ansLock');
+var inkSwitch = $('inkSwitch');
+var inkNote = $('inkNote');
+var genBtn = $('genBtn');
+var lockedStrip = $('lockedStrip');
+var unlockBanner = $('unlockBanner');
+var unlockLine = $('unlockLine');
+var founderFlag = $('founderFlag');
+var weekPacket = $('weekPacket');
+var weekTitle = $('weekTitle');
+var weekSub = $('weekSub');
+var weekNote = $('weekNote');
+var packetList = $('packetList');
+var printWeekBtn = $('printWeekBtn');
+var weekRegenBtn = $('weekRegenBtn');
+var pageRule = $('pageRule');
+var printPages = $('printPages');
+var checkoutBackdrop = $('checkoutBackdrop');
+var privacyBackdrop = $('privacyBackdrop');
+var termsBackdrop = $('termsBackdrop');
+var coFormView = $('coFormView');
+var coSuccessView = $('coSuccessView');
+var coForm = $('coForm');
+var coEmail = $('coEmail');
+var coError = $('coError');
+var coSubtitle = $('coSubtitle');
+var coSuccessEmail = $('coSuccessEmail');
+var coSuccessLine = $('coSuccessLine');
+var coCoupon = $('coCoupon');
+var coTitle = $('coTitle');
+var openWeekBtn = $('openWeekBtn');
+
+var state = { name:'Maya', level:'g1', op:'add', count:20, timer:'5', paper:'letter', ink:false, answerKey:false, founder:false, seed:'qsp-maya-01' };
+
+function currentOpts(){
+  return { name:state.name, level:state.level, op:state.op, count:state.count, timer:state.timer, paper:state.paper, ink:state.ink, answerKey:state.answerKey, seed:state.seed };
+}
+
+var sheetCacheKey = '', sheetCache = null, weekCacheKey = '', weekCache = null;
+function getSheet(){
+  var k = [state.level, state.op, state.count, state.timer, state.seed].join('|');
+  if (k !== sheetCacheKey){ sheetCache = generateSheet({ level:state.level, op:state.op, count:state.count, timer:state.timer, seed:state.seed }); sheetCacheKey = k; }
+  return sheetCache;
+}
+function getWeek(){
+  var k = [state.level, state.op, state.count, state.timer, state.seed].join('|');
+  if (k !== weekCacheKey){ weekCache = generateWeek({ level:state.level, op:state.op, count:state.count, timer:state.timer, seed:state.seed }); weekCacheKey = k; }
+  return weekCache;
+}
+
+/* ============================================================
+   Sizing
+   ============================================================ */
+function sizeFrame(frame, page, paper, availW){
+  var scale = Math.max(0.08, Math.min(1, availW / paper.w));
+  frame.style.width = (paper.w * scale) + 'px';
+  frame.style.height = (paper.h * scale) + 'px';
+  page.style.transform = 'scale(' + scale + ')';
+  return scale;
+}
+function fitPreview(){
+  var paper = PAPERS[state.paper];
+  var cs = window.getComputedStyle(previewStage);
+  var avail = previewStage.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0);
+  if (!(avail > 0)) return;
+  sizeFrame(previewFrame, previewPage, paper, avail);
+  if (!keyBlock.hidden) sizeFrame(keyFrame, keyPage, paper, avail);
+}
+function fitPacket(){
+  if (weekPacket.hidden) return;
+  var paper = PAPERS[state.paper];
+  var frames = packetList.querySelectorAll('.wk-frame');
+  for (var i = 0; i < frames.length; i++){
+    var fr = frames[i];
+    var w = fr.parentElement.clientWidth;
+    if (!(w > 0)) continue;
+    var scale = Math.max(0.08, Math.min(1, w / paper.w));
+    fr.style.width = (paper.w * scale) + 'px';
+    fr.style.height = (paper.h * scale) + 'px';
+    var pg = fr.querySelector('.wkpage');
+    if (pg) pg.style.transform = 'scale(' + scale + ')';
+  }
+}
+function fitLocked(){
+  if (lockedStrip.hidden) return;
+  var paper = PAPERS[state.paper];
+  var thumbs = lockedStrip.querySelectorAll('.lc-scale');
+  for (var i = 0; i < thumbs.length; i++){
+    var th = thumbs[i];
+    var host = th.parentElement;
+    var w = host.clientWidth, h = host.clientHeight;
+    if (!(w > 0) || !(h > 0)) continue;
+    var scale = Math.max(w / paper.w, h / paper.h);
+    th.style.transform = 'scale(' + scale + ')';
+    th.style.left = ((w - paper.w * scale) / 2) + 'px';
+  }
+}
+
+/* ============================================================
+   Locked thumbnails (free mode)
+   ============================================================ */
+function renderLocked(){
+  if (state.founder) return;
+  var paper = PAPERS[state.paper], st = currentOpts(), paperCls = state.ink ? ' ink' : '';
+  var keyEl = lockedStrip.querySelector('[data-thumb="key"]');
+  var weekEl = lockedStrip.querySelector('[data-thumb="week"]');
+  var trackerEl = lockedStrip.querySelector('[data-thumb="tracker"]');
+  if (keyEl) keyEl.innerHTML = '<div ' + pageAttrs(paper, state.ink, 'wk-key') + '>' + sheetInner(getSheet(), true, st) + '</div>';
+  if (weekEl){ var wk = getWeek(); weekEl.innerHTML = '<div ' + pageAttrs(paper, state.ink, '') + '>' + sheetInner(wk[1], false, Object.assign({}, st, { day:2 })) + '</div>'; }
+  if (trackerEl) trackerEl.innerHTML = '<div ' + pageAttrs(paper, state.ink, '') + '>' + trackerInner(st) + '</div>';
+  fitLocked();
+}
+
+/* ============================================================
+   Week packet (founder)
+   ============================================================ */
+function renderWeek(){
+  if (!state.founder){ weekPacket.hidden = true; return; }
+  weekPacket.hidden = false;
+  var paper = PAPERS[state.paper], st = currentOpts(), lv = LEVELS[st.level], op = OPS[st.op], tm = TIMERS[st.timer];
+  var nm = cleanName(st.name);
+  var title = nm ? poss(nm) + ' 5-Day ' + lv.label + ' ' + op.label + ' Week' : 'My 5-Day ' + lv.label + ' ' + op.label + ' Week';
+  weekTitle.textContent = title;
+  weekSub.textContent = op.label + ' · ' + lv.label + ' · ' + st.count + ' problems · ' + tm.long + ' · ' + paper.label +
+    ' — 5 unique sheets' + (st.answerKey ? ', 5 answer keys' : '') + ' and a printable score tracker.';
+  var sheets = getWeek();
+  var html = '';
+  function card(tag, cls, inner, extra){
+    return '<div class="packet-card"><div class="packet-tag' + (cls ? ' ' + cls : '') + '">' + tag + '</div><div class="packet-body">' +
+      '<div class="wk-frame"><div ' + pageAttrs(paper, st.ink, extra) + '>' + inner + '</div></div></div></div>';
+  }
+  sheets.forEach(function(sh){
+    html += card('Day ' + sh.day + ' · Worksheet', '', sheetInner(sh, false, Object.assign({}, st, { day: sh.day })), 'wk-sheet');
+    if (st.answerKey) html += card('Day ' + sh.day + ' · Answer Key', 'key', sheetInner(sh, true, Object.assign({}, st, { day: sh.day })), 'wk-key');
+  });
+  html += card('Score Tracker · 1 page', 'tracker', trackerInner(st), 'wk-tracker');
+  packetList.innerHTML = html;
+  var pages = 5 + (st.answerKey ? 5 : 0) + 1;
+  printWeekBtn.innerHTML = uiIcon('printer', 18) + ' Print 5-Day Packet (' + pages + ' pages)';
+  fitPacket();
+}
+
+/* ============================================================
+   Refresh
+   ============================================================ */
+function refresh(){
+  if (LEVEL_ORDER.indexOf(state.level) < 0) state.level = 'g1';
+  if (LEVELS[state.level].ops.indexOf(state.op) < 0) state.op = 'mix';
+  if (COUNTS.indexOf(Number(state.count)) < 0) state.count = 20;
+  if (!TIMERS[String(state.timer)]) state.timer = '5';
+  if (!PAPERS[state.paper]) state.paper = 'letter';
+
+  var paper = PAPERS[state.paper];
+  document.body.dataset.paper = state.paper;
+  pageRule.textContent = '@page { size: ' + paper.rule + '; margin: 0; }';
+
+  var st = currentOpts();
+  var sheet = getSheet();
+  var baseCls = (state.ink ? ' ink' : '') + (state.founder ? ' wk-found' : '');
+  previewPage.className = 'wkpage' + baseCls;
+  previewPage.innerHTML = sheetInner(sheet, false, st);
+  previewPage.style.width = paper.w + 'px';
+  previewPage.style.height = paper.h + 'px';
+
+  var showKey = state.founder && state.answerKey;
+  keyBlock.hidden = !showKey;
+  if (showKey){
+    keyPage.className = 'wkpage wk-key' + baseCls;
+    keyPage.innerHTML = sheetInner(sheet, true, st);
+    keyPage.style.width = paper.w + 'px';
+    keyPage.style.height = paper.h + 'px';
+  }
+
+  /* controls */
+  document.querySelectorAll('[data-level]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.level === state.level ? 'true' : 'false'); });
+  document.querySelectorAll('[data-op]').forEach(function(b){
+    b.setAttribute('aria-pressed', b.dataset.op === state.op ? 'true' : 'false');
+  });
+  document.querySelectorAll('[data-count]').forEach(function(b){ b.setAttribute('aria-pressed', Number(b.dataset.count) === Number(state.count) ? 'true' : 'false'); });
+  document.querySelectorAll('[data-timer]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.timer === String(state.timer) ? 'true' : 'false'); });
+  document.querySelectorAll('[data-paper]').forEach(function(b){
+    if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', b.dataset.paper === state.paper ? 'true' : 'false');
+  });
+
+  var allowed = LEVELS[state.level].ops;
+  document.querySelectorAll('.op-opt').forEach(function(b){
+    var ok = allowed.indexOf(b.dataset.op) >= 0;
+    b.disabled = !ok;
+    if (ok) b.removeAttribute('aria-disabled'); else b.setAttribute('aria-disabled', 'true');
+    b.title = ok ? '' : 'Starts in Grade 3 — pick Grade 3 or Grade 4';
+    var lock = b.querySelector('.op-lock');
+    if (lock) lock.hidden = ok;
+  });
+  levelDesc.textContent = LEVELS[state.level].desc;
+
+  /* answer key switch */
+  var akOn = state.founder && state.answerKey;
+  ansSwitch.setAttribute('aria-checked', akOn ? 'true' : 'false');
+  ansSwitch.classList.toggle('locked', !state.founder);
+  ansLock.hidden = state.founder;
+  ansNote.textContent = state.founder
+    ? (state.answerKey ? 'On — prints as Page 2' : 'Off — tap to add Page 2')
+    : 'Founder Pass';
+  inkSwitch.setAttribute('aria-checked', state.ink ? 'true' : 'false');
+  inkNote.textContent = state.ink ? 'Pure black & white · saves ink' : 'Colour accents on · prints crisp';
+
+  /* texts */
+  founderFlag.hidden = !state.founder;
+  lockedStrip.hidden = state.founder;
+  unlockBanner.hidden = state.founder;
+  var nm = cleanName(state.name);
+  previewLabel.innerHTML = uiIcon('bolt', 13) + ' ' + (state.founder ? (state.answerKey ? 'Founder preview · Page 1 + Answer Key' : 'Founder preview · Page 1') : 'Free preview · Page 1');
+  previewSummary.textContent = (nm || '—') + ' · ' + LEVELS[state.level].label + ' · ' + OPS[state.op].label + ' · ' +
+    state.count + ' problems · ' + TIMERS[String(state.timer)].short + ' · ' + paper.label + ' ' + paper.dim + (state.ink ? ' · B&W ink-saver' : '');
+  printBtn.innerHTML = uiIcon('printer', 16) + ' <span>' + (state.founder && state.answerKey ? 'Print Page 1 + Answer Key' : 'Test Print Page 1') + '</span>';
+  unlockLine.textContent = (nm ? poss(nm) : 'Your child’s') + ' drill is ready. The $0.99 Founder Pass (one-time, no subscription) unlocks auto answer keys on Page 2, 5-Day Week Packets (5 unique sheets + 5 answer keys), a printable score tracker and unlimited new sheets across every level and operation, forever.';
+
+  if (state.founder) renderWeek(); else renderLocked();
+
+  fitPreview();
+  if (state.founder) fitPacket();
+}
+
+/* ============================================================
+   Print
+   ============================================================ */
+function buildPrint(mode){
+  var st = currentOpts(), paper = PAPERS[state.paper];
+  var html = '';
+  function wrap(inner, extra){
+    return '<div ' + pageAttrs(paper, st.ink, extra) + '>' + inner + '</div>';
+  }
+  if (mode === 'week' && state.founder){
+    var sheets = getWeek();
+    sheets.forEach(function(sh){
+      html += wrap(sheetInner(sh, false, Object.assign({}, st, { day: sh.day })), 'wk-sheet');
+      if (st.answerKey) html += wrap(sheetInner(sh, true, Object.assign({}, st, { day: sh.day })), 'wk-key');
+    });
+    html += wrap(trackerInner(st), 'wk-tracker');
+  } else {
+    var sheet = getSheet();
+    html += wrap(sheetInner(sheet, false, st), 'wk-sheet');
+    if (state.founder && st.answerKey) html += wrap(sheetInner(sheet, true, st), 'wk-key');
+  }
+  printPages.innerHTML = html;
+  return html;
+}
+function printMode(mode){
+  buildPrint(mode);
+  document.body.classList.add(mode === 'week' ? 'print-week' : 'print-sample');
+  try { window.print(); } catch(e){}
+}
+window.addEventListener('afterprint', function(){
+  document.body.classList.remove('print-sample', 'print-week');
+});
+
+/* ============================================================
+   Local storage (leads + founder preview session)
+   ============================================================ */
+var memLeads = [];
+function getLeads(){
+  try {
+    var raw = localStorage.getItem(LS_KEY);
+    if (raw){ var arr = JSON.parse(raw); return Array.isArray(arr) ? arr : []; }
+  } catch(e){}
+  return memLeads.slice();
+}
+function saveLeads(arr){
+  memLeads = arr.slice();
+  try { localStorage.setItem(LS_KEY, JSON.stringify(arr)); } catch(e){}
+}
+function getLastEmail(){
+  try { return localStorage.getItem(LS_EMAIL) || ''; } catch(e){ return ''; }
+}
+function setLastEmail(v){
+  try { localStorage.setItem(LS_EMAIL, v); } catch(e){}
+}
+
+/* ============================================================
+   Modals
+   ============================================================ */
+function anyModalOpen(){ return !checkoutBackdrop.hidden || !privacyBackdrop.hidden || !termsBackdrop.hidden; }
+function syncScrollLock(){ document.documentElement.classList.toggle('modal-open', anyModalOpen()); }
+function openBackdrop(bd){ bd.hidden = false; syncScrollLock(); }
+function closeBackdrop(bd){ bd.hidden = true; syncScrollLock(); }
+function openPolicy(name){
+  var target = name === 'terms' ? termsBackdrop : privacyBackdrop;
+  var other = name === 'terms' ? privacyBackdrop : termsBackdrop;
+  if (!target) return;
+  if (other && !other.hidden) other.hidden = true;
+  openBackdrop(target);
+  var modal = target.querySelector('.modal');
+  try { modal.scrollTop = 0; } catch(e){}
+  try { modal.focus({ preventScroll:true }); } catch(e){}
+}
+checkoutBackdrop.addEventListener('mousedown', function(e){ if (e.target === checkoutBackdrop) closeBackdrop(checkoutBackdrop); });
+privacyBackdrop.addEventListener('mousedown', function(e){ if (e.target === privacyBackdrop) closeBackdrop(privacyBackdrop); });
+termsBackdrop.addEventListener('mousedown', function(e){ if (e.target === termsBackdrop) closeBackdrop(termsBackdrop); });
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape'){
+    if (!privacyBackdrop.hidden) closeBackdrop(privacyBackdrop);
+    else if (!termsBackdrop.hidden) closeBackdrop(termsBackdrop);
+    else if (!checkoutBackdrop.hidden) closeBackdrop(checkoutBackdrop);
+  }
+});
+
+/* ============================================================
+   Checkout / Founder unlock
+   ============================================================ */
+function openCheckout(){
+  if (CHECKOUT_CONFIG.creemUrl){
+    window.location.href = CHECKOUT_CONFIG.creemUrl;
+    return;
+  }
+  var st = currentOpts();
+  coSubtitle.textContent = LEVELS[st.level].label + ' · ' + OPS[st.op].label + ' · ' + st.count + ' problems · ' + TIMERS[String(st.timer)].long + ' · ' + PAPERS[st.paper].label + (st.ink ? ' · B&W' : '');
+  coFormView.hidden = false;
+  coSuccessView.hidden = true;
+  coError.hidden = true;
+  coEmail.value = getLastEmail();
+  openBackdrop(checkoutBackdrop);
+  try { $('checkoutModal').focus({ preventScroll:true }); } catch(e){}
+}
+
+function unlockFounder(reason){
+  state.founder = true;
+  state.answerKey = true;
+  try { sessionStorage.setItem(SS_FOUNDER, reason || '1'); } catch(e){}
+  weekNote.textContent = reason === 'url'
+    ? 'Founder preview mode (?founder=1) — unlocked for this session.'
+    : (reason === 'session' ? 'Founder preview — restored for this browser session.' : 'Founder preview — unlocked for this browser session (preview only, no payment taken).');
+  refresh();
+}
+
+document.addEventListener('click', function(e){
+  var opener = e.target.closest ? e.target.closest('.js-open-checkout') : null;
+  if (opener){
+    e.preventDefault();
+    openCheckout();
+    return;
+  }
+  var policyOpener = e.target.closest ? e.target.closest('.js-open-policy') : null;
+  if (policyOpener){
+    e.preventDefault();
+    openPolicy(policyOpener.dataset.policy);
+    return;
+  }
+  var closer = e.target.closest ? e.target.closest('[data-close-checkout]') : null;
+  if (closer){ closeBackdrop(checkoutBackdrop); return; }
+  var policyCloser = e.target.closest ? e.target.closest('[data-close-policy]') : null;
+  if (policyCloser){
+    if (!privacyBackdrop.hidden) closeBackdrop(privacyBackdrop);
+    if (!termsBackdrop.hidden) closeBackdrop(termsBackdrop);
+    return;
+  }
+});
+
+coForm.addEventListener('submit', function(e){
+  e.preventDefault();
+  var email = coEmail.value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
+    coError.hidden = false;
+    coEmail.focus();
+    return;
+  }
+  coError.hidden = true;
+  var st = currentOpts();
+  var lead = {
+    email: email,
+    plan: 'Founder Pass',
+    price: '$0.99',
+    child: cleanName(st.name),
+    level: LEVELS[st.level].label,
+    operation: OPS[st.op].label,
+    problems: st.count,
+    timer: TIMERS[String(st.timer)].long,
+    paper: PAPERS[st.paper].label,
+    coupon: COUPON,
+    ts: new Date().toISOString()
+  };
+  var leads = getLeads().filter(function(l){ return String(l.email || '').toLowerCase() !== email.toLowerCase(); });
+  leads.push(lead);
+  saveLeads(leads);
+  setLastEmail(email);
+
+  coSuccessEmail.textContent = email;
+  coSuccessLine.innerHTML = 'We saved your interest in the <strong>Founder Pass</strong> ($0.99, one-time). Nothing was charged today — the Founder pages are unlocked for this browser session as a preview.';
+  coCoupon.textContent = COUPON;
+  coFormView.hidden = true;
+  coSuccessView.hidden = false;
+  try { $('checkoutModal').scrollTop = 0; } catch(err){}
+  unlockFounder('reserved');
+});
+
+openWeekBtn.addEventListener('click', function(){
+  closeBackdrop(checkoutBackdrop);
+  try { weekPacket.scrollIntoView({ behavior:'smooth', block:'start' }); } catch(e){ try { weekPacket.scrollIntoView(); } catch(e2){} }
+});
+
+/* ============================================================
+   Builder events
+   ============================================================ */
+nameInput.addEventListener('input', function(){
+  state.name = cleanName(nameInput.value);
+  refresh();
+});
+document.querySelectorAll('[data-level]').forEach(function(b){
+  b.addEventListener('click', function(){ state.level = b.dataset.level; refresh(); });
+});
+document.querySelectorAll('[data-op]').forEach(function(b){
+  b.addEventListener('click', function(){
+    if (b.disabled) return;
+    state.op = b.dataset.op;
+    refresh();
+  });
+});
+document.querySelectorAll('[data-count]').forEach(function(b){
+  b.addEventListener('click', function(){ state.count = Number(b.dataset.count); refresh(); });
+});
+document.querySelectorAll('[data-timer]').forEach(function(b){
+  b.addEventListener('click', function(){ state.timer = b.dataset.timer; refresh(); });
+});
+document.querySelectorAll('[data-paper]').forEach(function(b){
+  if (b.tagName === 'BUTTON') b.addEventListener('click', function(){ state.paper = b.dataset.paper; refresh(); });
+});
+ansSwitch.addEventListener('click', function(){
+  if (!state.founder){ openCheckout(); return; }
+  state.answerKey = !state.answerKey;
+  refresh();
+});
+inkSwitch.addEventListener('click', function(){
+  state.ink = !state.ink;
+  refresh();
+});
+function newSeed(){ return 's' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7); }
+genBtn.addEventListener('click', function(){
+  state.seed = newSeed();
+  refresh();
+});
+weekRegenBtn.addEventListener('click', function(){
+  state.seed = newSeed();
+  refresh();
+});
+printBtn.addEventListener('click', function(){ printMode('sample'); });
+printWeekBtn.addEventListener('click', function(){ printMode('week'); });
+
+window.addEventListener('resize', function(){ fitPreview(); fitPacket(); fitLocked(); });
+if (window.ResizeObserver){
+  new ResizeObserver(function(){ fitPreview(); }).observe(previewStage);
+  new ResizeObserver(function(){ fitPacket(); fitLocked(); }).observe(packetList);
+} else {
+  window.addEventListener('resize', fitPreview);
+}
+window.addEventListener('beforeprint', function(){
+  if (!printPages.innerHTML) buildPrint(document.body.classList.contains('print-week') ? 'week' : 'sample');
+});
+
+/* ============================================================
+   Static icon hydration
+   ============================================================ */
+function hydrate(){
+  document.querySelectorAll('[data-ui]').forEach(function(el){
+    el.innerHTML = uiIcon(el.dataset.ui, Number(el.dataset.size || 18));
+  });
+  coCoupon.textContent = COUPON;
+}
+
+/* ============================================================
+   Init
+   ============================================================ */
+hydrate();
+refresh();
+if (document.fonts && document.fonts.ready){
+  document.fonts.ready.then(function(){ fitPreview(); fitPacket(); fitLocked(); });
+}
+window.addEventListener('load', function(){
+  fitPreview(); fitPacket(); fitLocked();
+  var fromUrl = false;
+  try { fromUrl = new URLSearchParams(window.location.search).get('founder') === '1'; } catch(e){}
+  if (fromUrl){
+    unlockFounder('url');
+    setTimeout(function(){ try { weekPacket.scrollIntoView({ block:'start' }); } catch(e){} }, 250);
+  } else {
+    var saved = null;
+    try { saved = sessionStorage.getItem(SS_FOUNDER); } catch(e){}
+    if (saved) unlockFounder('session');
+  }
+});
+
+/* Public API (for verification and power users) */
+window.QuizSpark = {
+  LEVELS: LEVELS,
+  OPS: OPS,
+  PAPERS: PAPERS,
+  TIMERS: TIMERS,
+  COUNTS: COUNTS,
+  generateSheet: generateSheet,
+  generateWeek: generateWeek,
+  fingerprint: fingerprint,
+  effectiveOp: effectiveOp,
+  getState: function(){ return Object.assign({}, state); }
+};
+})();
+
+</script>
+</body>
+</html>

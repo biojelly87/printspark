@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SightSpark — Custom Phonics &amp; Sight Word Flashcards, Bingo &amp; Tracing Packs</title>
+<meta name="description" content="SightSpark turns any word list into print-ready phonics &amp; sight word packs: cut-out flashcards, 4×4 bingo, solid light-gray tracing sheets and word search on US Letter or A4. Preview page 1 free — unlock all 4 packs with unlimited word sets for the $0.99 Founder Pass, one time, no subscription.">
+<link rel="canonical" href="https://printspark.site/sight/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SightSpark — Custom Phonics &amp; Sight Word Flashcards, Bingo &amp; Tracing Packs">
+<meta property="og:description" content="Custom phonics &amp; sight word flashcards, 4×4 bingo, light-gray tracing and word search — preview page 1 free, then $0.99 Founder Pass, one time.">
+<meta property="og:url" content="https://printspark.site/sight/">
+<meta name="theme-color" content="#FAF5EC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&family=DM+Sans:opsz,wght@9..40,400..700&family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   SightSpark — design tokens & base (PrintSpark family palette)
+   ============================================================ */
+:root{
+  --cream:#FAF5EC; --cream-2:#F4ECDF; --paper:#FFFDF8;
+  --navy:#1B2A45; --navy-2:#2C3D5C; --muted:#5E6B80;
+  --line:#E6DDCD; --line-2:#D8CCB8;
+  --coral:#F2684A; --coral-dark:#D24F33; --coral-soft:#FDE7E0;
+  --sage:#6F9A7E; --sage-soft:#E6F0E8;
+  --butter:#F5C45E; --butter-soft:#FCF1D8; --butter-line:#EDD699;
+  --white:#fff;
+  --shadow-sm:0 1px 2px rgba(27,42,69,.06),0 4px 14px rgba(27,42,69,.06);
+  --shadow-md:0 2px 4px rgba(27,42,69,.05),0 14px 34px rgba(27,42,69,.10);
+  --shadow-lg:0 30px 70px rgba(27,42,69,.20);
+  --font-display:'Fraunces',Georgia,'Times New Roman',serif;
+  --font-body:'DM Sans',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --font-read:'Andika','DM Sans',ui-sans-serif,system-ui,sans-serif;
+  --container:1160px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html.modal-open{overflow:hidden}
+body{
+  margin:0;color:var(--navy);font-family:var(--font-body);font-size:16px;line-height:1.6;
+  background-color:var(--cream);
+  background-image:radial-gradient(900px 480px at 90% -60px,#F7E7CC 0,transparent 62%),radial-gradient(720px 420px at -8% 26%,#E7F0E8 0,transparent 55%);
+  background-repeat:no-repeat;
+  -webkit-font-smoothing:antialiased;
+}
+[hidden]{display:none!important}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0;color:var(--navy)}
+p{margin:0}
+a{color:inherit}
+button{font-family:inherit}
+img,svg{display:block}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:6px}
+.skip-link{position:absolute;left:-999px;top:8px;background:#fff;padding:8px 14px;border-radius:10px;z-index:200}
+.skip-link:focus{left:12px}
+.container{max-width:var(--container);margin:0 auto;padding:0 24px}
+
+/* ============================================================
+   Buttons & small bits
+   ============================================================ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid transparent;border-radius:999px;
+  padding:13px 24px;font:600 15.5px/1.1 var(--font-body);cursor:pointer;text-decoration:none;white-space:nowrap;
+  transition:transform .15s ease,box-shadow .15s ease,background .15s ease,border-color .15s ease}
+.btn:active{transform:translateY(1px)}
+.btn svg{flex:none}
+.btn-coral{background:var(--coral);color:#fff;box-shadow:0 10px 24px rgba(242,104,74,.32)}
+.btn-coral:hover{background:var(--coral-dark);box-shadow:0 12px 28px rgba(210,79,51,.34)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:#13203a}
+.btn-ghost{background:#fff;color:var(--navy);border-color:var(--line-2)}
+.btn-ghost:hover{border-color:var(--navy);background:#fff}
+.btn-light{background:#fff;color:var(--navy)}
+.btn-light:hover{background:#F4ECDF}
+.btn-lg{padding:17px 30px;font-size:17px}
+.btn-sm{padding:9px 15px;font-size:13.5px}
+.sec-eyebrow{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--coral)}
+.sec-eyebrow.light{color:var(--butter)}
+.sec-head{text-align:center;max-width:720px;margin:0 auto 46px}
+.sec-head h2{font-size:clamp(30px,3.5vw,45px);margin:10px 0 14px}
+.sec-head p{color:var(--muted);font-size:17.5px}
+
+/* ============================================================
+   Nav
+   ============================================================ */
+.nav{position:sticky;top:0;z-index:60;background:rgba(250,245,236,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(230,221,205,.85)}
+.nav-in{max-width:var(--container);margin:0 auto;padding:13px 24px;display:flex;align-items:center;gap:24px}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--font-display);font-weight:700;font-size:23px;color:var(--navy);letter-spacing:-.02em}
+.logo-mark{width:36px;height:36px;border-radius:12px;background:var(--navy);color:var(--butter);display:grid;place-items:center;box-shadow:0 3px 0 rgba(27,42,69,.25)}
+.nav-links{display:flex;gap:26px;margin-left:10px}
+.nav-links a{color:var(--navy-2);text-decoration:none;font-weight:500;font-size:15px}
+.nav-links a:hover{color:var(--coral)}
+.nav-cta{margin-left:auto;display:flex;align-items:center;gap:14px}
+.nav-price{font-size:13.5px;color:var(--muted);font-weight:500}
+.nav-price strong{color:var(--navy)}
+
+/* founder banner */
+.founder-banner{background:var(--navy);color:#fff;border-bottom:1px solid #0f1a2e}
+.founder-banner-in{max-width:var(--container);margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13.5px}
+.fb-ic{width:26px;height:26px;border-radius:8px;background:var(--butter);color:var(--navy);display:grid;place-items:center;flex:none}
+.founder-banner-in p{flex:1;min-width:220px;color:#DCE4F0}
+.founder-banner-in strong{color:#fff}
+.fb-note{color:#A9B6C9}
+.fb-chip{font-size:11.5px;font-weight:700;color:var(--navy);background:var(--butter);border-radius:999px;padding:3px 10px;flex:none}
+
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero{max-width:var(--container);margin:0 auto;padding:64px 24px 76px;display:grid;grid-template-columns:1.04fr .96fr;gap:48px;align-items:center}
+.hero-chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 10px;font-size:13px;font-weight:600;color:var(--navy-2);box-shadow:var(--shadow-sm)}
+.hero-chip .dot{width:22px;height:22px;border-radius:50%;background:var(--coral-soft);color:var(--coral);display:grid;place-items:center}
+.hero h1{font-size:clamp(38px,4.5vw,60px);line-height:1.04;margin:22px 0 20px;letter-spacing:-.025em}
+.hero h1 em{font-style:italic;color:var(--coral)}
+.hero .lead{font-size:18.5px;color:var(--muted);max-width:560px;margin-bottom:28px}
+.hero .lead strong{color:var(--navy);font-weight:600}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;color:var(--navy-2)}
+.pill svg{color:var(--sage)}
+
+/* hero visual */
+.hero-visual{position:relative;min-height:560px;display:flex;align-items:center;justify-content:center}
+.hv-back{position:absolute;width:326px;aspect-ratio:816/1056;border-radius:20px;box-shadow:var(--shadow-md)}
+.hv-back-1{background:#F5CDBE;transform:rotate(6deg) translate(36px,6px)}
+.hv-back-2{background:#D5E7D9;transform:rotate(-7deg) translate(-36px,14px)}
+.hv-main{position:relative;width:326px;aspect-ratio:816/1056;background:#FFFCF5;border:1px solid #E7DCC8;border-radius:20px;box-shadow:var(--shadow-lg);transform:rotate(-2deg);
+  padding:18px 18px 14px;display:flex;flex-direction:column;gap:8px;overflow:hidden;color:var(--navy);z-index:2}
+.hv-top{display:flex;justify-content:space-between;align-items:center;font-size:9.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.hv-brand{display:inline-flex;align-items:center;gap:4px;font-family:var(--font-display);font-size:13.5px;letter-spacing:0;text-transform:none;color:var(--navy)}
+.hv-eyebrow{align-self:flex-start;font-size:8.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:#fff;border:1px solid #EFE3CE;color:var(--navy-2);padding:3px 8px;border-radius:999px}
+.hv-title{font-family:var(--font-display);font-weight:700;font-size:22px;line-height:1.05;color:var(--navy);margin:0;letter-spacing:-.02em}
+.hv-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);flex:1;min-height:0;border:1.5px dashed #A9B4C2;border-radius:10px;overflow:hidden;background:#fff}
+.hv-card{display:flex;align-items:center;justify-content:center;min-height:0;border-right:1.5px dashed #A9B4C2;border-bottom:1.5px dashed #A9B4C2;padding:4px}
+.hv-card:nth-child(2n){border-right:0}
+.hv-card:nth-child(n+5){border-bottom:0}
+.hv-card b{font-family:var(--font-read);font-weight:700;font-size:28px;line-height:1;color:var(--navy);letter-spacing:.01em}
+.hv-card b .vw{color:var(--coral)}
+.hv-strip{background:#fff;border:1.5px solid #EFE3CE;border-radius:11px;padding:7px 10px;display:flex;flex-direction:column;gap:2px;flex:none}
+.hv-strip-label{font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.hv-traceword{font-family:var(--font-read);font-weight:700;font-size:20px;letter-spacing:.03em;color:#bfc6cf;line-height:1.1}
+.hv-badge{position:absolute;display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;box-shadow:var(--shadow-md);padding:10px 14px;font-size:13px;font-weight:600;color:var(--navy);z-index:3;border:1px solid rgba(230,221,205,.7)}
+.hv-badge-1{top:34px;right:0;transform:rotate(3deg)}
+.hv-badge-1 svg{color:var(--coral)}
+.hv-badge-2{bottom:24px;left:0;transform:rotate(-3deg);padding:9px 16px}
+.hv-price{font-family:var(--font-display);font-size:26px;font-weight:700;color:var(--coral);line-height:1}
+.hv-price-sub{font-size:10.5px;line-height:1.25;color:var(--muted);font-weight:600}
+
+/* feature strip */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper)}
+.strip-in{max-width:var(--container);margin:0 auto;padding:17px 24px;display:flex;gap:14px 30px;flex-wrap:wrap;justify-content:space-between;font-size:13.5px;font-weight:500;color:var(--navy-2)}
+.strip-item{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.strip-item svg{color:var(--coral)}
+
+/* ============================================================
+   Sections
+   ============================================================ */
+.section{padding:88px 24px;scroll-margin-top:76px}
+.section-in{max-width:var(--container);margin:0 auto}
+
+/* ---------- Builder ---------- */
+.builder-card{background:var(--paper);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow-md);overflow:hidden;display:grid;grid-template-columns:406px minmax(0,1fr)}
+.builder-controls{padding:26px 26px 28px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:20px;background:linear-gradient(180deg,#FFFDF8,#FBF5EC)}
+.field{min-width:0}
+.f-label{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--navy-2);margin-bottom:8px}
+.f-label-sub{margin-top:12px;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.mini-tag{display:inline-block;padding:1px 7px;border-radius:999px;background:var(--sage-soft);color:#2F5A43;font-weight:700;font-size:10.5px;letter-spacing:.02em;text-transform:none}
+.text-input{width:100%;padding:13px 16px;border-radius:14px;border:1.5px solid var(--line-2);background:#fff;font:500 17px var(--font-body);color:var(--navy);transition:border-color .15s,box-shadow .15s}
+.text-input::placeholder{color:#98A2B3}
+.text-input:focus{outline:none;border-color:var(--coral);box-shadow:0 0 0 4px rgba(242,104,74,.15)}
+.text-area{width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line-2);background:#fff;font:500 14px/1.45 var(--font-body);color:var(--navy);resize:vertical;min-height:86px;max-height:150px;transition:border-color .15s,box-shadow .15s}
+.text-area::placeholder{color:#98A2B3}
+.text-area:focus{outline:none;border-color:var(--coral);box-shadow:0 0 0 4px rgba(242,104,74,.15)}
+.word-meta{display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;margin-top:6px;font-size:11.5px;color:var(--muted);line-height:1.4}
+#wordCount{font-weight:700;color:var(--navy-2)}
+.word-meta.warn #wordStatus{color:#C0392B;font-weight:600}
+.preset-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.preset-opt{display:block;padding:8px 10px;min-height:46px;border-radius:12px;border:1.5px solid var(--line-2);background:#fff;cursor:pointer;font-family:var(--font-body);color:var(--navy-2);text-align:left;line-height:1.15;transition:border-color .15s,background .15s}
+.preset-opt strong{display:block;font-size:12.5px;font-weight:700}
+.preset-opt small{display:block;font-size:11px;color:var(--muted);font-weight:500;margin-top:2px}
+.preset-opt[aria-pressed="true"]{border-color:var(--coral);background:#FFF7F3;color:var(--navy);box-shadow:0 0 0 3px rgba(242,104,74,.14)}
+.preset-grid .preset-opt:last-child:nth-child(odd){grid-column:1/-1}
+.seg{display:flex;gap:6px;background:#EFE8DC;padding:5px;border-radius:14px}
+.seg button{flex:1;padding:10px 4px;border-radius:10px;border:0;background:transparent;font:600 14px var(--font-body);color:var(--navy-2);cursor:pointer;line-height:1.25;min-height:44px;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--navy);box-shadow:var(--shadow-sm)}
+.seg-paper button{font-size:13.5px}
+.seg-paper button small{display:block;font-weight:500;font-size:11.5px;color:var(--muted);margin-top:2px}
+.pack-list{display:flex;flex-direction:column;gap:8px}
+.pack-opt{display:flex;align-items:center;gap:12px;padding:9px 12px;min-height:56px;border-radius:14px;border:1.5px solid var(--line-2);background:#fff;cursor:pointer;text-align:left;font-family:var(--font-body);color:var(--navy)}
+.pack-opt[aria-pressed="true"]{border-color:var(--coral);background:#FFF7F3;box-shadow:0 0 0 3px rgba(242,104,74,.14)}
+.pack-glyph{width:42px;height:42px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 12.5px var(--font-body);flex:none;letter-spacing:.02em}
+.pack-opt[aria-pressed="true"] .pack-glyph{background:var(--coral)}
+.pack-opt[data-locked="true"]{background:#FBF8F2}
+.pack-opt[data-locked="true"] .pack-glyph{background:#7A8699}
+.pack-opt[data-locked="true"][aria-pressed="true"]{border-color:var(--line-2);background:#FBF8F2;box-shadow:none}
+.pack-text{min-width:0}
+.pack-text strong{display:block;font-size:14.5px;font-weight:700;line-height:1.25}
+.pack-text small{display:block;font-size:12.5px;color:var(--muted);line-height:1.3}
+.pack-lock{display:inline-flex;align-items:center;gap:3px;font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8A5A12;background:var(--butter-soft);border:1px solid var(--butter-line);border-radius:999px;padding:1px 6px;margin-left:4px;vertical-align:2px}
+body.founder .pack-lock{display:none}
+.switch-grid{display:flex;flex-direction:column;gap:8px}
+.switch-row{display:flex;align-items:center;gap:10px;cursor:pointer;border:1.5px solid var(--line-2);border-radius:12px;padding:8px 12px;background:#fff;min-height:48px;position:relative}
+.switch-row input{position:absolute;opacity:0;pointer-events:none}
+.switch{width:38px;height:22px;border-radius:999px;background:#D8CCB8;position:relative;flex:none;transition:background .15s}
+.switch::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .15s}
+.switch-row input:checked + .switch{background:var(--sage)}
+.switch-row input:checked + .switch::after{transform:translateX(16px)}
+.switch-row input:focus-visible + .switch{outline:3px solid var(--coral);outline-offset:2px}
+.switch-text strong{display:block;font-size:13.5px;font-weight:700;line-height:1.2}
+.switch-text small{display:block;font-size:11.5px;color:var(--muted);line-height:1.25}
+
+.builder-preview{padding:22px 24px 20px;display:flex;flex-direction:column;gap:12px;min-width:0;background:radial-gradient(900px 380px at 92% -10%,#F3E9D8,transparent 62%)}
+.preview-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.preview-label{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#3F6B51;background:var(--sage-soft);padding:7px 12px;border-radius:999px}
+.preview-bar .spacer{flex:1}
+.preview-stage{display:flex;justify-content:center;padding:16px;background:#ECE3D4;border-radius:18px;overflow:hidden;min-height:320px}
+.preview-frame{position:relative;overflow:hidden;border-radius:5px;box-shadow:0 18px 40px rgba(27,42,69,.22),0 2px 6px rgba(27,42,69,.14);flex:none;background:#fff}
+#previewPage{position:absolute;left:0;top:0;transform-origin:top left}
+.preview-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);font-weight:500}
+.preview-foot .preview-tip{color:var(--sage);font-weight:600}
+
+/* locked packs */
+.locked-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:48px 0 18px}
+.locked-head h3{font-size:clamp(23px,2.4vw,30px);margin-top:6px}
+.locked-note{font-size:14px;color:var(--muted);max-width:520px}
+.locked-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.locked-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-align:left;cursor:pointer;padding:0;transition:transform .18s ease,box-shadow .18s ease;font-family:var(--font-body);color:var(--navy)}
+.locked-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.locked-card:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.lc-thumb{position:relative;display:block;aspect-ratio:816/1056;background:#fff;overflow:hidden;border-bottom:1px solid var(--line)}
+.lc-scale{position:absolute;left:0;top:0;transform-origin:top left;display:block;filter:blur(3px) saturate(.95);opacity:.72;pointer-events:none}
+body.founder .lc-scale{filter:none;opacity:1}
+.lc-lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;background:linear-gradient(180deg,rgba(250,245,236,.05),rgba(250,245,236,.62))}
+body.founder .lc-lock{display:none}
+.lock-ic{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow-sm);color:var(--coral)}
+.lock-txt{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--navy-2);background:rgba(255,253,248,.86);border-radius:999px;padding:2px 8px}
+.lc-info{display:block;padding:12px 14px 14px}
+.lc-num{display:block;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--coral)}
+.lc-info strong{display:block;font-family:var(--font-display);font-weight:600;font-size:17px;letter-spacing:-.01em;margin-top:2px;line-height:1.2}
+.lc-desc{display:block;font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.4}
+
+.unlock-banner{margin-top:22px;background:var(--navy);color:#fff;border-radius:24px;padding:26px 30px;display:flex;align-items:center;gap:24px;justify-content:space-between;flex-wrap:wrap;box-shadow:var(--shadow-md)}
+.unlock-banner > div:first-child{flex:1 1 480px;min-width:0}
+.unlock-banner h3{font-family:var(--font-display);font-weight:600;font-size:26px;color:#fff;margin:0 0 5px}
+.unlock-banner p{margin:0;color:#C6D1E2;font-size:14.5px;max-width:580px}
+.ub-actions{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
+.ub-alt{font-size:12.5px;color:#B7C3D6}
+.ub-alt strong{color:var(--butter)}
+
+/* ---------- Full pack (founder) ---------- */
+.fullpack-sec{background:var(--cream-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fullpack-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;margin:-16px 0 26px}
+.fullpack-note{font-size:12.5px;color:var(--muted)}
+.fullpack-list{display:flex;flex-direction:column;align-items:center;gap:26px}
+.fb-frame{position:relative;overflow:hidden;border-radius:6px;box-shadow:0 12px 30px rgba(27,42,69,.16),0 2px 6px rgba(27,42,69,.12);background:#fff;flex:none;width:min(100%,620px)}
+.fb-frame .wkpage{position:absolute;left:0;top:0;transform-origin:top left}
+.fb-num{position:absolute;right:0;top:0;z-index:5;background:var(--navy);color:#fff;font:700 10.5px var(--font-body);letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:0 0 0 8px;opacity:.88;pointer-events:none}
+
+/* ---------- Why ---------- */
+.why{background:var(--cream-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.why-card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:26px 24px 24px;display:flex;flex-direction:column}
+.why-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--coral-soft);color:var(--coral)}
+.why-card:nth-child(2) .why-ic{background:var(--sage-soft);color:#3F6B51}
+.why-card:nth-child(3) .why-ic{background:var(--butter-soft);color:#A27212}
+.why-card h3{font-size:23px;margin:14px 0 16px}
+.vs{display:flex;gap:10px;border-radius:13px;padding:12px 14px;font-size:14px;line-height:1.5}
+.vs + .vs{margin-top:8px}
+.vs p{margin:0}
+.vs-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border-radius:999px;height:fit-content;margin-top:2px;flex:none}
+.vs-bad{background:#F4EEE5;color:var(--muted)}
+.vs-bad .vs-tag{background:#E7DFD2;color:#7A6F5F}
+.vs-good{background:var(--sage-soft);color:var(--navy);font-weight:500}
+.vs-good .vs-tag{background:var(--sage);color:#fff}
+.why-foot{margin-top:22px;text-align:center;font-size:12.5px;color:var(--muted)}
+
+/* ---------- Steps ---------- */
+.steps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.step{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:28px 26px}
+.step-num{width:46px;height:46px;border-radius:14px;background:var(--coral);color:#fff;font-family:var(--font-display);font-weight:700;font-size:22px;display:grid;place-items:center;box-shadow:0 4px 0 rgba(210,79,51,.35)}
+.step:nth-child(2) .step-num{background:var(--sage);box-shadow:0 4px 0 #4f7a61}
+.step:nth-child(3) .step-num{background:var(--navy);box-shadow:0 4px 0 #0f1a2e}
+.step h3{font-size:22px;margin:16px 0 8px}
+.step p{color:var(--muted);font-size:15px}
+
+/* ---------- FAQ ---------- */
+.faq-list{max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+details.faq{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:0 20px}
+details.faq summary{list-style:none;cursor:pointer;padding:18px 0;font-weight:600;font-size:16.5px;display:flex;justify-content:space-between;gap:16px;align-items:center;color:var(--navy)}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:'+';font-size:24px;color:var(--coral);font-weight:400;line-height:1;flex:none}
+details.faq[open] summary::after{content:'–'}
+details.faq[open]{border-color:var(--line-2);box-shadow:var(--shadow-sm)}
+details.faq .faq-a{padding:0 0 18px;color:var(--muted);font-size:15px;line-height:1.65}
+
+/* ---------- CTA band ---------- */
+.cta-band{background:var(--navy);color:#fff;padding:80px 24px;text-align:center;position:relative;overflow:hidden}
+.cta-band::before{content:'';position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(242,104,74,.30) 0,transparent 68%);top:-220px;right:-140px}
+.cta-band::after{content:'';position:absolute;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(245,196,94,.20) 0,transparent 68%);bottom:-240px;left:-120px}
+.cta-in{position:relative;z-index:1;max-width:720px;margin:0 auto}
+.cta-band h2{color:#fff;font-size:clamp(30px,3.8vw,46px);margin:12px 0 14px}
+.cta-band p{color:#C6D1E2;font-size:17.5px;max-width:580px;margin:0 auto 28px}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* ---------- Footer ---------- */
+footer{background:#131D30;color:#93A0B5;padding:38px 24px 30px;font-size:13.5px}
+.foot-in{max-width:var(--container);margin:0 auto;display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;align-items:flex-start}
+.logo-light{color:#fff;font-size:21px}
+.logo-light .logo-mark{background:var(--butter);color:var(--navy);box-shadow:none;width:32px;height:32px}
+.foot-brand p{margin-top:10px;max-width:290px;color:#8A98AE}
+.foot-links{display:flex;gap:22px;flex-wrap:wrap}
+.foot-links a{color:#C9D3E3;text-decoration:none}
+.foot-links a:hover{color:#fff}
+.foot-links-wrap{display:flex;flex-direction:column;gap:12px}
+.foot-legal{display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center;font-size:13px}
+.foot-legal a,.foot-link-btn{color:#C9D3E3;text-decoration:none;background:none;border:0;padding:0;font:inherit;cursor:pointer}
+.foot-legal a:hover,.foot-link-btn:hover{color:#fff;text-decoration:underline;text-underline-offset:2px}
+.foot-more{color:var(--butter)!important;font-weight:600}
+.foot-meta p{max-width:340px;color:#7F8DA4;font-size:12.5px;line-height:1.55}
+.foot-meta p + p{margin-top:8px}
+.foot-meta a{color:#C9D3E3}
+
+/* ============================================================
+   Worksheet page (logical page = 816×1056 Letter / 794×1123 A4)
+   ============================================================ */
+.wkpage{
+  --w-bg:#FFFCF5; --w-primary:#1B2A45; --w-accent:#E4563A; --w-soft:#EFE3CE; --w-ink:#1B2A45;
+  --w-card:#FFFFFF; --w-line:#EADFCB; --w-cut:#A9B4C2; --w-trace:#bfc6cf; --w-guide:#dfe4ea; --w-write:#cfd5dc;
+  --w-muted:#78839480; --w-muted:#7C8798; --w-chip:#F8EFDE;
+  position:relative;display:flex;flex-direction:column;background:var(--w-bg);color:var(--w-ink);
+  padding:28px 40px 18px;overflow:hidden;font-family:var(--font-body);
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  box-sizing:border-box;text-align:left;
+}
+.wkpage::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 96% -2%,#F8E9CF 0,transparent 34%),radial-gradient(circle at -4% 104%,#E7F0E8 0,transparent 30%);opacity:.85}
+.wkpage > *{position:relative}
+.wkpage.bw{--w-bg:#fff;--w-primary:#111;--w-accent:#111;--w-soft:#c9c9c9;--w-ink:#111;--w-card:#fff;--w-line:#dcdcdc;--w-cut:#8a8a8a;--w-muted:#555;--w-chip:#fff;background:#fff}
+.wkpage.bw::before{display:none}
+.wkpage.bw .wk-vw{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.wkpage.bw .bg-brand{background:#111;color:#fff}
+.wkpage.bw .ws-found{background:#dfdfdf}
+.wkpage.bw .bg-cell,.wkpage.bw .fc-cell{background:#fff}
+
+.wk-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex:none}
+.wk-logo{display:inline-flex;align-items:center;gap:6px;color:var(--w-primary);font-family:var(--font-display);font-size:18px;font-weight:700;letter-spacing:-.01em}
+.wk-top-meta{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--w-ink);opacity:.6}
+.wk-head{flex:none;margin-top:8px}
+.wk-eyebrow{display:inline-flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--w-primary);background:var(--w-chip);border:1.5px solid var(--w-soft);border-radius:999px;padding:4px 11px}
+.wk-title{font-family:var(--font-display);font-weight:700;font-size:33px;line-height:1.06;letter-spacing:-.02em;color:var(--w-primary);margin:7px 0 0;overflow-wrap:anywhere}
+.wk-instr{margin-top:5px;font-size:12.5px;font-weight:600;color:var(--w-muted);line-height:1.35}
+.wk-body{flex:1;min-height:0;display:flex;flex-direction:column;margin-top:10px}
+.wk-foot{flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--w-ink);opacity:.55}
+.wk-vw{color:var(--w-accent)}
+
+/* ---------- Pack 1: Flashcards ---------- */
+.fc-grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);border:2px dashed var(--w-cut);border-radius:16px;overflow:hidden;background:var(--w-card)}
+.fc-cell{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:8px 10px;border-right:1.5px dashed var(--w-cut);border-bottom:1.5px dashed var(--w-cut);min-height:0;min-width:0;overflow:hidden}
+.fc-cell:nth-child(2n){border-right:0}
+.fc-cell:nth-child(n+7){border-bottom:0}
+.fc-word{font-family:var(--font-read);font-weight:700;line-height:1;color:var(--w-ink);white-space:nowrap;max-width:100%}
+.fc-sub{font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--w-muted);opacity:.85}
+.fc-blank .fc-blank-line{display:block;width:72%;height:0;border-bottom:2.5px solid var(--w-write);margin-top:26px}
+
+/* ---------- Pack 2: Bingo ---------- */
+.bg-card{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--w-card);border:2.5px solid var(--w-primary);border-radius:18px;padding:10px 12px 12px;box-shadow:0 5px 0 var(--w-soft)}
+.bg-card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:2px 2px 8px;flex:none}
+.bg-brand{display:inline-flex;align-items:center;gap:6px;background:var(--w-accent);color:#fff;font-family:var(--font-display);font-weight:700;font-size:18px;letter-spacing:.02em;padding:4px 12px;border-radius:999px;line-height:1.2}
+.bg-cardno{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--w-muted)}
+.bg-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:8px}
+.bg-cell{display:grid;place-items:center;background:var(--w-chip);border:2px solid var(--w-soft);border-radius:12px;min-height:0;min-width:0;padding:2px 4px;text-align:center;overflow:hidden}
+.bg-cell > span{font-family:var(--font-read);font-weight:700;color:var(--w-ink);line-height:1.05;white-space:nowrap}
+.bg-caller{flex:none;margin-top:10px;border:2px solid var(--w-soft);border-radius:14px;padding:8px 12px 9px;background:var(--w-card)}
+.bg-caller-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:4px}
+.bg-caller-title{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--w-primary)}
+.bg-caller-head span:last-child{font-size:10px;font-weight:600;color:var(--w-muted)}
+.bg-caller-list{display:grid;grid-template-columns:repeat(4,1fr);gap:2px 12px}
+.bg-cw{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-read);font-weight:700;font-size:14.5px;color:var(--w-ink);line-height:1.4;white-space:nowrap;min-width:0}
+.bg-cw i{width:12px;height:12px;border:1.5px solid var(--w-cut);border-radius:3px;flex:none;display:inline-block;background:#fff}
+
+/* ---------- Pack 3: Tracing & Read ---------- */
+.tr-body{gap:0}
+.tr-rows{flex:1;min-height:0;display:flex;flex-direction:column}
+.tr-row{flex:1;min-height:0;display:flex;align-items:center;gap:8px;border-bottom:1.5px solid var(--w-soft);padding:2px 0}
+.tr-row:last-child{border-bottom:0}
+.tr-main{width:150px;flex:none}
+.tr-word{font-family:var(--font-read);font-weight:700;font-size:29px;line-height:1.05;color:var(--w-ink);white-space:nowrap}
+.tr-word.wrap{white-space:normal;overflow-wrap:anywhere}
+.tr-checks{display:flex;gap:7px;margin-top:5px;flex-wrap:wrap}
+.tr-check{display:inline-flex;align-items:center;gap:3px;font-size:8.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--w-muted)}
+.tr-check i{width:12px;height:12px;border:1.5px solid var(--w-cut);border-radius:3px;display:inline-block;background:#fff;flex:none}
+.tr-svg{width:440px;flex:none;height:auto;display:block}
+.tr-write{flex:1;min-width:56px;align-self:center;height:60px;border-bottom:2.5px solid var(--w-write);margin-left:2px}
+.tr-sentence{flex:none;display:flex;align-items:flex-end;gap:10px;border:2px solid var(--w-soft);border-radius:12px;padding:7px 12px 8px;margin-top:8px;background:var(--w-card)}
+.tr-sentence span:first-child{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--w-primary);white-space:nowrap;padding-bottom:7px}
+.tr-sentence-line{flex:1;height:30px;border-bottom:2px solid var(--w-write)}
+/* Trace text = soft SOLID light-gray letters (#bfc6cf). No dashed fonts, no dasharray. */
+.wk-trace-text{fill:#bfc6cf;stroke:none;font-family:'Andika','DM Sans',sans-serif;font-weight:700}
+.tr-guide{stroke:var(--w-guide);stroke-width:2}
+
+/* ---------- Pack 4: Word Search ---------- */
+.ws-body{justify-content:center;align-items:center;gap:10px}
+.ws-grid{flex:none;display:grid;grid-template-columns:repeat(var(--ws-n,15),1fr);grid-template-rows:repeat(var(--ws-n,15),1fr);width:min(100%,calc(var(--ws-n,15) * 44px));aspect-ratio:1;border:2px solid var(--w-soft);border-radius:12px;overflow:hidden;background:var(--w-card);font-size:22px}
+.ws-cell{display:grid;place-items:center;font-family:var(--font-read);font-weight:700;color:var(--w-ink);border-right:1px solid var(--w-line);border-bottom:1px solid var(--w-line);line-height:1;min-width:0;min-height:0;font-size:inherit}
+.ws-found{background:#F6E7CC;color:var(--w-primary)}
+.ws-bank{flex:none;width:100%;border-top:1.5px solid var(--w-soft);padding-top:6px}
+.ws-bank-label{display:block;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--w-primary);margin-bottom:4px}
+.ws-bank-list{display:grid;grid-template-columns:repeat(4,1fr);gap:2px 12px}
+.ws-bw{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-read);font-weight:700;font-size:16.5px;color:var(--w-ink);line-height:1.35;white-space:nowrap;min-width:0}
+.ws-bw i{width:12px;height:12px;border:1.5px solid var(--w-cut);border-radius:3px;flex:none;display:inline-block;background:#fff;position:relative}
+.ws-bw.found i{background:var(--w-primary);border-color:var(--w-primary)}
+.ws-bw.found i::after{content:'';position:absolute;left:2.5px;top:0.5px;width:4px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg)}
+
+/* ============================================================
+   Modals
+   ============================================================ */
+.modal-backdrop{position:fixed;inset:0;z-index:120;background:rgba(15,24,42,.46);-webkit-backdrop-filter:blur(2.5px);backdrop-filter:blur(2.5px);display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.modal{background:var(--paper);border-radius:26px;width:min(590px,100%);max-height:calc(100vh - 40px);overflow-y:auto;box-shadow:var(--shadow-lg);padding:30px 30px 26px;position:relative;animation:modal-pop .22s ease;margin:auto}
+.modal:focus,.modal:focus-visible{outline:none}
+@keyframes modal-pop{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+.modal-close{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;border:0;background:#F0E9DD;cursor:pointer;display:grid;place-items:center;color:var(--navy);z-index:2}
+.modal-close:hover{background:#E6DDCD}
+.modal-eyebrow{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--coral);padding-right:44px}
+.modal h2{font-size:28px;margin:6px 0 6px;padding-right:40px;line-height:1.12}
+.modal-sub{color:var(--muted);font-size:14.5px;margin-bottom:16px}
+.modal-sub strong{color:var(--navy)}
+.demo-note{display:flex;gap:10px;background:var(--butter-soft);border:1px solid var(--butter-line);color:#614610;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.5;margin-bottom:18px}
+.demo-note svg{flex:none;margin-top:2px;color:#A27212}
+.demo-note strong{color:#4A350A}
+.plan-options{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+.plan-opt{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line-2);border-radius:16px;padding:15px 16px 14px;cursor:pointer;position:relative;background:#fff;transition:border-color .15s,box-shadow .15s,background .15s}
+.plan-opt input{position:absolute;opacity:0;pointer-events:none}
+.plan-opt.selected{border-color:var(--coral);background:#FFF9F6;box-shadow:0 0 0 4px rgba(242,104,74,.10)}
+.plan-radio{width:22px;height:22px;border-radius:50%;border:2px solid var(--line-2);flex:none;margin-top:2px;display:grid;place-items:center;background:#fff}
+.plan-opt.selected .plan-radio{border-color:var(--coral)}
+.plan-opt.selected .plan-radio::after{content:'';width:11px;height:11px;border-radius:50%;background:var(--coral)}
+.plan-body{display:block;flex:1;min-width:0}
+.plan-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.plan-name{font-weight:700;font-size:16.5px}
+.plan-price{font-family:var(--font-display);font-weight:700;font-size:25px;line-height:1;text-align:right;flex:none}
+.plan-price small{display:block;font-family:var(--font-body);font-weight:500;font-size:11px;color:var(--muted);margin-top:3px}
+.plan-sub{display:block;font-size:13.5px;color:var(--muted);margin-top:4px;line-height:1.4}
+.plan-perk{display:inline-block;font-size:11.5px;font-weight:600;color:#3F6B51;background:var(--sage-soft);border-radius:999px;padding:2px 9px;margin-top:6px}
+.plan-flag{display:inline-block;font-family:var(--font-body);font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8A5A12;background:var(--butter-soft);border:1px solid var(--butter-line);border-radius:999px;padding:2px 7px;margin-left:6px;vertical-align:3px;white-space:nowrap}
+.founder-fine{margin:-6px 0 16px;font-size:12.5px;line-height:1.55;color:var(--navy-2);background:var(--sage-soft);border:1px solid #CBDFCF;border-radius:12px;padding:10px 12px}
+.founder-fine strong{color:#2F5A43}
+.form-err{color:#C0392B;font-size:13px;font-weight:600;margin:6px 0 0}
+.co-submit{width:100%;margin-top:14px;white-space:normal;line-height:1.25}
+.co-fine{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5;text-align:center}
+.modal-policy{width:min(720px,100%)}
+.policy-updated{display:inline-block;font-size:12px;font-weight:600;color:var(--muted);background:#F0E9DD;border-radius:999px;padding:3px 10px;margin-top:2px}
+.policy-body{margin-top:14px;font-size:14px;line-height:1.65;color:var(--navy-2)}
+.policy-body h3{font-family:var(--font-body);font-size:14.5px;font-weight:700;letter-spacing:0;color:var(--navy);margin:18px 0 4px}
+.policy-body h3:first-child{margin-top:0}
+.policy-body p{margin:0 0 8px;color:var(--muted)}
+.policy-body ul{margin:4px 0 8px;padding-left:18px;color:var(--muted)}
+.policy-body li{margin-bottom:5px}
+.policy-body a,.text-link{color:var(--coral-dark);font-weight:600}
+.text-link{background:none;border:0;padding:0;font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.policy-body a{text-decoration:underline;text-underline-offset:2px}
+.policy-close-row{display:flex;justify-content:flex-end;margin-top:18px}
+#coSuccessView{text-align:left}
+.success-ic{width:56px;height:56px;border-radius:50%;background:var(--sage-soft);color:#3F6B51;display:grid;place-items:center;margin-bottom:12px}
+.success-email{font-weight:700;font-size:16px;color:var(--navy);margin:0 0 6px;word-break:break-all}
+.success-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 6px}
+.success-card{border:1.5px solid var(--line);border-radius:16px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.success-card strong{color:var(--navy);font-size:14.5px}
+.sc-ic{width:34px;height:34px;border-radius:10px;background:var(--coral-soft);color:var(--coral);display:grid;place-items:center;margin-bottom:4px}
+.success-card:nth-child(2) .sc-ic{background:var(--butter-soft);color:#A27212}
+
+/* ============================================================
+   Print area
+   ============================================================ */
+#printArea{display:none}
+#printFull{display:none}
+@media print{
+  html,body{margin:0!important;padding:0!important;height:auto!important;overflow:visible!important;background:#fff!important;background-image:none!important}
+  body > *:not(#printArea){display:none!important}
+  #printArea{display:block!important}
+  #printPage, #printFull .wkpage{box-shadow:none!important;margin:0!important;border-radius:0!important;transform:none!important;break-after:page;page-break-after:always;overflow:hidden!important}
+  #printFull .wkpage:last-child{break-after:auto;page-break-after:auto}
+  body[data-paper="letter"] #printPage, body[data-paper="letter"] #printFull .wkpage{width:8.5in!important;height:11in!important}
+  body[data-paper="a4"] #printPage, body[data-paper="a4"] #printFull .wkpage{width:210mm!important;height:297mm!important}
+  body.print-full #printPage{display:none!important}
+  body.print-full #printFull{display:block!important}
+  .wkpage{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width:1060px){
+  .nav-links{display:none}
+  .hero{grid-template-columns:1fr;gap:44px;padding-top:42px}
+  .hero-visual{width:100%;max-width:520px;margin:0 auto}
+  .builder-card{grid-template-columns:1fr}
+  .builder-controls{border-right:0;border-bottom:1px solid var(--line)}
+  .preset-grid{grid-template-columns:repeat(2,1fr)}
+  .pack-list{display:grid;grid-template-columns:1fr 1fr}
+  .switch-grid{flex-direction:row}
+  .switch-grid .switch-row{flex:1}
+  .why-grid,.steps-grid{grid-template-columns:1fr}
+  .locked-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .nav-in{padding:11px 16px;gap:12px}
+  .nav-price{display:none}
+  .nav-cta .btn{padding:10px 16px;font-size:13.5px}
+  .founder-banner-in{padding:10px 16px}
+  .section{padding:64px 16px}
+  .section-in{padding:0}
+  .hero{padding:34px 16px 52px;gap:38px}
+  .hero h1{font-size:clamp(33px,9vw,46px)}
+  .hero .lead{font-size:17px}
+  .hero-visual{min-height:476px}
+  .hv-main,.hv-back{width:268px}
+  .hv-main{padding:15px}
+  .hv-title{font-size:19px}
+  .hv-card b{font-size:24px}
+  .hv-badge-1{top:6px;right:0;font-size:12px;padding:8px 11px}
+  .hv-badge-2{bottom:4px;left:0}
+  .strip-in{padding:14px 16px;justify-content:flex-start;gap:10px 20px;font-size:12.5px}
+  .sec-head{margin-bottom:32px}
+  .sec-head p{font-size:16px}
+  .builder-card{border-radius:22px}
+  .builder-controls{padding:18px 16px 20px;gap:18px}
+  .preset-grid{grid-template-columns:1fr 1fr}
+  .pack-list{grid-template-columns:1fr}
+  .switch-grid{flex-direction:column}
+  .builder-preview{padding:14px 12px 16px}
+  .preview-stage{padding:10px;border-radius:14px}
+  .locked-head{margin-top:36px}
+  .locked-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .unlock-banner{padding:20px;border-radius:20px}
+  .unlock-banner h3{font-size:22px}
+  .ub-actions{align-items:stretch;width:100%}
+  .ub-actions .btn{width:100%;font-size:15.5px;padding:15px 16px;white-space:normal}
+  .vs{flex-direction:column;gap:6px}
+  .modal{padding:24px 18px 20px;border-radius:22px;max-height:calc(100vh - 24px)}
+  .modal-backdrop{padding:12px}
+  .modal h2{font-size:24px}
+  .success-grid{grid-template-columns:1fr}
+  .foot-in{flex-direction:column;gap:20px}
+  .cta-band{padding:60px 16px}
+  .fullpack-bar{margin:-10px 0 20px}
+}
+@media (max-width:420px){
+  .hero-visual{min-height:440px}
+  .hv-main,.hv-back{width:248px}
+  .hv-back-1{transform:rotate(6deg) translate(18px,6px)}
+  .hv-back-2{transform:rotate(-7deg) translate(-18px,14px)}
+  .hv-badge-1{font-size:11.5px;padding:7px 10px}
+  .hv-badge-2{padding:8px 12px}
+  .hv-price{font-size:23px}
+  .preset-grid{grid-template-columns:1fr}
+  .preset-grid .preset-opt:last-child:nth-child(odd){grid-column:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+<style id="pageRule">@page { size: 8.5in 11in; margin: 0; }</style>
+</head>
+<body id="top" data-paper="letter" data-bw="0">
+<a class="skip-link" href="#builder">Skip to the word pack builder</a>
+
+<!-- ============================ NAV ============================ -->
+<header class="nav">
+  <div class="nav-in">
+    <a class="logo" href="#top" aria-label="SightSpark home">
+      <span class="logo-mark"><span data-ui="spark" data-size="20"></span></span>
+      SightSpark
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#builder">Builder</a>
+      <a href="#why">Why SightSpark</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <span class="nav-price"><strong>$0.99</strong> Founder Pass · one-time</span>
+      <a class="btn btn-coral" href="#builder">Try free preview</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============================ FOUNDER BANNER ============================ -->
+<div class="founder-banner" id="founderBanner" role="status" hidden>
+  <div class="founder-banner-in">
+    <span class="fb-ic"><span data-ui="spark" data-size="15"></span></span>
+    <p><strong>Founder Pass active</strong> — all 4 printable packs, every page &amp; unlimited printing are unlocked for this session. <span class="fb-note">All 4 pack modes are open in the builder below.</span></p>
+    <span class="fb-chip">$0.99 · one-time</span>
+  </div>
+</div>
+
+<main>
+  <!-- ============================ HERO ============================ -->
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="hero-chip"><span class="dot"><span data-ui="spark" data-size="13"></span></span> Custom phonics &amp; sight word packs · Pre-K to Grade 2</span>
+      <h1>Custom phonics &amp; sight word flashcards — <em>print-ready in 60 seconds.</em></h1>
+      <p class="lead">Type a name, pick a real Dolch or phonics word list, and watch a cut-out flashcard page appear. <strong>Preview page 1 free</strong> — then unlock <strong>all 4 printable packs (flashcards, 4×4 bingo, light-gray tracing &amp; word search) plus unlimited word sets</strong> for <strong>$0.99, once.</strong></p>
+      <div class="hero-ctas">
+        <a class="btn btn-coral btn-lg" href="#builder">Build my free preview</a>
+        <a class="btn btn-ghost btn-lg" href="#how">See how it works</a>
+      </div>
+      <div class="hero-pills">
+        <span class="pill"><span data-ui="check" data-size="14"></span> $0.99 Founder Pass · one-time</span>
+        <span class="pill"><span data-ui="check" data-size="14"></span> No subscription</span>
+        <span class="pill"><span data-ui="check" data-size="14"></span> US Letter &amp; A4</span>
+        <span class="pill"><span data-ui="check" data-size="14"></span> 5 real word-list presets + custom</span>
+        <span class="pill"><span data-ui="check" data-size="14"></span> All 4 packs unlocked</span>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hv-back hv-back-2"></div>
+      <div class="hv-back hv-back-1"></div>
+      <div class="hv-main">
+        <div class="hv-top"><span class="hv-brand"><span data-ui="spark" data-size="13"></span> SightSpark</span><span>Page 1 of 3</span></div>
+        <span class="hv-eyebrow">Flashcards · Short Vowel CVC · 24 words</span>
+        <h3 class="hv-title">Maya’s Word Flashcards</h3>
+        <div class="hv-grid">
+          <span class="hv-card"><b>c<span class="vw">a</span>t</b></span>
+          <span class="hv-card"><b>b<span class="vw">e</span>d</b></span>
+          <span class="hv-card"><b>p<span class="vw">i</span>g</b></span>
+          <span class="hv-card"><b>d<span class="vw">o</span>g</b></span>
+          <span class="hv-card"><b>s<span class="vw">u</span>n</b></span>
+          <span class="hv-card"><b>sh<span class="vw">i</span>p</b></span>
+        </div>
+        <div class="hv-strip">
+          <span class="hv-strip-label">Trace in solid light gray — no dashed fonts</span>
+          <span class="hv-traceword">cat &nbsp;&nbsp; cat &nbsp;&nbsp; cat</span>
+        </div>
+      </div>
+      <div class="hv-badge hv-badge-1"><span data-ui="layers" data-size="17"></span> 4 printable packs</div>
+      <div class="hv-badge hv-badge-2">
+        <span class="hv-price">$0.99</span>
+        <span class="hv-price-sub">Founder Pass<br>one-time</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ STRIP ============================ -->
+  <div class="strip">
+    <div class="strip-in">
+      <span class="strip-item"><span data-ui="book" data-size="16"></span> 5 real word-list presets</span>
+      <span class="strip-item"><span data-ui="layout" data-size="16"></span> 4 printable pack types</span>
+      <span class="strip-item"><span data-ui="pencil" data-size="16"></span> Solid light-gray tracing · no dashed fonts</span>
+      <span class="strip-item"><span data-ui="printer" data-size="16"></span> US Letter &amp; A4 · B&amp;W ink-saver</span>
+      <span class="strip-item"><span data-ui="infinity" data-size="16"></span> Unlimited custom word sets (4–24 words)</span>
+    </div>
+  </div>
+
+  <!-- ============================ BUILDER ============================ -->
+  <section class="section" id="builder">
+    <div class="section-in">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Free live preview</span>
+        <h2>Build your child’s word pack</h2>
+        <p>Pick a real word list, type a name or class label, and choose a pack — page 1 redraws instantly, exactly as it will print.</p>
+      </div>
+
+      <div class="builder-card">
+        <div class="builder-controls" role="form" aria-label="Word pack builder">
+          <div class="field">
+            <label class="f-label" for="childName">Child’s name or class label</label>
+            <input class="text-input" id="childName" type="text" value="Maya" maxlength="18" placeholder="e.g. Maya or Room 2" autocomplete="off" spellcheck="false">
+          </div>
+
+          <div class="field">
+            <span class="f-label" id="listLabel">Word list</span>
+            <div class="preset-grid" role="group" aria-labelledby="listLabel" id="presetGrid">
+              <button type="button" class="preset-opt" data-preset="prek" aria-pressed="false"><strong>Pre-K Dolch</strong><small>20 words</small></button>
+              <button type="button" class="preset-opt" data-preset="kinder" aria-pressed="false"><strong>Kindergarten Sight Words</strong><small>24 words</small></button>
+              <button type="button" class="preset-opt" data-preset="cvc" aria-pressed="true"><strong>Short Vowel CVC Phonics</strong><small>24 words</small></button>
+              <button type="button" class="preset-opt" data-preset="digraph" aria-pressed="false"><strong>Digraphs &amp; Blends</strong><small>sh, ch, th, bl · 20 words</small></button>
+              <button type="button" class="preset-opt" data-preset="grade12" aria-pressed="false"><strong>Grade 1–2 High-Frequency</strong><small>24 words</small></button>
+            </div>
+            <label class="f-label f-label-sub" for="customWords">Custom word list <span class="mini-tag" id="presetTag">Short Vowel CVC Phonics</span></label>
+            <textarea class="text-area" id="customWords" rows="3" maxlength="260" spellcheck="false" placeholder="cat, bed, pig, dog, sun… (4–24 words)"></textarea>
+            <p class="word-meta" id="wordMeta"><span id="wordCount">24 words</span><span id="wordStatus">ready to print</span></p>
+          </div>
+
+          <div class="field">
+            <span class="f-label" id="packLabel">Pack mode</span>
+            <div class="pack-list" role="group" aria-labelledby="packLabel">
+              <button type="button" class="pack-opt" data-pack="flashcards" aria-pressed="true" data-locked="false">
+                <span class="pack-glyph">Aa</span>
+                <span class="pack-text"><strong>Flashcards (Cut-out grid)</strong><small>Bold clear font, cut lines, vowel highlight</small></span>
+              </button>
+              <button type="button" class="pack-opt" data-pack="bingo" aria-pressed="false" data-locked="true">
+                <span class="pack-glyph">4×4</span>
+                <span class="pack-text"><strong>Sight Word Bingo <span class="pack-lock"><span data-ui="lock" data-size="10"></span>Founder</span></strong><small>4 unique 4×4 boards + caller checklist</small></span>
+              </button>
+              <button type="button" class="pack-opt" data-pack="tracing" aria-pressed="false" data-locked="true">
+                <span class="pack-glyph"><span data-ui="pencil" data-size="19"></span></span>
+                <span class="pack-text"><strong>Light-Gray Tracing &amp; Read <span class="pack-lock"><span data-ui="lock" data-size="10"></span>Founder</span></strong><small>Solid #bfc6cf trace words, check-off boxes</small></span>
+              </button>
+              <button type="button" class="pack-opt" data-pack="search" aria-pressed="false" data-locked="true">
+                <span class="pack-glyph">ABC</span>
+                <span class="pack-text"><strong>Word Search &amp; Find <span class="pack-lock"><span data-ui="lock" data-size="10"></span>Founder</span></strong><small>Letter grid + word bank + answer key</small></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="switch-grid">
+              <label class="switch-row" for="vowelToggle">
+                <input type="checkbox" id="vowelToggle" checked>
+                <span class="switch" aria-hidden="true"></span>
+                <span class="switch-text"><strong>Vowel highlight</strong><small>a · e · i · o · u in coral</small></span>
+              </label>
+              <label class="switch-row" for="bwToggle">
+                <input type="checkbox" id="bwToggle">
+                <span class="switch" aria-hidden="true"></span>
+                <span class="switch-text"><strong>B&amp;W ink-saver</strong><small>No background fills</small></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="f-label" id="paperLabel2">Paper size</span>
+            <div class="seg seg-paper" role="group" aria-labelledby="paperLabel2">
+              <button type="button" data-paper="letter" aria-pressed="true">US Letter<small>8.5 × 11 in</small></button>
+              <button type="button" data-paper="a4" aria-pressed="false">A4<small>210 × 297 mm</small></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="builder-preview">
+          <div class="preview-bar">
+            <span class="preview-label"><span data-ui="bolt" data-size="13"></span> <span id="previewLabel">Free preview · Page 1 of 3</span></span>
+            <span class="spacer"></span>
+            <button type="button" class="btn btn-navy btn-sm" id="shuffleBtn" hidden><span data-ui="shuffle" data-size="15"></span> Shuffle Card!</button>
+            <button type="button" class="btn btn-navy btn-sm" id="newPuzzleBtn" hidden><span data-ui="shuffle" data-size="15"></span> New Puzzle</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="printBtn"><span data-ui="printer" data-size="16"></span> <span id="printBtnLabel">Test Print Sample Page</span></button>
+          </div>
+          <div class="preview-stage" id="previewStage">
+            <div class="preview-frame" id="previewFrame">
+              <div class="wkpage" id="previewPage" aria-label="Live preview of page 1 of your word pack"></div>
+            </div>
+          </div>
+          <div class="preview-foot">
+            <span id="previewSummary">Maya · Short Vowel CVC Phonics · Flashcards · US Letter 8.5 × 11 in</span>
+            <span class="preview-tip">Prints on one sheet — exactly like this.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="locked-head">
+        <div>
+          <span class="sec-eyebrow" id="lockedEyebrow">Packs &amp; pages inside</span>
+          <h3 id="lockedTitle">Three more packs + every page, unlocked</h3>
+        </div>
+        <p class="locked-note" id="lockedNote">Free preview shows page 1 of Flashcards. The Founder Pass unlocks all 4 printable packs — every page, every word set.</p>
+      </div>
+      <div class="locked-grid" id="lockedGrid"></div>
+
+      <div class="unlock-banner" id="unlockBanner">
+        <div>
+          <h3>Unlock all 4 printable packs — $0.99</h3>
+          <p id="unlockLine">Maya’s 24-word pack is ready to unlock — 4 printable packs (flashcards, 4×4 bingo, tracing &amp; word search), every page, US Letter or A4. The Founder Pass ($0.99 one-time) unlocks all 4 packs plus unlimited custom word sets, forever — no subscription.</p>
+        </div>
+        <div class="ub-actions">
+          <button type="button" class="btn btn-coral btn-lg js-open-checkout">Get the Founder Pass — $0.99</button>
+          <span class="ub-alt">Early-Bird Launch Price · <strong>One-time · Lifetime unlimited word sets</strong></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FULL PACK (FOUNDER) ============================ -->
+  <section class="section fullpack-sec" id="fullPack" hidden>
+    <div class="section-in">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Founder Pass · full pack preview</span>
+        <h2 id="fullPackTitle">Maya’s 24-word pack</h2>
+        <p id="fullPackSub">Flashcards · 3 pages · US Letter — every page, print-ready.</p>
+      </div>
+      <div class="fullpack-bar">
+        <button type="button" class="btn btn-coral btn-lg" id="printFullBtn"><span data-ui="printer" data-size="18"></span> <span id="printFullLabel">Print all pages</span></button>
+        <button type="button" class="btn btn-ghost btn-lg" id="fullBackBtn">Back to builder</button>
+        <span class="fullpack-note" id="fullPackNote">Founder Pass active — every page of this pack is unlocked for this session.</span>
+      </div>
+      <div class="fullpack-list" id="fullPackPages"></div>
+    </div>
+  </section>
+
+  <!-- ============================ WHY ============================ -->
+  <section class="section why" id="why">
+    <div class="section-in">
+      <div class="sec-head">
+        <span class="sec-eyebrow">Why SightSpark</span>
+        <h2>Why parents &amp; teachers choose SightSpark over a chatbot</h2>
+        <p>Asking a chatbot for flashcards can work — until the word list isn’t real phonics, the tracing font prints as blurry dots, or the page spills onto a second sheet. SightSpark fixes all three.</p>
+      </div>
+      <div class="why-grid">
+        <article class="why-card">
+          <div class="why-ic"><span data-ui="book" data-size="22"></span></div>
+          <h3>Real word lists, not random words</h3>
+          <div class="vs vs-bad"><span class="vs-tag">Chatbot</span><p>Word lists vary, counts are off, and “phonics” words often aren’t decodable.</p></div>
+          <div class="vs vs-good"><span class="vs-tag">SightSpark</span><p>5 teacher-standard presets — Dolch Pre-K, Dolch Kindergarten, short-vowel CVC, digraphs &amp; blends (sh, ch, th, bl) and Dolch Grade 1–2 — or paste your own 4–24 words.</p></div>
+        </article>
+        <article class="why-card">
+          <div class="why-ic"><span data-ui="pencil" data-size="22"></span></div>
+          <h3>Solid light-gray tracing</h3>
+          <div class="vs vs-bad"><span class="vs-tag">Dashed fonts</span><p>“Trace fonts” with dashed letters look broken or blurry when printed at home — and they aren’t real fonts on many phones.</p></div>
+          <div class="vs vs-good"><span class="vs-tag">SightSpark</span><p>Trace letters print as solid light-gray (#bfc6cf) text in a clear early-reader font — crisp on any printer, with Read / Trace / Write check-off boxes.</p></div>
+        </article>
+        <article class="why-card">
+          <div class="why-ic"><span data-ui="wallet" data-size="22"></span></div>
+          <h3>No subscription</h3>
+          <div class="vs vs-bad"><span class="vs-tag">Chatbot</span><p>ChatGPT Plus: $20/month for a pile of tools you don’t need.</p></div>
+          <div class="vs vs-good"><span class="vs-tag">SightSpark</span><p>$0.99 Founder Pass (early-bird launch price) — all 4 printable packs (flashcards, 4×4 bingo, tracing &amp; read, word search + answer key), every page, unlimited custom word sets (4–24 words) and unlimited printing, forever. Includes all current &amp; future template packs; optional future AI packs are priced separately.</p></div>
+        </article>
+      </div>
+      <p class="why-foot">ChatGPT Plus pricing shown for comparison, as of December 2026.</p>
+    </div>
+  </section>
+
+  <!-- ============================ HOW ============================ -->
+  <section class="section" id="how">
+    <div class="section-in">
+      <div class="sec-head">
+        <span class="sec-eyebrow">How it works</span>
+        <h2>From word list to printed pack in 3 steps</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step">
+          <span class="step-num">1</span>
+          <h3>Pick a word list &amp; name</h3>
+          <p>Choose one of 5 phonics and sight-word presets, or paste your own 4–24 words. Add a child’s name or a class label.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <h3>Preview page 1 free</h3>
+          <p>The real, print-ready page updates live on US Letter or A4. Test-print it on your own printer before you spend a cent.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <h3>Unlock all 4 packs — $0.99</h3>
+          <p>Founder Pass: one-time payment, no subscription. Flashcards, 4×4 bingo, light-gray tracing and word search — every page, unlimited word sets, unlimited printing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FAQ ============================ -->
+  <section class="section" id="faq" style="padding-top:24px">
+    <div class="section-in">
+      <div class="sec-head">
+        <span class="sec-eyebrow">FAQ</span>
+        <h2>Simple questions, straight answers</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq">
+          <summary>Is SightSpark a subscription?</summary>
+          <p class="faq-a">No. The Founder Pass is a one-time $0.99 early-bird launch price and includes a lifetime, unlimited license: all 4 printable packs (flashcards, 4×4 bingo, light-gray tracing &amp; read, word search &amp; answer key), every page, all 5 word-list presets, unlimited custom word lists (4–24 words), US Letter &amp; A4, B&amp;W ink-saver and unlimited printing. Includes all current &amp; future template packs. Optional future AI custom packs are priced separately. There is no recurring charge and nothing to cancel.</p>
+        </details>
+        <details class="faq">
+          <summary>What do I get for $0.99?</summary>
+          <p class="faq-a">The Founder Pass unlocks all 4 printable packs for any word list you choose: cut-out Flashcards (8 per page, bold clear font, cut lines and vowel highlighting), 4×4 Sight Word Bingo (4 unique shuffled cards plus a caller’s checklist), Light-Gray Tracing &amp; Read (solid #bfc6cf trace words, Read / Trace / Write check-off boxes and a sentence line) and Word Search &amp; Find (letter grid, word bank and an answer key). Custom word sets, shuffles and printing are unlimited, forever.</p>
+        </details>
+        <details class="faq">
+          <summary>Are the word lists real phonics and sight-word lists?</summary>
+          <p class="faq-a">Yes. The 5 presets are built from standard early-reading lists: Pre-K Dolch (the first 20 Dolch Pre-Primer words), Kindergarten Sight Words (24 Dolch Primer words), Short Vowel CVC Phonics (24 decodable three-letter words covering short a, e, i, o and u), Digraphs &amp; Blends (20 sh, ch, th and bl words such as ship, chip, thin, bath and blue) and Grade 1–2 High-Frequency (24 Dolch Grade 1–2 words).</p>
+        </details>
+        <details class="faq">
+          <summary>Can I use my own words?</summary>
+          <p class="faq-a">Yes. Type or paste 4–24 words separated by commas, spaces or new lines. Duplicates are removed automatically and a word list can hold up to 24 words. Use a first name or class label only — nothing you type leaves your browser.</p>
+        </details>
+        <details class="faq">
+          <summary>How does the tracing sheet work?</summary>
+          <p class="faq-a">Each word is printed three times in solid light-gray (#bfc6cf) text in a clear early-reader font — no dashed “trace fonts” that break or blur — followed by a writing line. Every row has Read, Trace and Write check-off boxes, and each page ends with a “write a sentence with one word” line. Seven words fit on each page.</p>
+        </details>
+        <details class="faq">
+          <summary>Can siblings or a whole class get different bingo cards?</summary>
+          <p class="faq-a">Yes. Click “Shuffle Card!” for a fresh random 4×4 board. The Founder Pass includes 4 unique cards per word list (Card 1–4) and unlimited shuffles and printing, so siblings and students get different boards. Every card page also prints a caller’s checklist of the words to tick off as you call them.</p>
+        </details>
+        <details class="faq">
+          <summary>What ages is SightSpark for?</summary>
+          <p class="faq-a">Pre-K to Grade 2 (about ages 4–8). Pre-K Dolch and short-vowel CVC words suit early readers, Kindergarten and Grade 1–2 high-frequency lists build sight-word fluency, and the digraphs &amp; blends list (sh, ch, th, bl) is for children who are ready to read two letters as one sound.</p>
+        </details>
+        <details class="faq">
+          <summary>Can I print at home? What about ink?</summary>
+          <p class="faq-a">Yes. Choose US Letter (8.5 × 11 in) or A4 (210 × 297 mm) — every page prints exactly as previewed with nothing cut off. Turn on B&amp;W ink-saver to drop background colors and tinted shapes; vowels stay marked with an underline. The tracing sheet’s light-gray letters are designed to be easy on ink.</p>
+        </details>
+        <details class="faq">
+          <summary>What happens after I pay?</summary>
+          <p class="faq-a">Yes — checkout is live. Every $0.99 Founder Pass button opens secure checkout by Creem, our Merchant of Record, who collects payment and handles applicable taxes. After payment you return to SightSpark in Founder mode (?founder=1), where all 4 packs, every page and unlimited printing are unlocked.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CTA BAND ============================ -->
+  <section class="cta-band">
+    <div class="cta-in">
+      <span class="sec-eyebrow light">Ready in 60 seconds</span>
+      <h2>Print their first word pack tonight.</h2>
+      <p>Preview page 1 free — no email needed. Unlock all 4 printable packs and unlimited word sets with the $0.99 Founder Pass, once.</p>
+      <div class="cta-btns">
+        <a class="btn btn-coral btn-lg" href="#builder">Build my free preview</a>
+        <button type="button" class="btn btn-light btn-lg js-open-checkout">Get the Founder Pass — $0.99</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer>
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a class="logo logo-light" href="#top" aria-label="SightSpark home">
+        <span class="logo-mark"><span data-ui="spark" data-size="18"></span></span>
+        SightSpark
+      </a>
+      <p>Custom phonics &amp; sight word flashcards, bingo &amp; tracing packs — print-ready in 60 seconds.</p>
+    </div>
+    <div class="foot-links-wrap">
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#builder">Builder</a>
+        <a href="#why">Why SightSpark</a>
+        <a href="#how">How it works</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <nav class="foot-legal" aria-label="Legal and support">
+        <button type="button" class="foot-link-btn js-open-policy" data-policy="privacy">Privacy Policy</button>
+        <button type="button" class="foot-link-btn js-open-policy" data-policy="terms">Terms of Service</button>
+        <a href="mailto:kkrpost87@gmail.com">Support: kkrpost87@gmail.com</a>
+        <a class="foot-more" href="https://printspark.site/" target="_blank" rel="noopener">More from PrintSpark ↗</a>
+      </nav>
+    </div>
+    <div class="foot-meta">
+      <p>Founder Pass is $0.99 one-time in USD. Checkout is live via Creem (Merchant of Record) — applicable taxes are added at checkout.</p>
+      <p>SightSpark is part of the <a href="https://printspark.site/" target="_blank" rel="noopener">PrintSpark</a> family of printable tools for kids.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================ CHECKOUT MODAL ============================ -->
+<div class="modal-backdrop" id="checkoutBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="coTitle" id="checkoutModal" tabindex="-1">
+    <button type="button" class="modal-close" data-close-checkout aria-label="Close checkout"><span data-ui="x" data-size="18"></span></button>
+
+    <div id="coFormView">
+      <span class="modal-eyebrow">Founder Pass · Early-Bird Launch Price</span>
+      <h2 id="coTitle">Unlock <span id="coPackName">all 4 printable packs</span></h2>
+      <p class="modal-sub" id="coSubtitle">Short Vowel CVC Phonics · 24 words · Flashcards · US Letter 8.5 × 11 in</p>
+
+      <div class="demo-note">
+        <span data-ui="info" data-size="18"></span>
+        <div><strong>Checkout link is being connected.</strong> Secure checkout by Creem, our Merchant of Record, goes live right after launch — nothing is charged today. Leave your email and we’ll send the $0.99 Founder Pass link the moment it opens.</div>
+      </div>
+
+      <div class="plan-options" role="radiogroup" aria-label="Choose a plan">
+        <label class="plan-opt selected" data-plan="founder">
+          <input type="radio" name="plan" value="founder" checked>
+          <span class="plan-radio" aria-hidden="true"></span>
+          <span class="plan-body">
+            <span class="plan-top"><span class="plan-name">Founder Pass <span class="plan-flag">Early-Bird Launch Price</span></span><span class="plan-price">$0.99<small>one-time · lifetime</small></span></span>
+            <span class="plan-sub">All 4 printable packs · every page · unlimited custom word sets</span>
+            <span class="plan-perk">Lifetime Unlimited Packs · No Subscription</span>
+          </span>
+        </label>
+      </div>
+      <p class="founder-fine"><strong>Founder Pass includes</strong> all 4 printable packs — cut-out Flashcards, 4×4 Sight Word Bingo (4 unique cards), Light-Gray Tracing &amp; Read, and Word Search &amp; Find (with answer key) — every page, all 5 word-list presets, unlimited custom word lists (4–24 words), US Letter &amp; A4, B&amp;W ink-saver and unlimited printing. No subscription. Optional future AI packs are priced separately.</p>
+
+      <form id="coForm" novalidate>
+        <label class="f-label" for="coEmail">Email for your Founder Pass link</label>
+        <input class="text-input" type="email" id="coEmail" placeholder="you@example.com" autocomplete="email" inputmode="email" required>
+        <p class="form-err" id="coError" hidden>Please enter a valid email address.</p>
+        <button type="submit" class="btn btn-coral btn-lg co-submit" id="coSubmit">Email me the Founder Pass link</button>
+        <p class="co-fine">Nothing is charged today. We’ll email you once, when the $0.99 checkout link opens. No spam.</p>
+        <p class="co-fine">By continuing, you agree to our <button type="button" class="text-link js-open-policy" data-policy="privacy">Privacy Policy</button> and <button type="button" class="text-link js-open-policy" data-policy="terms">Terms of Service</button>.</p>
+      </form>
+    </div>
+
+    <div id="coSuccessView" hidden>
+      <div class="success-ic"><span data-ui="check" data-size="26"></span></div>
+      <span class="modal-eyebrow">Saved · you’re on the list</span>
+      <h2>Your Founder Pass link is on the way!</h2>
+      <p class="success-email" id="coSuccessEmail">you@example.com</p>
+      <p class="modal-sub" id="coSuccessLine">We saved your email for the <strong>Founder Pass</strong> ($0.99, one-time). Nothing was charged today.</p>
+      <div class="success-grid">
+        <div class="success-card">
+          <span class="sc-ic"><span data-ui="mail" data-size="18"></span></span>
+          <strong>Checkout link</strong>
+          <span>We’ll email you the moment the $0.99 Creem checkout opens.</span>
+        </div>
+        <div class="success-card">
+          <span class="sc-ic"><span data-ui="layers" data-size="18"></span></span>
+          <strong>What it unlocks</strong>
+          <span>All 4 packs · every page · unlimited word sets &amp; printing.</span>
+        </div>
+      </div>
+      <button type="button" class="btn btn-coral btn-lg co-submit" id="openFounderDemoBtn"><span data-ui="spark" data-size="18"></span> Preview Founder mode now (demo)</button>
+      <button type="button" class="btn btn-navy btn-lg co-submit" data-close-checkout style="margin-top:10px">Back to my word pack</button>
+      <p class="co-fine">Demo only — no email was sent and no payment was taken. Your email is stored in this browser only (localStorage: sightspark_leads).</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ PRIVACY POLICY MODAL ============================ -->
+<div class="modal-backdrop" id="privacyBackdrop" hidden>
+  <div class="modal modal-policy" role="dialog" aria-modal="true" aria-labelledby="privacyTitle" id="privacyModal" tabindex="-1">
+    <button type="button" class="modal-close" data-close-policy aria-label="Close Privacy Policy"><span data-ui="x" data-size="18"></span></button>
+    <span class="modal-eyebrow">Legal</span>
+    <h2 id="privacyTitle">Privacy Policy</h2>
+    <span class="policy-updated">Last updated: December 24, 2026</span>
+    <div class="policy-body">
+      <p>SightSpark (“we”, “us”, “our”) provides custom printable phonics and sight-word packs — flashcards, bingo boards, tracing sheets and word searches. This Privacy Policy explains what information we collect when you use this website, how we use it, and how you can ask us to delete it.</p>
+
+      <h3>1. Information we collect</h3>
+      <ul>
+        <li><strong>Word pack details.</strong> The child’s name or class label, word list, pack mode, phonics options and paper size you enter are used only in your browser to generate your preview and printable pages. No account is required, and nothing you type is sent to a server. We recommend using a first name or class label only.</li>
+        <li><strong>Waitlist email (while checkout is being connected).</strong> If you leave an email in the Founder Pass window before live checkout opens, that email is saved only in your own browser (browser localStorage: <code>sightspark_leads</code>, <code>sightspark_last_email</code>). It is not sent to a server. When checkout opens, we use the email you provide only to send your Founder Pass link.</li>
+        <li><strong>Payment information (live checkout).</strong> When live checkout is available, payments are processed by <strong>Creem</strong>, our third-party payment provider and Merchant of Record (MoR). Creem collects and processes your payment and billing details (such as card information and billing address) directly under Creem’s own privacy policy. We do not receive or store your full card number.</li>
+        <li><strong>Cookies and local storage.</strong> SightSpark uses browser local storage only to remember your waitlist email on your device. We do not use advertising or cross-site tracking cookies. You can clear this data at any time from your browser settings.</li>
+        <li><strong>Hosting logs.</strong> This site is hosted on GitHub Pages. GitHub may process standard technical information (such as IP address and browser type) to deliver and secure the site.</li>
+      </ul>
+
+      <h3>2. How we use information</h3>
+      <p>We use the information described above to generate and display your word packs, send the Founder Pass link you asked for, process your purchase through Creem, respond to your support requests, and meet our legal obligations. We do not sell or rent personal information.</p>
+
+      <h3>3. Sharing</h3>
+      <p>We share information only with service providers who help us run SightSpark — Creem (payments, as Merchant of Record) and GitHub Pages (hosting) — and where required by law.</p>
+
+      <h3>4. Children’s privacy</h3>
+      <p>SightSpark is designed for parents, teachers and guardians. We do not knowingly collect personal information from children under 13. A child’s first name entered by an adult is used only to personalize the printed pages and stays in the browser.</p>
+
+      <h3>5. Data retention and deletion</h3>
+      <p>Data stored in your browser remains on your device until you clear it. To request access to, correction of, or deletion of any personal information you have provided (such as an email address for your Founder Pass link), email <a href="mailto:kkrpost87@gmail.com">kkrpost87@gmail.com</a>. We will act on deletion requests within 30 days.</p>
+
+      <h3>6. Contact</h3>
+      <p>Questions about this Privacy Policy or your data: <a href="mailto:kkrpost87@gmail.com">kkrpost87@gmail.com</a>.</p>
+
+      <h3>7. Changes to this policy</h3>
+      <p>We may update this Privacy Policy from time to time. The updated version will be posted on this page with a new “Last updated” date.</p>
+    </div>
+    <div class="policy-close-row"><button type="button" class="btn btn-navy" data-close-policy>Close</button></div>
+  </div>
+</div>
+
+<!-- ============================ TERMS OF SERVICE MODAL ============================ -->
+<div class="modal-backdrop" id="termsBackdrop" hidden>
+  <div class="modal modal-policy" role="dialog" aria-modal="true" aria-labelledby="termsTitle" id="termsModal" tabindex="-1">
+    <button type="button" class="modal-close" data-close-policy aria-label="Close Terms of Service"><span data-ui="x" data-size="18"></span></button>
+    <span class="modal-eyebrow">Legal</span>
+    <h2 id="termsTitle">Terms of Service</h2>
+    <span class="policy-updated">Last updated: December 24, 2026</span>
+    <div class="policy-body">
+      <p>By accessing or using SightSpark (the “Service”), you agree to these Terms of Service. If you do not agree, please do not use the Service.</p>
+
+      <h3>1. The Service</h3>
+      <p>SightSpark sells digital, printable phonics and sight-word packs for children: cut-out flashcards, 4×4 bingo cards, light-gray tracing and reading sheets, and word search puzzles with answer keys. Every pack is a digital product — print-ready pages generated in your browser, ready to print on US Letter or A4. No physical product is shipped.</p>
+
+      <h3>2. Founder Pass — what you get</h3>
+      <p>The Founder Pass is a one-time <strong>$0.99</strong> purchase (early-bird launch price, no subscription). It grants you a lifetime, unlimited license to generate and print the template packs in SightSpark: all 4 printable packs (Flashcards, 4×4 Sight Word Bingo with 4 unique cards per word list, Light-Gray Tracing &amp; Read, and Word Search &amp; Find with answer key), every page, all 5 word-list presets and unlimited custom word lists of 4–24 words, on US Letter or A4, with B&amp;W ink-saver, across all current and future template packs. Optional future AI custom packs are sold separately and are not included in the Founder Pass.</p>
+
+      <h3>3. Personal and classroom use (non-commercial)</h3>
+      <p>You may print unlimited copies for your own child or family and for the students in your own classroom, as many times as you like. You may not resell, redistribute, share, publish or sublicense the packs, templates or files, or use them for any commercial purpose.</p>
+
+      <h3>4. Payments</h3>
+      <p>Payments are securely processed by <strong>Creem</strong> as our Merchant of Record (MoR). Creem handles your payment method and applicable taxes, and your purchase is also subject to Creem’s terms and policies. Card details are entered only on Creem’s secure checkout and are never requested on this page.</p>
+
+      <h3>5. Refunds</h3>
+      <p>Because the packs are digital products delivered instantly, all sales are generally final. However, if you have any problem with your purchase — a payment issue, a page that will not open or print, or anything that is not working as described — email <a href="mailto:kkrpost87@gmail.com">kkrpost87@gmail.com</a> within 14 days of purchase and we will fix the issue or issue a refund.</p>
+
+      <h3>6. Intellectual property</h3>
+      <p>All pack content, templates, illustrations and website materials are owned by SightSpark and are licensed to you, not sold. Your license is subject to these Terms. Word lists are drawn from widely published public-domain early-reading lists (such as the Dolch sight-word lists).</p>
+
+      <h3>7. Acceptable use</h3>
+      <p>Do not misuse the Service, interfere with its operation, attempt to copy or reverse engineer the templates for redistribution, or use the Service for unlawful purposes.</p>
+
+      <h3>8. Disclaimer</h3>
+      <p>SightSpark packs are supplementary educational materials provided “as is”, without warranties of any kind. They are not a substitute for professional teaching, reading-intervention or therapy advice. We aim to keep the Service available and accurate but do not guarantee uninterrupted or error-free operation.</p>
+
+      <h3>9. Limitation of liability</h3>
+      <p>To the fullest extent permitted by law, SightSpark’s total liability arising from your use of the Service is limited to the amount you paid for the Founder Pass.</p>
+
+      <h3>10. Changes and governing law</h3>
+      <p>We may update these Terms from time to time; the updated version takes effect when posted on this page. These Terms are governed by the laws of the Republic of Korea.</p>
+
+      <h3>11. Contact</h3>
+      <p>Questions about these Terms: <a href="mailto:kkrpost87@gmail.com">kkrpost87@gmail.com</a>.</p>
+    </div>
+    <div class="policy-close-row"><button type="button" class="btn btn-navy" data-close-policy>Close</button></div>
+  </div>
+</div>
+
+<!-- print-only copy of the current page + full pack -->
+<div id="printArea" aria-hidden="true"><div class="wkpage" id="printPage"></div><div id="printFull"></div></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ============================================================
+   UI icon set (24×24, stroke = currentColor)
+   ============================================================ */
+var UI = {
+  check:'<path d="M4.5 12.5 L9.5 17.5 L19.5 6.5"/>',
+  x:'<path d="M6 6 L18 18 M18 6 L6 18"/>',
+  lock:'<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5 V7.5 A4 4 0 0 1 16 7.5 V10.5"/>',
+  printer:'<path d="M7 9 V4 h10 v5"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M7 14 h10 v6 H7 z"/>',
+  arrow:'<path d="M5 12 H19 M13 6 L19 12 L13 18"/>',
+  bolt:'<path d="M13 2 L4 14 h6 l-1 8 9-12 h-6 z"/>',
+  leaf:'<path d="M20 4 C10 4 4 10 4 20 C14 20 20 14 20 4 Z"/><path d="M4 20 L13 11"/>',
+  heart:'<path d="M12 20 C5 15 3 11 3 8.5 A4.5 4.5 0 0 1 12 6.5 A4.5 4.5 0 0 1 21 8.5 C21 11 19 15 12 20 Z"/>',
+  infinity:'<path d="M8 15 C5 15 3.5 13.5 3.5 12 C3.5 10.5 5 9 8 9 C11 9 13 15 16 15 C19 15 20.5 13.5 20.5 12 C20.5 10.5 19 9 16 9 C13 9 11 15 8 15 Z"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7 L12 13 L20 7"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11 V17 M12 7.5 v.5"/>',
+  spark:'<path d="M12 2 C13 8 16 11 22 12 C16 13 13 16 12 22 C11 16 8 13 2 12 C8 11 11 8 12 2 Z"/>',
+  layout:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9 H21 M9 9 V20"/>',
+  wallet:'<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10 H21 M16 14.5 h2"/>',
+  scissors:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.5 L20 18 M8.5 16.5 L20 6"/>',
+  shuffle:'<path d="M3 7 h3.5 c4 0 4 10 8 10 H21 M17 13 l4 4 -4 4 M3 17 h3.5 c1.6 0 2.8-1.6 3.7-3.4 M14 10.4 C15 8.7 16 7 19.5 7 H21 M17 3 l4 4 -4 4"/>',
+  grid:'<rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M4 12 H20 M12 4 V20"/>',
+  pencil:'<path d="M4 20 L8 19 L19 8 a2.4 2.4 0 0 0 -3.4 -3.4 L4.6 15.6 Z"/><path d="M14.5 6.5 L17.5 9.5"/>',
+  book:'<path d="M4 5.5 C6.5 4.3 9.5 4.3 12 5.5 C14.5 4.3 17.5 4.3 20 5.5 V19 C17.5 17.8 14.5 17.8 12 19 C9.5 17.8 6.5 17.8 4 19 Z"/><path d="M12 5.5 V19"/>',
+  layers:'<path d="M12 3 L21 8 L12 13 L3 8 Z"/><path d="M3 12.5 L12 17.5 L21 12.5"/><path d="M3 16.5 L12 21.5 L21 16.5"/>',
+  search:'<circle cx="11" cy="11" r="6"/><path d="M15.6 15.6 L20 20"/>'
+};
+var UI_FILLED = { spark:true };
+function uiIcon(name, size){
+  var s = size || 18;
+  var inner = UI[name] || '';
+  var fill = UI_FILLED[name] ? 'currentColor' : 'none';
+  return '<svg viewBox="0 0 24 24" width="' + s + '" height="' + s + '" fill="' + fill + '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + inner + '</svg>';
+}
+function hydrate(){
+  var els = document.querySelectorAll('[data-ui]');
+  for (var i = 0; i < els.length; i++){
+    var el = els[i];
+    el.innerHTML = uiIcon(el.getAttribute('data-ui'), parseInt(el.getAttribute('data-size') || '18', 10));
+  }
+}
+
+/* ============================================================
+   Word lists, packs & config
+   ============================================================ */
+var PRESETS = {
+  prek:{ label:'Pre-K Dolch', count:20, desc:'first 20 Dolch Pre-Primer words',
+    words:['a','and','away','big','blue','can','come','down','find','for','funny','go','help','here','I','in','is','it','jump','little'] },
+  kinder:{ label:'Kindergarten Sight Words', count:24, desc:'24 Dolch Primer words',
+    words:['all','am','are','at','ate','be','black','brown','but','came','did','do','eat','four','get','good','have','he','into','like','must','new','no','now'] },
+  cvc:{ label:'Short Vowel CVC Phonics', count:24, desc:'short a, e, i, o, u',
+    words:['cat','bat','map','fan','bag','bed','hen','pen','red','ten','pig','sit','fin','lip','big','dog','hop','pot','mop','sun','cup','bus','rug','mud'] },
+  digraph:{ label:'Digraphs & Blends', count:20, desc:'sh, ch, th & bl words',
+    words:['ship','shop','fish','shell','shut','chip','chop','chin','much','chick','thin','this','that','bath','math','blue','block','black','blend','blink'] },
+  grade12:{ label:'Grade 1–2 High-Frequency', count:24, desc:'24 Dolch Grade 1–2 words',
+    words:['after','again','could','every','from','give','going','know','just','let','live','may','always','around','because','been','before','best','call','does','first','found','many','right'] }
+};
+
+var PACKS = {
+  flashcards:{ label:'Flashcards', long:'Flashcards (cut-out grid)', glyph:'Aa', desc:'Bold clear font, cut lines, vowel highlight' },
+  bingo:{ label:'Sight Word Bingo', long:'Sight Word Bingo (4×4)', glyph:'4×4', desc:'4 unique 4×4 boards + caller checklist' },
+  tracing:{ label:'Tracing & Read', long:'Light-Gray Tracing & Read', glyph:'✎', desc:'Solid light-gray trace words, check-off boxes' },
+  search:{ label:'Word Search', long:'Word Search & Find', glyph:'ABC', desc:'Letter grid + word bank + answer key' }
+};
+
+var PAPER = {
+  letter:{ w:816, h:1056, rule:'8.5in 11in', label:'US Letter 8.5 × 11 in', short:'US Letter' },
+  a4:{ w:794, h:1123, rule:'210mm 297mm', label:'A4 210 × 297 mm', short:'A4' }
+};
+
+/* Live checkout — Creem payment link for the $0.99 Founder Pass. When set, every
+   $0.99 Founder Pass button sends the visitor straight to secure Creem checkout.
+   After payment Creem returns them to ?founder=1 in Founder mode. */
+var CHECKOUT_CONFIG = { creemUrl: 'https://www.creem.io/product/prod_4RPo5Dy42UQjOKUxbQy12Y?discount_code=SIGHTSPARK99' };
+var LS_KEY = 'sightspark_leads';
+var LS_EMAIL = 'sightspark_last_email';
+
+/* ============================================================
+   DOM refs
+   ============================================================ */
+function $(id){ return document.getElementById(id); }
+var nameInput = $('childName');
+var customWords = $('customWords');
+var presetTag = $('presetTag');
+var wordMeta = $('wordMeta');
+var wordCount = $('wordCount');
+var wordStatus = $('wordStatus');
+var vowelToggle = $('vowelToggle');
+var bwToggle = $('bwToggle');
+var previewStage = $('previewStage');
+var previewFrame = $('previewFrame');
+var previewPage = $('previewPage');
+var printPage = $('printPage');
+var printFull = $('printFull');
+var previewLabel = $('previewLabel');
+var previewSummary = $('previewSummary');
+var printBtn = $('printBtn');
+var printBtnLabel = $('printBtnLabel');
+var shuffleBtn = $('shuffleBtn');
+var newPuzzleBtn = $('newPuzzleBtn');
+var lockedGrid = $('lockedGrid');
+var lockedEyebrow = $('lockedEyebrow');
+var lockedTitle = $('lockedTitle');
+var lockedNote = $('lockedNote');
+var unlockBanner = $('unlockBanner');
+var unlockLine = $('unlockLine');
+var founderBanner = $('founderBanner');
+var fullPack = $('fullPack');
+var fullPackTitle = $('fullPackTitle');
+var fullPackSub = $('fullPackSub');
+var fullPackPages = $('fullPackPages');
+var fullPackNote = $('fullPackNote');
+var printFullBtn = $('printFullBtn');
+var printFullLabel = $('printFullLabel');
+var pageRule = $('pageRule');
+var checkoutBackdrop = $('checkoutBackdrop');
+var privacyBackdrop = $('privacyBackdrop');
+var termsBackdrop = $('termsBackdrop');
+var coFormView = $('coFormView');
+var coSuccessView = $('coSuccessView');
+var coForm = $('coForm');
+var coEmail = $('coEmail');
+var coError = $('coError');
+var coPackName = $('coPackName');
+var coSubtitle = $('coSubtitle');
+var coSuccessEmail = $('coSuccessEmail');
+var coSuccessLine = $('coSuccessLine');
+
+/* ============================================================
+   State
+   ============================================================ */
+var state = {
+  name:'Maya',
+  preset:'cvc',
+  words: PRESETS.cvc.words.slice(),
+  pack:'flashcards',
+  paper:'letter',
+  bw:false,
+  vowel:true,
+  founder:false,
+  bingoBoards: [],
+  bingoId: 0,
+  ws: null
+};
+
+/* ============================================================
+   Helpers
+   ============================================================ */
+function esc(v){
+  return String(v == null ? '' : v)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function cleanName(v){
+  return String(v == null ? '' : v).replace(/[\u0000-\u001f]/g,'').replace(/\s+/g,' ').trim().slice(0,18);
+}
+function apos(nm){ return /s$/i.test(nm) ? '’' : '’s'; }
+function shuffleArr(a){
+  a = a.slice();
+  for (var i = a.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function chunk(arr, size){
+  var out = [];
+  for (var i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size));
+  return out;
+}
+function listLabel(){
+  return state.preset === 'custom' ? 'Custom word list' : PRESETS[state.preset].label;
+}
+function wordHTML(w){
+  var s = String(w == null ? '' : w);
+  if (!state.vowel) return esc(s);
+  var out = '';
+  for (var i = 0; i < s.length; i++){
+    var ch = s.charAt(i);
+    if ('aeiouAEIOU'.indexOf(ch) >= 0) out += '<span class="wk-vw">' + esc(ch) + '</span>';
+    else out += esc(ch);
+  }
+  return out;
+}
+function titleWith(suffix){
+  return state.name ? esc(state.name) + apos(state.name) + ' ' + suffix : 'My ' + suffix;
+}
+function titleSize(text){
+  var l = String(text).length;
+  if (l <= 30) return 33;
+  if (l <= 40) return 29;
+  return 26;
+}
+
+/* ============================================================
+   Word list parsing & presets
+   ============================================================ */
+function parseWords(text){
+  var raw = String(text || '').split(/[\s,;|]+/);
+  var words = [], seen = {}, dup = 0, invalid = 0;
+  for (var i = 0; i < raw.length; i++){
+    var t = raw[i].replace(/[^A-Za-z']/g, '');
+    if (!t) continue;
+    var k = t.toLowerCase();
+    if (k.length < 1 || k.length > 16){ invalid++; continue; }
+    if (seen[k]){ dup++; continue; }
+    seen[k] = 1;
+    words.push(k === 'i' ? 'I' : k);
+  }
+  var total = words.length;
+  var truncated = Math.max(0, total - 24);
+  words = words.slice(0, 24);
+  return { words: words, total: total, dup: dup, truncated: truncated, invalid: invalid };
+}
+
+function updateWordMeta(res, mode){
+  wordCount.textContent = res.words.length + (res.words.length === 1 ? ' word' : ' words');
+  var parts = [];
+  if (res.words.length < 4){
+    var need = 4 - res.words.length;
+    parts.push('add ' + need + ' more word' + (need > 1 ? 's' : '') + ' (min 4) — showing your last list');
+  } else if (mode === 'preset'){
+    var p = PRESETS[state.preset];
+    if (p){ parts.push(p.desc); }
+  } else {
+    parts.push('custom list · 4–24 words');
+  }
+  if (res.dup) parts.push(res.dup + ' duplicate' + (res.dup > 1 ? 's' : '') + ' skipped');
+  if (res.truncated) parts.push('using the first 24 words');
+  wordStatus.textContent = parts.join(' · ') || 'ready to print';
+  wordMeta.classList.toggle('warn', res.words.length < 4);
+}
+
+/* ============================================================
+   Bingo boards (4 unique shuffled 4×4 boards)
+   ============================================================ */
+function makeBoard(){
+  var ws = state.words;
+  var out = [];
+  if (ws.length >= 16) return shuffleArr(ws).slice(0, 16);
+  while (out.length < 16){
+    var p = shuffleArr(ws);
+    for (var i = 0; i < p.length && out.length < 16; i++) out.push(p[i]);
+  }
+  return out;
+}
+function boardKey(b){ return b.join('|').toLowerCase(); }
+function buildBingoBoards(){
+  var boards = [], keys = {};
+  for (var c = 0; c < 4; c++){
+    var b = null;
+    for (var tries = 0; tries < 80; tries++){
+      var cand = makeBoard();
+      var k = boardKey(cand);
+      if (!keys[k]){ b = cand; keys[k] = 1; break; }
+    }
+    if (!b) b = makeBoard();
+    boards.push(b);
+  }
+  state.bingoBoards = boards;
+  state.bingoId = 1000 + Math.floor(Math.random() * 9000);
+}
+
+/* ============================================================
+   Word search generator
+   ============================================================ */
+function buildWordSearch(words){
+  var clean = [], seen = {};
+  for (var i = 0; i < words.length; i++){
+    var c = String(words[i]).toLowerCase().replace(/[^a-z]/g, '');
+    if (c.length < 1 || c.length > 15 || seen[c]) continue;
+    seen[c] = 1;
+    clean.push(c);
+  }
+  if (!clean.length) return { N: 10, grid: emptyGrid(10), placements: [] };
+  var longest = 0;
+  for (var j = 0; j < clean.length; j++) longest = Math.max(longest, clean[j].length);
+  var baseN = clean.length >= 16 ? 15 : clean.length >= 9 ? 13 : clean.length >= 4 ? 11 : 10;
+  var N = Math.min(15, Math.max(baseN, longest));
+  var best = null;
+  for (var attempt = 0; attempt < 6; attempt++){
+    var res = tryBuildSearch(clean, N);
+    if (!best || res.placements.length > best.placements.length) best = res;
+    if (best.placements.length === clean.length) break;
+  }
+  return best;
+}
+function emptyGrid(N){
+  var g = [];
+  for (var r = 0; r < N; r++){ var row = []; for (var c = 0; c < N; c++) row.push(''); g.push(row); }
+  return g;
+}
+function tryBuildSearch(clean, N){
+  var grid = emptyGrid(N);
+  var dirs = [[0,1],[1,0],[1,1],[1,-1]];   /* across →, down ↓, diagonal ↘, diagonal ↙ */
+  var ordered = shuffleArr(clean).sort(function(a, b){ return b.length - a.length; });
+  var placements = [];
+  for (var wi = 0; wi < ordered.length; wi++){
+    var word = ordered[wi];
+    var options = [];
+    for (var d = 0; d < dirs.length; d++){
+      var dr = dirs[d][0], dc = dirs[d][1];
+      for (var r = 0; r < N; r++){
+        for (var c = 0; c < N; c++){
+          var ok = true, cells = [];
+          for (var k = 0; k < word.length; k++){
+            var rr = r + dr * k, cc = c + dc * k;
+            if (rr < 0 || rr >= N || cc < 0 || cc >= N){ ok = false; break; }
+            var cur = grid[rr][cc];
+            if (cur && cur !== word.charAt(k)){ ok = false; break; }
+            cells.push([rr, cc]);
+          }
+          if (ok) options.push(cells);
+        }
+      }
+    }
+    if (!options.length) continue;
+    var pick = options[Math.floor(Math.random() * options.length)];
+    for (var q = 0; q < pick.length; q++) grid[pick[q][0]][pick[q][1]] = word.charAt(q);
+    placements.push({ word: word, cells: pick });
+  }
+  var letters = 'abcdefghijklmnoprstuvwy';
+  for (var rr2 = 0; rr2 < N; rr2++){
+    for (var cc2 = 0; cc2 < N; cc2++){
+      if (!grid[rr2][cc2]) grid[rr2][cc2] = letters.charAt(Math.floor(Math.random() * letters.length));
+    }
+  }
+  return { N: N, grid: grid, placements: placements };
+}
+
+/* ============================================================
+   Page builders
+   ============================================================ */
+function pagesFor(pack){
+  var n = state.words.length;
+  if (pack === 'flashcards') return Math.max(1, Math.ceil(n / 8));
+  if (pack === 'bingo') return 4;
+  if (pack === 'tracing') return Math.max(1, Math.ceil(n / 7));
+  return 2; /* puzzle + answer key */
+}
+
+function pageShell(o){
+  var nm = state.name;
+  var list = listLabel();
+  var footRight = (nm ? esc(nm) + ' · ' : '') + esc(list) + ' · Page ' + (o.page + 1) + ' of ' + o.total;
+  var titleText = o.titlePlain || '';
+  return '<div class="wk-top"><span class="wk-logo">' + uiIcon('spark', 16) + ' SightSpark</span><span class="wk-top-meta">Page ' + (o.page + 1) + ' of ' + o.total + '</span></div>' +
+    '<div class="wk-head"><span class="wk-eyebrow">' + o.eyebrow + '</span>' +
+    '<h1 class="wk-title" style="font-size:' + titleSize(titleText) + 'px">' + o.title + '</h1>' +
+    '<p class="wk-instr">' + o.instr + '</p></div>' +
+    '<div class="wk-body ' + (o.bodyClass || '') + '">' + o.body + '</div>' +
+    '<div class="wk-foot"><span>' + o.leftFoot + '</span><span>' + footRight + '</span></div>';
+}
+
+function flashFs(w){
+  var l = String(w).length;
+  if (l <= 2) return 90;
+  if (l === 3) return 84;
+  if (l === 4) return 74;
+  if (l === 5) return 64;
+  if (l === 6) return 56;
+  if (l === 7) return 50;
+  if (l === 8) return 44;
+  if (l === 9) return 40;
+  if (l === 10) return 36;
+  if (l <= 12) return 31;
+  return 26;
+}
+function flashcardsPage(pageIdx){
+  var all = chunk(state.words, 8);
+  var total = all.length;
+  var words = all[pageIdx] || [];
+  var cells = '';
+  for (var i = 0; i < 8; i++){
+    var w = words[i];
+    if (w){
+      cells += '<div class="fc-cell"><span class="fc-word" style="font-size:' + flashFs(w) + 'px">' + wordHTML(w) + '</span><span class="fc-sub">cut · read · sort</span></div>';
+    } else {
+      cells += '<div class="fc-cell fc-blank"><span class="fc-blank-line"></span><span class="fc-sub">write your own</span></div>';
+    }
+  }
+  var plain = (state.name || 'My') + ' Word Flashcards';
+  return pageShell({
+    eyebrow: 'Flashcards · ' + esc(listLabel()) + ' · ' + state.words.length + ' words',
+    title: titleWith('Word Flashcards'), titlePlain: plain,
+    instr: 'Cut along the dashed lines. Read each word aloud, then sort it by its vowel sound.',
+    body: '<div class="fc-grid">' + cells + '</div>',
+    page: pageIdx, total: total,
+    leftFoot: 'sightspark · cut-out phonics flashcards'
+  });
+}
+
+function bingoFs(w){
+  var l = String(w).length;
+  if (l <= 3) return 44;
+  if (l === 4) return 40;
+  if (l === 5) return 34;
+  if (l === 6) return 29;
+  if (l === 7) return 25;
+  if (l === 8) return 22;
+  if (l === 9) return 19;
+  if (l === 10) return 17;
+  return 15;
+}
+function bingoPage(cardIdx){
+  var board = state.bingoBoards[cardIdx] || state.bingoBoards[0] || [];
+  var cells = '';
+  for (var i = 0; i < board.length; i++){
+    var w = board[i];
+    cells += '<div class="bg-cell"><span style="font-size:' + bingoFs(w) + 'px">' + wordHTML(w) + '</span></div>';
+  }
+  var caller = '';
+  for (var j = 0; j < state.words.length; j++) caller += '<span class="bg-cw"><i></i>' + esc(state.words[j]) + '</span>';
+  var repeatNote = state.words.length < 16 ? ' Words repeat to fill all 16 squares.' : '';
+  var plain = (state.name || 'My') + ' Sight Word Bingo';
+  return pageShell({
+    eyebrow: 'Sight Word Bingo · ' + esc(listLabel()) + ' · 4×4',
+    title: titleWith('Sight Word Bingo'), titlePlain: plain,
+    instr: 'Find each word as it is called and cover it with a counter. Four in a row — across, down or diagonal — wins!' + repeatNote,
+    body: '<div class="bg-card"><div class="bg-card-head"><span class="bg-brand">' + uiIcon('grid', 15) + ' Sight Word BINGO</span><span class="bg-cardno">Card ' + (cardIdx + 1) + ' of 4 · #' + (state.bingoId + cardIdx) + '</span></div><div class="bg-grid">' + cells + '</div></div>' +
+      '<div class="bg-caller"><div class="bg-caller-head"><span class="bg-caller-title">Caller’s checklist</span><span>Mark each word as you call it.</span></div><div class="bg-caller-list">' + caller + '</div></div>',
+    page: cardIdx, total: 4,
+    leftFoot: 'sightspark · 4×4 sight word bingo'
+  });
+}
+
+function traceWordFs(w){
+  var l = String(w).length;
+  if (l <= 4) return 29;
+  if (l <= 6) return 26;
+  if (l <= 8) return 23;
+  if (l <= 10) return 20;
+  return 17;
+}
+function traceSvg(word){
+  var w = String(word);
+  var copies = w.length >= 8 ? 2 : 3, slot = 440 / copies;
+  var fs = Math.min(48, Math.floor(slot * 0.92 / (Math.max(3, w.length) * 0.62)));
+  fs = Math.max(15, fs);
+  var texts = '';
+  for (var c = 0; c < copies; c++){
+    var x = (slot * (c + 0.5)).toFixed(1);
+    texts += '<text x="' + x + '" y="45" text-anchor="middle" font-size="' + fs + '" class="wk-trace-text" fill="#bfc6cf">' + esc(w) + '</text>';
+  }
+  return '<svg viewBox="0 0 440 60" class="tr-svg" aria-hidden="true"><line class="tr-guide" x1="4" y1="52" x2="436" y2="52"></line>' + texts + '</svg>';
+}
+function tracingPage(pageIdx){
+  var all = chunk(state.words, 7);
+  var total = all.length;
+  var words = all[pageIdx] || [];
+  var rows = '';
+  for (var i = 0; i < words.length; i++){
+    var w = words[i];
+    rows += '<div class="tr-row">' +
+      '<div class="tr-main"><div class="tr-word' + (String(w).length > 8 ? ' wrap' : '') + '" style="font-size:' + traceWordFs(w) + 'px">' + wordHTML(w) + '</div>' +
+      '<div class="tr-checks"><span class="tr-check"><i></i>Read</span><span class="tr-check"><i></i>Trace</span><span class="tr-check"><i></i>Write</span></div></div>' +
+      traceSvg(w) +
+      '<div class="tr-write"></div>' +
+    '</div>';
+  }
+  var plain = (state.name || 'My') + ' Trace, Read & Write';
+  return pageShell({
+    eyebrow: 'Tracing & Read · ' + esc(listLabel()) + ' · ' + state.words.length + ' words',
+    title: titleWith('Trace, Read & Write'), titlePlain: plain,
+    instr: 'Say the word. Trace the light-gray letters, then write it on the line. Tick a box for each step: Read · Trace · Write.',
+    body: '<div class="tr-rows">' + rows + '</div><div class="tr-sentence"><span>Write a sentence with one word:</span><span class="tr-sentence-line"></span></div>',
+    page: pageIdx, total: total,
+    leftFoot: 'sightspark · light-gray tracing & read sheet'
+  });
+}
+
+function searchPage(isKey){
+  var ws = state.ws;
+  var N = ws.N;
+  var found = {};
+  for (var p = 0; p < ws.placements.length; p++){
+    var cellsP = ws.placements[p].cells;
+    for (var q = 0; q < cellsP.length; q++) found[cellsP[q][0] + ',' + cellsP[q][1]] = 1;
+  }
+  var cells = '';
+  for (var r = 0; r < N; r++){
+    for (var c = 0; c < N; c++){
+      cells += '<div class="ws-cell' + (isKey && found[r + ',' + c] ? ' ws-found' : '') + '">' + esc(ws.grid[r][c]) + '</div>';
+    }
+  }
+  var placedSet = {};
+  for (var i = 0; i < ws.placements.length; i++) placedSet[ws.placements[i].word] = 1;
+  var bank = '';
+  for (var j = 0; j < state.words.length; j++){
+    var w = state.words[j];
+    var key = String(w).toLowerCase().replace(/[^a-z]/g, '');
+    if (!placedSet[key]) continue;
+    bank += '<span class="ws-bw' + (isKey ? ' found' : '') + '"><i></i>' + esc(w) + '</span>';
+  }
+  var fs = N <= 10 ? 28 : N <= 11 ? 26 : N <= 13 ? 24 : 22;
+  var body = '<div class="ws-grid" style="--ws-n:' + N + ';font-size:' + fs + 'px" aria-label="Letter grid">' + cells + '</div>' +
+    '<div class="ws-bank"><span class="ws-bank-label">Word bank · ' + ws.placements.length + ' words</span><div class="ws-bank-list">' + bank + '</div></div>';
+  var plain = (state.name || 'My') + (isKey ? ' Word Search — Answer Key' : ' Word Search');
+  return pageShell({
+    eyebrow: (isKey ? 'Answer key · ' : 'Word Search & Find · ') + esc(listLabel()) + ' · ' + state.words.length + ' words',
+    title: titleWith(isKey ? 'Word Search — Answer Key' : 'Word Search'), titlePlain: plain,
+    instr: isKey ? 'Answer key — the hidden words are shaded in the grid. Keep it for the teacher or to check work.' : 'Find each word in the grid. Words go across →, down ↓ and diagonally ↘. Tick each word you find.',
+    body: body,
+    page: isKey ? 1 : 0, total: 2,
+    leftFoot: 'sightspark · word search & find'
+  });
+}
+
+function renderPageInner(pack, idx){
+  if (pack === 'flashcards') return flashcardsPage(idx);
+  if (pack === 'bingo') return bingoPage(idx);
+  if (pack === 'tracing') return tracingPage(idx);
+  return searchPage(idx === 1);
+}
+
+/* ============================================================
+   Render: preview, print copy, locked packs, full pack
+   ============================================================ */
+var LOCKED = [
+  { pack:'bingo', page:0, num:'Pack 2', title:'Sight Word Bingo', desc:'4 unique 4×4 boards + caller checklist' },
+  { pack:'tracing', page:0, num:'Pack 3', title:'Light-Gray Tracing & Read', desc:'Solid #bfc6cf trace words · 7 per page · sentence line' },
+  { pack:'search', page:0, num:'Pack 4', title:'Word Search & Find', desc:'Letter grid + word bank + answer key' },
+  { pack:'flashcards', page:1, num:'Pack 1 · Page 2', title:'More cut-out word cards', desc:'8 cards per page — the rest of your word list' }
+];
+
+function fitPreview(){
+  var paper = PAPER[state.paper];
+  var cs = window.getComputedStyle(previewStage);
+  var avail = previewStage.clientWidth - parseFloat(cs.paddingLeft || 0) - parseFloat(cs.paddingRight || 0);
+  if (!(avail > 0)) return;
+  var scale = Math.max(0.2, Math.min(1, avail / paper.w));
+  previewFrame.style.width = (paper.w * scale) + 'px';
+  previewFrame.style.height = (paper.h * scale) + 'px';
+  previewPage.style.transform = 'scale(' + scale + ')';
+}
+
+function fitLocked(){
+  var paper = PAPER[state.paper];
+  var thumbs = lockedGrid.querySelectorAll('.lc-thumb');
+  for (var i = 0; i < thumbs.length; i++){
+    var thumb = thumbs[i];
+    var sc = thumb.querySelector('.lc-scale');
+    if (!sc) continue;
+    var w = thumb.clientWidth || 200;
+    sc.style.transform = 'scale(' + (w / paper.w) + ')';
+  }
+}
+
+function fitFullPack(){
+  if (!state.founder) return;
+  var paper = PAPER[state.paper];
+  var frames = fullPackPages.querySelectorAll('.fb-frame');
+  for (var i = 0; i < frames.length; i++){
+    var fr = frames[i];
+    var pg = fr.querySelector('.wkpage');
+    if (!pg) continue;
+    var w = fr.clientWidth || 600;
+    pg.style.transform = 'scale(' + (w / paper.w) + ')';
+  }
+}
+
+function renderLocked(){
+  var paper = PAPER[state.paper];
+  var html = '';
+  for (var i = 0; i < LOCKED.length; i++){
+    var c = LOCKED[i];
+    var total = pagesFor(c.pack);
+    var idx = Math.min(c.page, total - 1);
+    var inner = renderPageInner(c.pack, idx);
+    var numTxt = c.pack === 'flashcards' ? 'Pack 1 · Page ' + (idx + 1) : c.num;
+    var label = state.founder ? 'Open ' + c.title + ' in the builder' : c.title + ' — unlocked with the $0.99 Founder Pass';
+    html += '<div class="locked-card" role="button" tabindex="0" data-lock-pack="' + c.pack + '" aria-label="' + esc(label) + '">' +
+      '<span class="lc-thumb" style="aspect-ratio:' + paper.w + '/' + paper.h + '"><span class="lc-scale" aria-hidden="true"><div class="wkpage' + (state.bw ? ' bw' : '') + '" style="width:' + paper.w + 'px;height:' + paper.h + 'px">' + inner + '</div></span>' +
+      '<span class="lc-lock"><span class="lock-ic">' + uiIcon('lock', 20) + '</span><span class="lock-txt">Founder Pass</span></span></span>' +
+      '<span class="lc-info"><span class="lc-num">' + esc(numTxt) + '</span><strong>' + esc(c.title) + '</strong><span class="lc-desc">' + esc(c.desc) + '</span></span></div>';
+  }
+  lockedGrid.innerHTML = html;
+  fitLocked();
+}
+
+function renderFullPack(){
+  if (!state.founder){
+    fullPack.hidden = true;
+    fullPackPages.innerHTML = '';
+    printFull.innerHTML = '';
+    return;
+  }
+  var paper = PAPER[state.paper];
+  var pack = state.pack;
+  var total = pagesFor(pack);
+  var genitive = state.name ? state.name + apos(state.name) + ' ' : 'Your ';
+  fullPackTitle.textContent = genitive + state.words.length + '-word ' + PACKS[pack].label + ' pack';
+  fullPackSub.textContent = PACKS[pack].long + ' · ' + total + (total === 1 ? ' page' : ' pages') + ' · ' + paper.label + (state.bw ? ' · B&W ink-saver' : '');
+  printFullLabel.textContent = 'Print all ' + total + (total === 1 ? ' page' : ' pages');
+  fullPackNote.textContent = 'Founder Pass active — every page of this pack is unlocked for this session.';
+
+  var frames = '', prints = '';
+  for (var i = 0; i < total; i++){
+    var inner = renderPageInner(pack, i);
+    frames += '<div class="fb-frame" style="aspect-ratio:' + paper.w + '/' + paper.h + '" data-page="' + (i + 1) + '">' +
+      '<span class="fb-num">Page ' + (i + 1) + ' of ' + total + '</span>' +
+      '<div class="wkpage' + (state.bw ? ' bw' : '') + '" style="width:' + paper.w + 'px;height:' + paper.h + 'px">' + inner + '</div></div>';
+    prints += '<div class="wkpage' + (state.bw ? ' bw' : '') + '" style="width:' + paper.w + 'px;height:' + paper.h + 'px">' + inner + '</div>';
+  }
+  fullPackPages.innerHTML = frames;
+  printFull.innerHTML = prints;
+  fullPack.hidden = false;
+  fitFullPack();
+}
+
+function syncControls(){
+  var presets = document.querySelectorAll('.preset-opt');
+  for (var i = 0; i < presets.length; i++){
+    presets[i].setAttribute('aria-pressed', presets[i].dataset.preset === state.preset ? 'true' : 'false');
+  }
+  var packs = document.querySelectorAll('.pack-opt');
+  for (var j = 0; j < packs.length; j++){
+    packs[j].setAttribute('aria-pressed', packs[j].dataset.pack === state.pack ? 'true' : 'false');
+    var locked = !state.founder && packs[j].dataset.pack !== 'flashcards';
+    packs[j].dataset.locked = locked ? 'true' : 'false';
+  }
+  var papers = document.querySelectorAll('.seg-paper button');
+  for (var k = 0; k < papers.length; k++){
+    papers[k].setAttribute('aria-pressed', papers[k].dataset.paper === state.paper ? 'true' : 'false');
+  }
+  vowelToggle.checked = state.vowel;
+  bwToggle.checked = state.bw;
+  presetTag.textContent = state.preset === 'custom' ? 'Custom list' : PRESETS[state.preset].label;
+  shuffleBtn.hidden = !(state.pack === 'bingo' && state.founder);
+  newPuzzleBtn.hidden = !(state.pack === 'search' && state.founder);
+}
+
+function refresh(){
+  document.body.dataset.paper = state.paper;
+  document.body.dataset.bw = state.bw ? '1' : '0';
+  var paper = PAPER[state.paper];
+  pageRule.textContent = '@page { size: ' + paper.rule + '; margin: 0; }';
+
+  if (!state.ws) state.ws = buildWordSearch(state.words);
+  if (!state.bingoBoards.length) buildBingoBoards();
+
+  var pack = state.pack;
+  var total = pagesFor(pack);
+  var cls = 'wkpage' + (state.bw ? ' bw' : '');
+  var inner = renderPageInner(pack, 0);
+
+  previewPage.className = cls;
+  previewPage.style.width = paper.w + 'px';
+  previewPage.style.height = paper.h + 'px';
+  previewPage.dataset.pack = pack;
+  previewPage.dataset.page = '1';
+  previewPage.innerHTML = inner;
+
+  printPage.className = cls;
+  printPage.style.width = paper.w + 'px';
+  printPage.style.height = paper.h + 'px';
+  printPage.innerHTML = inner;
+
+  previewLabel.textContent = (state.founder ? 'Founder Pass · ' : 'Free preview · ') + 'Page 1 of ' + total;
+  printBtnLabel.textContent = state.founder ? 'Print this page' : 'Test Print Sample Page';
+
+  var summary = (state.name || 'Your child') + ' · ' + listLabel() + ' · ' + PACKS[pack].label + ' · ' + paper.label + (state.bw ? ' · B&W ink-saver' : '');
+  previewSummary.textContent = summary;
+
+  var genitive = state.name ? state.name + apos(state.name) : 'Your';
+  unlockLine.textContent = genitive + ' ' + state.words.length + '-word pack is ready to unlock — 4 printable packs (flashcards, 4×4 bingo, tracing & word search), every page, US Letter or A4. The Founder Pass ($0.99 one-time) unlocks all 4 packs plus unlimited custom word sets, forever — no subscription.';
+
+  renderLocked();
+  renderFullPack();
+  fitPreview();
+}
+
+/* ============================================================
+   Word / preset change handlers
+   ============================================================ */
+function regenerateData(){
+  state.bingoBoards = [];
+  buildBingoBoards();
+  state.ws = buildWordSearch(state.words);
+}
+
+function selectPreset(key){
+  var p = PRESETS[key];
+  if (!p) return;
+  state.preset = key;
+  state.words = p.words.slice();
+  customWords.value = state.words.join(', ');
+  regenerateData();
+  updateWordMeta({ words: state.words, total: state.words.length, dup: 0, truncated: 0, invalid: 0 }, 'preset');
+  syncControls();
+  refresh();
+}
+
+function handleCustomInput(){
+  var res = parseWords(customWords.value);
+  state.preset = 'custom';
+  if (res.words.length >= 4){
+    state.words = res.words;
+    regenerateData();
+    updateWordMeta(res, 'custom');
+    syncControls();
+    refresh();
+  } else {
+    updateWordMeta(res, 'custom');
+    syncControls();
+  }
+}
+
+function setPack(pack){
+  if (!PACKS[pack]) return;
+  if (!state.founder && pack !== 'flashcards'){ openCheckout(); return; }
+  state.pack = pack;
+  syncControls();
+  refresh();
+}
+
+function setFounder(on){
+  state.founder = !!on;
+  document.body.classList.toggle('founder', state.founder);
+  founderBanner.hidden = !state.founder;
+  if (state.founder){
+    lockedEyebrow.textContent = 'All 4 printable packs · unlocked';
+    lockedTitle.textContent = 'Every pack is open — tap one to load it in the builder';
+    lockedNote.textContent = 'Founder Pass active — click any pack to preview it live, then print it, or print the whole pack below.';
+    unlockBanner.hidden = true;
+  } else {
+    lockedEyebrow.textContent = 'Packs & pages inside';
+    lockedTitle.textContent = 'Three more packs + every page, unlocked';
+    lockedNote.textContent = 'Free preview shows page 1 of Flashcards. The Founder Pass unlocks all 4 printable packs — every page, every word set.';
+    unlockBanner.hidden = false;
+    state.pack = 'flashcards';
+  }
+  syncControls();
+  refresh();
+}
+
+/* ============================================================
+   Printing
+   ============================================================ */
+function printCurrent(){
+  document.body.classList.remove('print-full');
+  window.print();
+}
+function printAll(){
+  if (!state.founder || !printFull.innerHTML) return;
+  document.body.classList.add('print-full');
+  window.print();
+  setTimeout(function(){ document.body.classList.remove('print-full'); }, 400);
+}
+
+/* ============================================================
+   Modals
+   ============================================================ */
+function anyModalOpen(){
+  return !checkoutBackdrop.hidden || !privacyBackdrop.hidden || !termsBackdrop.hidden;
+}
+function syncScrollLock(){
+  document.documentElement.classList.toggle('modal-open', anyModalOpen());
+}
+function openBackdrop(bd){ bd.hidden = false; syncScrollLock(); }
+function closeBackdrop(bd){ bd.hidden = true; syncScrollLock(); }
+function openPolicy(name){
+  var target = name === 'terms' ? termsBackdrop : privacyBackdrop;
+  var other = name === 'terms' ? privacyBackdrop : termsBackdrop;
+  if (!target) return;
+  if (other && !other.hidden) other.hidden = true;
+  openBackdrop(target);
+  var modal = target.querySelector('.modal');
+  try { modal.scrollTop = 0; } catch(e){}
+  try { modal.focus({ preventScroll:true }); } catch(e){}
+}
+
+function getLeads(){
+  try {
+    var raw = localStorage.getItem(LS_KEY);
+    var arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  } catch(e){ return []; }
+}
+function saveLeads(arr){
+  try { localStorage.setItem(LS_KEY, JSON.stringify(arr)); } catch(e){}
+}
+function getLastEmail(){
+  try { return localStorage.getItem(LS_EMAIL) || ''; } catch(e){ return ''; }
+}
+function setLastEmail(v){
+  try { localStorage.setItem(LS_EMAIL, v); } catch(e){}
+}
+
+function openCheckout(){
+  /* Live checkout: when CHECKOUT_CONFIG.creemUrl is set, send the visitor straight to Creem. */
+  if (CHECKOUT_CONFIG.creemUrl){
+    window.location.href = CHECKOUT_CONFIG.creemUrl;
+    return;
+  }
+  coPackName.textContent = (state.name ? state.name + apos(state.name) : 'all 4 printable') + ' Founder Pass';
+  coSubtitle.textContent = listLabel() + ' · ' + state.words.length + ' words · ' + PACKS[state.pack].label + ' · ' + PAPER[state.paper].label;
+  coFormView.hidden = false;
+  coSuccessView.hidden = true;
+  coError.hidden = true;
+  coEmail.value = getLastEmail();
+  openBackdrop(checkoutBackdrop);
+  var modal = $('checkoutModal');
+  try { modal.scrollTop = 0; } catch(e){}
+  try { modal.focus({ preventScroll:true }); } catch(e){}
+}
+
+/* ============================================================
+   Event wiring
+   ============================================================ */
+hydrate();
+
+/* presets */
+document.querySelectorAll('.preset-opt').forEach(function(btn){
+  btn.addEventListener('click', function(){ selectPreset(btn.dataset.preset); });
+});
+
+/* custom word list */
+customWords.value = state.words.join(', ');
+customWords.addEventListener('input', handleCustomInput);
+updateWordMeta({ words: state.words, total: state.words.length, dup: 0, truncated: 0, invalid: 0 }, 'preset');
+
+/* name */
+nameInput.addEventListener('input', function(){
+  state.name = cleanName(nameInput.value);
+  refresh();
+});
+
+/* pack buttons */
+document.querySelectorAll('.pack-opt').forEach(function(btn){
+  btn.addEventListener('click', function(){ setPack(btn.dataset.pack); });
+});
+
+/* switches */
+vowelToggle.addEventListener('change', function(){
+  state.vowel = !!vowelToggle.checked;
+  refresh();
+});
+bwToggle.addEventListener('change', function(){
+  state.bw = !!bwToggle.checked;
+  refresh();
+});
+
+/* paper */
+document.querySelectorAll('.seg-paper button').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    state.paper = btn.dataset.paper;
+    syncControls();
+    refresh();
+  });
+});
+
+/* preview bar actions */
+printBtn.addEventListener('click', printCurrent);
+printFullBtn.addEventListener('click', printAll);
+shuffleBtn.addEventListener('click', function(){
+  buildBingoBoards();
+  refresh();
+});
+newPuzzleBtn.addEventListener('click', function(){
+  state.ws = buildWordSearch(state.words);
+  refresh();
+});
+$('fullBackBtn').addEventListener('click', function(){
+  var b = $('builder');
+  try { b.scrollIntoView({ behavior:'smooth', block:'start' }); } catch(e){ b.scrollIntoView(); }
+});
+
+/* locked cards */
+function handleLockedCard(card){
+  var pack = card.dataset.lockPack;
+  if (state.founder){
+    setPack(pack);
+    var b = $('builder');
+    try { b.scrollIntoView({ behavior:'smooth', block:'start' }); } catch(e){ b.scrollIntoView(); }
+  } else {
+    openCheckout();
+  }
+}
+lockedGrid.addEventListener('click', function(e){
+  var card = e.target.closest ? e.target.closest('[data-lock-pack]') : null;
+  if (card) handleLockedCard(card);
+});
+lockedGrid.addEventListener('keydown', function(e){
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  var card = e.target.closest ? e.target.closest('[data-lock-pack]') : null;
+  if (card){ e.preventDefault(); handleLockedCard(card); }
+});
+
+/* global click delegation */
+document.addEventListener('click', function(e){
+  var opener = e.target.closest ? e.target.closest('.js-open-checkout') : null;
+  if (opener){ e.preventDefault(); openCheckout(); return; }
+  var policyOpener = e.target.closest ? e.target.closest('.js-open-policy') : null;
+  if (policyOpener){ e.preventDefault(); openPolicy(policyOpener.dataset.policy); return; }
+  var closer = e.target.closest ? e.target.closest('[data-close-checkout]') : null;
+  if (closer){ closeBackdrop(checkoutBackdrop); return; }
+  var policyCloser = e.target.closest ? e.target.closest('[data-close-policy]') : null;
+  if (policyCloser){
+    if (!privacyBackdrop.hidden) closeBackdrop(privacyBackdrop);
+    if (!termsBackdrop.hidden) closeBackdrop(termsBackdrop);
+    return;
+  }
+});
+
+checkoutBackdrop.addEventListener('mousedown', function(e){ if (e.target === checkoutBackdrop) closeBackdrop(checkoutBackdrop); });
+privacyBackdrop.addEventListener('mousedown', function(e){ if (e.target === privacyBackdrop) closeBackdrop(privacyBackdrop); });
+termsBackdrop.addEventListener('mousedown', function(e){ if (e.target === termsBackdrop) closeBackdrop(termsBackdrop); });
+
+document.addEventListener('keydown', function(e){
+  if (e.key !== 'Escape') return;
+  if (!privacyBackdrop.hidden) closeBackdrop(privacyBackdrop);
+  else if (!termsBackdrop.hidden) closeBackdrop(termsBackdrop);
+  else if (!checkoutBackdrop.hidden) closeBackdrop(checkoutBackdrop);
+});
+
+/* checkout form (waitlist while checkout link is being connected) */
+coForm.addEventListener('submit', function(e){
+  e.preventDefault();
+  var email = coEmail.value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
+    coError.hidden = false;
+    coEmail.focus();
+    return;
+  }
+  coError.hidden = true;
+  var lead = {
+    email: email,
+    plan: 'Founder Pass',
+    price: '$0.99',
+    list: listLabel(),
+    words: state.words.length,
+    pack: PACKS[state.pack].label,
+    paper: PAPER[state.paper].label,
+    ts: new Date().toISOString()
+  };
+  var leads = getLeads().filter(function(l){ return String(l.email || '').toLowerCase() !== email.toLowerCase(); });
+  leads.push(lead);
+  saveLeads(leads);
+  setLastEmail(email);
+
+  coSuccessEmail.textContent = email;
+  coSuccessLine.innerHTML = 'We saved your email for the <strong>Founder Pass</strong> ($0.99, one-time). Nothing was charged today.';
+  coFormView.hidden = true;
+  coSuccessView.hidden = false;
+  try { $('checkoutModal').scrollTop = 0; } catch(err){}
+});
+
+$('openFounderDemoBtn').addEventListener('click', function(){
+  closeBackdrop(checkoutBackdrop);
+  setFounder(true);
+  var b = $('builder');
+  try { b.scrollIntoView({ behavior:'smooth', block:'start' }); } catch(e){ b.scrollIntoView(); }
+});
+
+/* resize */
+window.addEventListener('resize', function(){
+  fitPreview();
+  fitLocked();
+  fitFullPack();
+});
+
+/* ============================================================
+   Init
+   ============================================================ */
+syncControls();
+refresh();
+
+if (document.fonts && document.fonts.ready){
+  document.fonts.ready.then(function(){ fitPreview(); fitLocked(); fitFullPack(); });
+}
+window.addEventListener('load', function(){
+  fitPreview();
+  fitLocked();
+  fitFullPack();
+  /* ?founder=1 unlocks all 4 pack modes, every page & unlimited printing with a banner notice. */
+  try {
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('founder') === '1'){
+      setFounder(true);
+    }
+  } catch(e){}
+});
+
+/* small public API for debugging / QA */
+window.SightSpark = {
+  getState: function(){ return state; },
+  getPresets: function(){ return PRESETS; },
+  getBingoBoards: function(){ return state.bingoBoards; },
+  shuffleBingo: function(){ buildBingoBoards(); refresh(); return state.bingoBoards; },
+  setFounder: setFounder,
+  pagesFor: pagesFor
+};
+})();
+</script>
+</body>
+</html>
