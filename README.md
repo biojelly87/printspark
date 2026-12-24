@@ -2,7 +2,7 @@
 
 **20-page printable workbooks · Unlimited generations forever for $1.99 one-time.**
 
-Live demo: https://biojelly87.github.io/printspark/
+Live site: https://printspark.site/ · ReadSpark: https://printspark.site/read/
 
 PrintSpark is a working single-page app. Pick a child's name, age, theme, pack type and paper size and page 1 of a 20-page workbook renders instantly as a real, print-ready page (US Letter or A4).
 
@@ -23,7 +23,8 @@ PrintSpark is a working single-page app. Pick a child's name, age, theme, pack t
 
 ## Checkout & validation mode
 
-- `CHECKOUT_CONFIG = { lemonSqueezyUrl: '' }` — paste a Creem checkout URL between the quotes to send visitors straight to live checkout. While empty, the validation modal runs.
+- `CHECKOUT_CONFIG = { creemUrl: 'https://www.creem.io/product/prod_39SW5moWkfyzRfxHlHTAYV' }` — live Creem payment link for the $1.99 Founder Pass (Return URL `https://printspark.site/?founder=1`). Every `$1.99 Founder Pass` button opens Creem checkout directly. While empty, the validation modal runs (demo mode).
+- `read/index.html` (ReadSpark) uses `CHECKOUT_CONFIG = { creemUrl: 'https://www.creem.io/product/prod_4872VYJ2LH2MmAhryIWp1O' }` — live Creem payment link for the ReadSpark $1.99 Founder Pass (Return URL `https://printspark.site/read/?founder=1`).
 - Validation checkout never asks for card details and processes no payment. Submitting an email stores a reservation in the visitor's browser (`localStorage: printspark_leads`), unlocks the 20-page workbook demo for the session, and shows a launch-alert confirmation with a free first-pack coupon code (`PRESPARK-FREE`). The footer's "Pre-launch admin" opens the local lead list with CSV export (`PrintSparkAdmin.exportCsv()`, `PrintSparkAdmin.getLeads()`).
 
 Pricing shown: Founder Pass **$1.99** (one-time, Early-Bird Launch Price · Lifetime Unlimited Template Workbooks · No Subscription).

@@ -974,8 +974,8 @@ footer{background:#131D30;color:#93A0B5;padding:38px 24px 30px;font-size:13.5px}
           <p class="faq-a">ChatGPT gives you text that you then have to lay out yourself. PrintSpark renders a real, print-tested page: pictures and boxes stay aligned, the page size matches your printer, and the child’s name and theme carry through every page. Plus it’s $1.99 once instead of a monthly subscription.</p>
         </details>
         <details class="faq">
-          <summary>What happens after I reserve my Founder Pass today?</summary>
-          <p class="faq-a">Today’s checkout is in validation mode — no payment is taken and we never ask for card details. Leave your email and you can preview the full 20-page workbook right away, plus get one launch alert when live checkout (Creem) opens and a free first-pack coupon for being early.</p>
+          <summary>Is checkout live? What happens after I pay?</summary>
+          <p class="faq-a">Yes — checkout is live. Any $1.99 Founder Pass button opens secure checkout by Creem, our Merchant of Record, who collects payment and handles applicable taxes. After payment you are returned to PrintSpark in Founder mode, where all 20 pages of every workbook are unlocked for unlimited generations.</p>
         </details>
         <details class="faq">
           <summary>Can teachers and homeschoolers use it?</summary>
@@ -1023,7 +1023,7 @@ footer{background:#131D30;color:#93A0B5;padding:38px 24px 30px;font-size:13.5px}
       </nav>
     </div>
     <div class="foot-meta">
-      <p>PrintSpark is in pre-launch. Checkout runs in validation mode — no payment is collected and no card details are ever requested.</p>
+      <p>Checkout is live via Creem (Merchant of Record). Founder Pass is $1.99 one-time in USD — applicable taxes are added at checkout.</p>
       <button type="button" class="admin-link" id="adminToggle">Pre-launch admin</button>
     </div>
   </div>
@@ -1357,9 +1357,10 @@ var PLANS = {
   founder:{ name:'Founder Pass', price:'$1.99', note:'Early-Bird Launch Price · Lifetime Unlimited Template Workbooks' }
 };
 
-/* Live checkout hook — paste your Creem checkout URL between the quotes to switch
-   from validation mode to real checkout. While empty, the validation modal runs. */
-var CHECKOUT_CONFIG = { lemonSqueezyUrl: '' };
+/* Live checkout — Creem payment link for the $1.99 Founder Pass. When set, every
+   $1.99 Founder Pass button sends the visitor straight to secure Creem checkout.
+   After payment Creem returns them to ?founder=1 in Founder mode. */
+var CHECKOUT_CONFIG = { creemUrl: 'https://www.creem.io/product/prod_39SW5moWkfyzRfxHlHTAYV' };
 var COUPON = 'PRESPARK-FREE';
 var LS_KEY = 'printspark_leads';
 var LS_EMAIL = 'printspark_last_email';
@@ -2509,17 +2510,9 @@ document.querySelectorAll('.plan-opt').forEach(function(opt){
 function openCheckout(page){
   var st = currentState();
   var th = THEMES[st.theme];
-  /* Live checkout: when CHECKOUT_CONFIG.lemonSqueezyUrl is set, send the visitor there immediately. */
-  if (CHECKOUT_CONFIG.lemonSqueezyUrl){
-    var base = CHECKOUT_CONFIG.lemonSqueezyUrl;
-    try {
-      var u = new URL(base, window.location.href);
-      u.searchParams.set('checkout[custom][child]', st.name || '');
-      u.searchParams.set('checkout[custom][age]', AGE_LABEL[st.age]);
-      u.searchParams.set('checkout[custom][theme]', th.label);
-      u.searchParams.set('checkout[custom][pack]', PACKS[st.pack].label);
-      window.location.href = u.toString();
-    } catch(e){ window.location.href = base; }
+  /* Live checkout: when CHECKOUT_CONFIG.creemUrl is set, send the visitor straight to Creem. */
+  if (CHECKOUT_CONFIG.creemUrl){
+    window.location.href = CHECKOUT_CONFIG.creemUrl;
     return;
   }
   coWorkbookName.textContent = (st.name ? st.name + apos(st.name) : 'your child’s') + ' Founder Pass';
