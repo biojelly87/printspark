@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QuizSpark — 5-Minute Timed Math Drills &amp; Auto Answer Keys (Pre-K to Grade 4)</title>
-<meta name="description" content="QuizSpark turns your child's name, level and operation mix into a print-ready 5-minute math drill on US Letter or A4 — with subtraction that never goes negative and division that always comes out exact. Preview Page 1 free — unlock auto answer keys, 5-Day Week Packets and a score tracker with the $0.99 Founder Pass, one time, no subscription.">
+<title>QuizSpark — 5-Minute Timed Math Drills &amp; Auto Answer Keys (100% Free)</title>
+<meta name="description" content="QuizSpark turns your child's name, level and operation mix into a print-ready 5-minute math drill on US Letter or A4 — with subtraction that never goes negative and division that always comes out exact. 100% free — Page 1, auto answer keys on Page 2, 5-Day Week Packets and a printable score tracker, no signup, no email, no watermark.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
@@ -83,9 +83,8 @@ img,svg{display:block}
 .nav-links a{color:var(--navy-2);text-decoration:none;font-weight:500;font-size:15px}
 .nav-links a:hover{color:var(--coral)}
 .nav-cta{margin-left:auto;display:flex;align-items:center;gap:14px}
-.nav-price{font-size:13.5px;color:var(--muted);font-weight:500}
-.nav-price strong{color:var(--navy)}
-.founder-pill{display:inline-flex;align-items:center;gap:5px;background:var(--sage-soft);color:#2F5A43;border:1px solid #CBDFCF;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;white-space:nowrap}
+.nav-free{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#2F5A43;background:var(--sage-soft);border:1px solid #C9DFCF;border-radius:999px;padding:5px 11px;white-space:nowrap}
+.nav-free svg{width:12px;height:12px}
 
 /* ============================================================
    Hero
@@ -130,8 +129,8 @@ img,svg{display:block}
 .hv-badge-1{top:34px;right:0;transform:rotate(3deg)}
 .hv-badge-1 svg{color:var(--coral)}
 .hv-badge-2{bottom:24px;left:0;transform:rotate(-3deg);padding:9px 16px}
-.hv-price{font-family:var(--font-display);font-size:26px;font-weight:700;color:var(--coral);line-height:1}
-.hv-price-sub{font-size:10.5px;line-height:1.25;color:var(--muted);font-weight:600}
+.hv-free{font-family:var(--font-display);font-size:26px;font-weight:700;color:#2F5A43;line-height:1}
+.hv-free-sub{font-size:10.5px;line-height:1.25;color:var(--muted);font-weight:600}
 
 /* feature strip */
 .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper)}
@@ -176,16 +175,13 @@ img,svg{display:block}
 .switch-stack{display:flex;flex-direction:column;gap:8px}
 .switch-row{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line-2);background:#fff;border-radius:14px;padding:10px 12px;cursor:pointer;width:100%;text-align:left;font-family:var(--font-body);color:var(--navy);transition:border-color .15s,box-shadow .15s,background .15s}
 .switch-row[aria-checked="true"]{border-color:var(--sage);box-shadow:0 0 0 3px rgba(111,154,126,.15);background:#FCFDFB}
-.switch-row.locked{border-style:dashed;background:#FBF8F2}
 .switch{width:42px;height:24px;border-radius:999px;background:#E3D9C9;position:relative;flex:none;transition:background .15s}
 .switch::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(27,42,69,.25);transition:transform .15s}
 .switch-row[aria-checked="true"] .switch{background:var(--sage)}
 .switch-row[aria-checked="true"] .switch::after{transform:translateX(18px)}
-.with-lock{display:inline-flex;align-items:center;gap:7px}
 .sw-text{flex:1;min-width:0}
 .sw-text strong{display:block;font-size:14px;font-weight:700;line-height:1.25}
 .sw-text small{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--muted);line-height:1.35}
-.switch-row.locked .sw-text small{color:#9A6A1C;font-weight:700}
 .gen-btn{width:100%;padding:15px 20px;font-size:16px}
 .gen-note{font-size:12px;color:var(--muted);text-align:center;margin:9px 0 0;line-height:1.45}
 
@@ -201,25 +197,7 @@ img,svg{display:block}
 .preview-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);font-weight:500}
 .preview-foot .preview-tip{color:var(--sage);font-weight:600}
 
-/* ---------- Locked strip ---------- */
-.locked-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:48px 0 18px}
-.locked-head h3{font-size:clamp(23px,2.4vw,30px);margin-top:6px}
-.locked-note{font-size:14px;color:var(--muted);max-width:430px}
-.locked-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.locked-card{position:relative;display:grid;grid-template-columns:126px minmax(0,1fr);gap:0;background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-align:left;cursor:pointer;padding:0;transition:transform .18s ease,box-shadow .18s ease;font-family:var(--font-body);color:var(--navy)}
-.locked-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
-.locked-card:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
-.lc-thumb{position:relative;display:block;background:#EFE7D9;overflow:hidden;border-right:1px solid var(--line)}
-.lc-scale{position:absolute;left:0;top:0;transform-origin:top left;display:block;filter:blur(2.2px) saturate(.95);opacity:.72;pointer-events:none}
-.lc-scale .wkpage{position:relative}
-.lc-lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:linear-gradient(180deg,rgba(250,245,236,.05),rgba(250,245,236,.55))}
-.lock-ic{width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:var(--shadow-sm);color:var(--coral)}
-.lc-info{display:flex;flex-direction:column;padding:15px 16px 14px 15px;min-width:0}
-.lc-num{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--coral)}
-.lc-info strong{font-family:var(--font-display);font-weight:600;font-size:18px;letter-spacing:-.01em;margin-top:3px;line-height:1.15}
-.lc-desc{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.45}
-.lc-chip{margin-top:auto;padding-top:10px;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--navy-2)}
-
+/* ---------- Free banner ---------- */
 .unlock-banner{margin-top:22px;background:var(--navy);color:#fff;border-radius:24px;padding:26px 30px;display:flex;align-items:center;gap:24px;justify-content:space-between;flex-wrap:wrap;box-shadow:var(--shadow-md)}
 .unlock-banner > div:first-child{flex:1 1 480px;min-width:0}
 .unlock-banner h3{font-family:var(--font-display);font-weight:600;font-size:26px;color:#fff;margin:0 0 5px}
@@ -228,7 +206,7 @@ img,svg{display:block}
 .ub-alt{font-size:12.5px;color:#B7C3D6}
 .ub-alt strong{color:var(--butter)}
 
-/* ---------- Founder · 5-Day Week Packet ---------- */
+/* ---------- Free · 5-Day Week Packet ---------- */
 .week-sec{background:var(--cream-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .week-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;margin:-16px 0 28px}
 .week-note{font-size:12.5px;color:var(--muted)}
@@ -340,41 +318,6 @@ footer{background:#131D30;color:#93A0B5;padding:38px 24px 30px;font-size:13.5px}
 .modal h2{font-size:28px;margin:6px 0 6px;padding-right:40px;line-height:1.12}
 .modal-sub{color:var(--muted);font-size:14.5px;margin-bottom:16px}
 .modal-sub strong{color:var(--navy)}
-.demo-note{display:flex;gap:10px;background:var(--butter-soft);border:1px solid var(--butter-line);color:#614610;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.5;margin-bottom:18px}
-.demo-note svg{flex:none;margin-top:2px;color:#A27212}
-.demo-note strong{color:#4A350A}
-.plan-options{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
-.plan-opt{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line-2);border-radius:16px;padding:15px 16px 14px;cursor:pointer;position:relative;background:#fff;transition:border-color .15s,box-shadow .15s,background .15s}
-.plan-opt input{position:absolute;opacity:0;pointer-events:none}
-.plan-opt.selected{border-color:var(--coral);background:#FFF9F6;box-shadow:0 0 0 4px rgba(242,104,74,.10)}
-.plan-radio{width:22px;height:22px;border-radius:50%;border:2px solid var(--line-2);flex:none;margin-top:2px;display:grid;place-items:center;background:#fff}
-.plan-opt.selected .plan-radio{border-color:var(--coral)}
-.plan-opt.selected .plan-radio::after{content:'';width:11px;height:11px;border-radius:50%;background:var(--coral)}
-.plan-body{display:block;flex:1;min-width:0}
-.plan-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.plan-name{font-weight:700;font-size:16.5px}
-.plan-price{font-family:var(--font-display);font-weight:700;font-size:25px;line-height:1;text-align:right;flex:none}
-.plan-price small{display:block;font-family:var(--font-body);font-weight:500;font-size:11px;color:var(--muted);margin-top:3px}
-.plan-sub{display:block;font-size:13.5px;color:var(--muted);margin-top:4px;line-height:1.4}
-.plan-perk{display:inline-block;font-size:11.5px;font-weight:600;color:#3F6B51;background:var(--sage-soft);border-radius:999px;padding:2px 9px;margin-top:6px}
-.plan-flag{display:inline-block;font-family:var(--font-body);font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8A5A12;background:var(--butter-soft);border:1px solid var(--butter-line);border-radius:999px;padding:2px 7px;margin-left:6px;vertical-align:3px;white-space:nowrap}
-.founder-fine{margin:-6px 0 16px;font-size:12.5px;line-height:1.55;color:var(--navy-2);background:var(--sage-soft);border:1px solid #CBDFCF;border-radius:12px;padding:10px 12px}
-.founder-fine strong{color:#2F5A43}
-.form-err{color:#C0392B;font-size:13px;font-weight:600;margin:6px 0 0}
-.co-submit{width:100%;margin-top:14px;white-space:normal;line-height:1.25}
-.co-fine{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5;text-align:center}
-.co-fine code{background:#F0E9DD;border-radius:4px;padding:1px 5px;font-size:11.5px}
-.text-link{color:var(--coral-dark);font-weight:600;background:none;border:0;padding:0;font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
-
-#coSuccessView{text-align:left}
-.success-ic{width:56px;height:56px;border-radius:50%;background:var(--sage-soft);color:#3F6B51;display:grid;place-items:center;margin-bottom:12px}
-.success-email{font-weight:700;font-size:16px;color:var(--navy);margin:0 0 6px;word-break:break-all}
-.success-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 6px}
-.success-card{border:1.5px solid var(--line);border-radius:16px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
-.success-card strong{color:var(--navy);font-size:14.5px}
-.sc-ic{width:34px;height:34px;border-radius:10px;background:var(--coral-soft);color:var(--coral);display:grid;place-items:center;margin-bottom:4px}
-.success-card:nth-child(2) .sc-ic{background:var(--butter-soft);color:#A27212}
-#coCoupon{display:inline-block;font-family:var(--font-display);font-weight:700;font-size:16px;letter-spacing:.03em;color:var(--navy);background:var(--butter-soft);border:1.5px dashed #D9B665;border-radius:8px;padding:3px 9px;margin-top:3px}
 
 /* ---------- Policy modals ---------- */
 .modal-policy{width:min(720px,100%)}
@@ -501,14 +444,12 @@ table.tr-table{width:100%;border-collapse:separate;border-spacing:0;border:1.5px
   .hero-visual{width:100%;max-width:520px;margin:0 auto}
   .builder-card{grid-template-columns:1fr}
   .builder-controls{border-right:0;border-bottom:1px solid var(--line)}
-  .locked-grid{grid-template-columns:1fr 1fr}
   .packet-list{grid-template-columns:repeat(3,minmax(0,1fr))}
   .why-grid,.steps-grid{grid-template-columns:1fr}
 }
 @media (max-width:760px){
   .nav-in{padding:11px 16px;gap:12px}
-  .nav-price{display:none}
-  .founder-pill{display:none}
+  .nav-free{display:none}
   .nav-cta .btn{padding:10px 16px;font-size:13.5px}
   .section{padding:64px 16px}
   .section-in{padding:0}
@@ -528,8 +469,6 @@ table.tr-table{width:100%;border-collapse:separate;border-spacing:0;border:1.5px
   .builder-controls{padding:18px 16px 20px;gap:18px}
   .builder-preview{padding:14px 12px 16px}
   .preview-stage{padding:12px 10px;border-radius:14px}
-  .locked-grid{grid-template-columns:1fr}
-  .locked-card{grid-template-columns:112px minmax(0,1fr)}
   .unlock-banner{padding:20px;border-radius:20px}
   .unlock-banner h3{font-size:22px}
   .ub-actions{align-items:stretch;width:100%}
@@ -543,7 +482,6 @@ table.tr-table{width:100%;border-collapse:separate;border-spacing:0;border:1.5px
   .modal{padding:24px 18px 20px;border-radius:22px;max-height:calc(100vh - 24px)}
   .modal-backdrop{padding:12px}
   .modal h2{font-size:24px}
-  .success-grid{grid-template-columns:1fr}
   .foot-in{flex-direction:column;gap:20px}
   .cta-band{padding:60px 16px}
 }
@@ -554,7 +492,7 @@ table.tr-table{width:100%;border-collapse:separate;border-spacing:0;border:1.5px
   .hv-back-2{transform:rotate(-7deg) translate(-18px,14px)}
   .hv-badge-1{font-size:11.5px;padding:7px 10px}
   .hv-badge-2{padding:8px 12px}
-  .hv-price{font-size:23px}
+  .hv-free{font-size:23px}
   .seg-levels{flex-wrap:wrap}
   .seg-levels button{flex:1 1 29%;min-height:40px}
 }
@@ -582,9 +520,8 @@ table.tr-table{width:100%;border-collapse:separate;border-spacing:0;border:1.5px
       <a href="#faq">FAQ</a>
     </nav>
     <div class="nav-cta">
-      <span class="founder-pill" id="founderFlag" hidden><span data-ui="check" data-size="12"></span> Founder preview</span>
-      <span class="nav-price"><strong>$0.99</strong> Founder Pass · one-time</span>
-      <a class="btn btn-coral" href="#builder">Try free preview</a>
+      <span class="nav-free"><span data-ui="gift" data-size="12"></span> 100% free</span>
+      <a class="btn btn-coral" href="#builder">Make my free drill</a>
     </div>
   </div>
 </header>
@@ -595,14 +532,14 @@ table.tr-table{width:100%;border-collapse:separate;border-spacing:0;border:1.5px
     <div class="hero-copy">
       <span class="hero-chip"><span class="dot"><span data-ui="spark" data-size="13"></span></span> 5-minute timed math drills · Pre-K to Grade 4</span>
       <h1>Five-minute math drills, with the <em>answer key already done.</em></h1>
-      <p class="lead">Type your child’s name, pick a level from Pre-K–K to Grade 4, and watch a real, print-ready math drill appear. <strong>Preview Page 1 free</strong> — then unlock <strong>auto answer keys, 5-Day Week Packets and a printable score tracker</strong> with the <strong>$0.99 Founder Pass, once.</strong></p>
+      <p class="lead">Type your child’s name, pick a level from Pre-K–K to Grade 4, and watch a real, print-ready math drill appear. <strong>Every drill is free</strong> — auto answer keys on Page 2, 5-Day Week Packets and a printable score tracker, unlimited printing, no signup, no email.</p>
       <div class="hero-ctas">
         <a class="btn btn-coral btn-lg" href="#builder">Build my free drill</a>
         <a class="btn btn-ghost btn-lg" href="#how">See how it works</a>
       </div>
       <div class="hero-pills">
-        <span class="pill"><span data-ui="check" data-size="14"></span> $0.99 Founder Pass · one-time</span>
-        <span class="pill"><span data-ui="check" data-size="14"></span> No subscription</span>
+        <span class="pill"><span data-ui="check" data-size="14"></span> 100% free · no paywall</span>
+        <span class="pill"><span data-ui="check" data-size="14"></span> No signup · no email</span>
         <span class="pill"><span data-ui="check" data-size="14"></span> US Letter &amp; A4</span>
         <span class="pill"><span data-ui="check" data-size="14"></span> Never negative · never a remainder</span>
         <span class="pill"><span data-ui="check" data-size="14"></span> 12 · 20 · 30 problems</span>
@@ -637,8 +574,8 @@ table.tr-table{width:100%;border-collapse:separate;border-spacing:0;border:1.5px
       </div>
       <div class="hv-badge hv-badge-1"><span data-ui="check" data-size="17"></span> Answer key included</div>
       <div class="hv-badge hv-badge-2">
-        <span class="hv-price">$0.99</span>
-        <span class="hv-price-sub">Founder Pass<br>one-time</span>
+        <span class="hv-free">Free</span>
+        <span class="hv-free-sub">Every drill unlocked<br>no signup, no email</span>
       </div>
     </div>
   </section>
@@ -658,9 +595,9 @@ table.tr-table{width:100%;border-collapse:separate;border-spacing:0;border:1.5px
   <section class="section" id="builder">
     <div class="section-in">
       <div class="sec-head">
-        <span class="sec-eyebrow">Free live preview</span>
+        <span class="sec-eyebrow">Free live builder</span>
         <h2>Build a 5-minute math drill</h2>
-        <p>Type a name, pick a level, an operation mix and a timer — Page 1 redraws instantly, exactly as it will print.</p>
+        <p>Type a name, pick a level, an operation mix and a timer — Page 1 and its answer key redraw instantly, exactly as they will print.</p>
       </div>
 
       <div class="builder-card">
@@ -739,10 +676,9 @@ table.tr-table{width:100%;border-collapse:separate;border-spacing:0;border:1.5px
           <div class="field">
             <span class="f-label">Print &amp; page options</span>
             <div class="switch-stack">
-              <button type="button" class="switch-row locked" id="ansSwitch" role="switch" aria-checked="false">
+              <button type="button" class="switch-row" id="ansSwitch" role="switch" aria-checked="true">
                 <span class="switch" aria-hidden="true"></span>
-                <span class="sw-text"><strong>Auto Answer Key</strong><small id="ansNote">Founder Pass</small></span>
-                <span class="with-lock" id="ansLock"><span data-ui="lock" data-size="14"></span></span>
+                <span class="sw-text"><strong>Auto Answer Key</strong><small id="ansNote">On — prints as Page 2</small></span>
               </button>
               <button type="button" class="switch-row" id="inkSwitch" role="switch" aria-checked="false">
                 <span class="switch" aria-hidden="true"></span>
@@ -759,15 +695,15 @@ table.tr-table{width:100%;border-collapse:separate;border-spacing:0;border:1.5px
 
         <div class="builder-preview">
           <div class="preview-bar">
-            <span class="preview-label" id="previewLabel"><span data-ui="bolt" data-size="13"></span> Free preview · Page 1</span>
+            <span class="preview-label" id="previewLabel"><span data-ui="bolt" data-size="13"></span> Page 1 + Answer Key · free</span>
             <span class="spacer"></span>
-            <button type="button" class="btn btn-ghost btn-sm" id="printBtn"><span data-ui="printer" data-size="16"></span> Test Print Page 1</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="printBtn"><span data-ui="printer" data-size="16"></span> Print Page 1 + Answer Key</button>
           </div>
           <div class="preview-stage" id="previewStage">
             <div class="preview-frame" id="previewFrame">
               <div class="wkpage" id="previewPage" aria-label="Live preview of Page 1 of your math drill"></div>
             </div>
-            <div class="key-block" id="keyBlock" hidden>
+            <div class="key-block" id="keyBlock">
               <span class="key-cap"><span data-ui="check" data-size="12"></span> Page 2 · Answer Key</span>
               <div class="preview-frame" id="keyFrame">
                 <div class="wkpage wk-key" id="keyPage" aria-label="Live preview of Page 2, the answer key"></div>
@@ -776,75 +712,36 @@ table.tr-table{width:100%;border-collapse:separate;border-spacing:0;border:1.5px
           </div>
           <div class="preview-foot">
             <span id="previewSummary">Maya · Grade 1 · Addition · 20 problems · 5-min goal · US Letter 8.5 × 11 in</span>
-            <span class="preview-tip">Prints on one sheet — exactly like this.</span>
+            <span class="preview-tip">Prints exactly like this — answer key on Page 2.</span>
           </div>
-        </div>
-      </div>
-
-      <div id="lockedStrip">
-        <div class="locked-head">
-          <div>
-            <span class="sec-eyebrow">Founder Pass unlocks</span>
-            <h3>Answer keys, 5-day packets &amp; a score tracker</h3>
-          </div>
-          <p class="locked-note">Page 1 is free forever. The Founder Pass adds the pages that save you the most time — print as many as you like.</p>
-        </div>
-        <div class="locked-grid" id="lockedGrid">
-          <button type="button" class="locked-card js-open-checkout">
-            <span class="lc-thumb" id="lcThumbKey"><span class="lc-scale" data-thumb="key"></span><span class="lc-lock"><span class="lock-ic"><span data-ui="lock" data-size="16"></span></span></span></span>
-            <span class="lc-info">
-              <span class="lc-num">Founder Pass</span>
-              <strong>Auto Answer Keys</strong>
-              <span class="lc-desc">Every sheet gets a matching Page 2 key — same problems, same order, ready to print.</span>
-              <span class="lc-chip"><span data-ui="lock" data-size="12"></span> Unlock</span>
-            </span>
-          </button>
-          <button type="button" class="locked-card js-open-checkout">
-            <span class="lc-thumb" id="lcThumbWeek"><span class="lc-scale" data-thumb="week"></span><span class="lc-lock"><span class="lock-ic"><span data-ui="lock" data-size="16"></span></span></span></span>
-            <span class="lc-info">
-              <span class="lc-num">Founder Pass</span>
-              <strong>5-Day Week Packet</strong>
-              <span class="lc-desc">Five unique sheets for the week, each with its own answer key — printed in one go.</span>
-              <span class="lc-chip"><span data-ui="lock" data-size="12"></span> Unlock</span>
-            </span>
-          </button>
-          <button type="button" class="locked-card js-open-checkout">
-            <span class="lc-thumb" id="lcThumbTracker"><span class="lc-scale" data-thumb="tracker"></span><span class="lc-lock"><span class="lock-ic"><span data-ui="lock" data-size="16"></span></span></span></span>
-            <span class="lc-info">
-              <span class="lc-num">Founder Pass</span>
-              <strong>Score Tracker</strong>
-              <span class="lc-desc">A printable 5-day tracker for score, time and goals hit — watch them beat their own best.</span>
-              <span class="lc-chip"><span data-ui="lock" data-size="12"></span> Unlock</span>
-            </span>
-          </button>
         </div>
       </div>
 
       <div class="unlock-banner" id="unlockBanner">
         <div>
-          <h3>Unlock Answer Keys, 5-Day Packets &amp; the Score Tracker — $0.99</h3>
-          <p id="unlockLine">Maya’s drill is ready. The $0.99 Founder Pass (one-time, no subscription) unlocks auto answer keys on Page 2, 5-Day Week Packets (5 unique sheets + 5 answer keys), a printable score tracker and unlimited new sheets across every level and operation, forever.</p>
+          <h3>Every drill, every level — free, forever.</h3>
+          <p id="unlockLine">Maya’s drill is ready. Auto answer keys on Page 2, 5-Day Week Packets (5 unique sheets + 5 answer keys), a printable score tracker and unlimited new sheets across every level and operation — all free, no signup, no email.</p>
         </div>
         <div class="ub-actions">
-          <button type="button" class="btn btn-coral btn-lg js-open-checkout">Get the Founder Pass — $0.99</button>
-          <span class="ub-alt">Early-Bird Launch Price · <strong>Lifetime Unlimited Math Drills</strong></span>
+          <a class="btn btn-coral btn-lg" href="#builder">Build another free drill</a>
+          <span class="ub-alt">Free forever · No paywall · No subscription</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============================ FOUNDER · 5-DAY WEEK PACKET ============================ -->
-  <section class="section week-sec" id="weekPacket" hidden>
+  <!-- ============================ FREE · 5-DAY WEEK PACKET ============================ -->
+  <section class="section week-sec" id="weekPacket">
     <div class="section-in">
       <div class="sec-head">
-        <span class="sec-eyebrow">Founder Pass · 5-Day Week Packet</span>
+        <span class="sec-eyebrow">Free · 5-Day Week Packet</span>
         <h2 id="weekTitle">Maya’s 5-Day Grade 1 Addition Week</h2>
         <p id="weekSub">Addition · Grade 1 · 20 problems · 5-minute goal · US Letter — 5 unique sheets, 5 answer keys and a printable score tracker.</p>
       </div>
       <div class="week-bar">
         <button type="button" class="btn btn-coral btn-lg" id="printWeekBtn"><span data-ui="printer" data-size="18"></span> Print 5-Day Packet</button>
         <button type="button" class="btn btn-ghost btn-lg" id="weekRegenBtn"><span data-ui="refresh" data-size="17"></span> New week</button>
-        <span class="week-note" id="weekNote">Founder preview mode (?founder=1) — unlocked for this session.</span>
+        <span class="week-note" id="weekNote">Free — 5 unique sheets, 5 answer keys and a score tracker, ready to print.</span>
       </div>
       <div class="packet-list" id="packetList"></div>
     </div>
@@ -873,9 +770,9 @@ table.tr-table{width:100%;border-collapse:separate;border-spacing:0;border:1.5px
         </article>
         <article class="why-card">
           <div class="why-ic"><span data-ui="wallet" data-size="22"></span></div>
-          <h3>No subscription</h3>
+          <h3>Free, with no subscription</h3>
           <div class="vs vs-bad"><span class="vs-tag">ChatGPT</span><p>ChatGPT Plus: $20/month for a pile of tools you don’t need.</p></div>
-          <div class="vs vs-good"><span class="vs-tag">QuizSpark</span><p>$0.99 Founder Pass (early-bird launch price) — one time: unlimited new sheets, answer keys, 5-Day Week Packets and a score tracker across Pre-K–K to Grade 4.</p></div>
+          <div class="vs vs-good"><span class="vs-tag">QuizSpark</span><p>100% free — unlimited new sheets, answer keys, 5-Day Week Packets and a score tracker across Pre-K–K to Grade 4, with no account, no email and no subscription.</p></div>
         </article>
       </div>
       <p class="why-foot">ChatGPT Plus pricing shown for comparison, as of December 2026.</p>
@@ -897,13 +794,13 @@ table.tr-table{width:100%;border-collapse:separate;border-spacing:0;border:1.5px
         </div>
         <div class="step">
           <span class="step-num">2</span>
-          <h3>Preview Page 1 free</h3>
-          <p>The real, print-ready US Letter or A4 page updates live — in colour or B&amp;W ink-saver. Test-print it before you spend a cent.</p>
+          <h3>See the answer key live</h3>
+          <p>Page 1 and its matching Page 2 answer key update live on US Letter or A4 — in colour or B&amp;W ink-saver. Print both straight from your browser.</p>
         </div>
         <div class="step">
           <span class="step-num">3</span>
-          <h3>Unlock the Founder Pass — $0.99</h3>
-          <p>One time, no subscription: auto answer keys on Page 2, 5-Day Week Packets (5 unique sheets + 5 answer keys), a printable score tracker and unlimited new sheets.</p>
+          <h3>Print the packet &amp; tracker — free</h3>
+          <p>Nothing to unlock: auto answer keys on Page 2, 5-Day Week Packets (5 unique sheets + 5 answer keys), a printable score tracker and unlimited new sheets.</p>
         </div>
       </div>
     </div>
@@ -917,13 +814,13 @@ table.tr-table{width:100%;border-collapse:separate;border-spacing:0;border:1.5px
         <h2>Simple questions, straight answers</h2>
       </div>
       <div class="faq-list">
-        <details class="faq">
-          <summary>Is QuizSpark a subscription?</summary>
-          <p class="faq-a">No. The Founder Pass is a one-time <strong>$0.99</strong> early-bird launch price and includes <strong>Lifetime Unlimited Math Drills</strong> — unlimited new sheets, auto answer keys, 5-Day Week Packets and the score tracker across all current and future printable drill templates (Pre-K–K to Grade 4). Optional future AI activity packs are sold separately. There is no recurring charge and nothing to cancel.</p>
+        <details class="faq" open>
+          <summary>Is QuizSpark really free?</summary>
+          <p class="faq-a">Yes. Every QuizSpark drill — all levels Pre-K–K to Grade 4, all operations, 12, 20 or 30 problems, 3-minute, 5-minute or no-timer goals, auto answer keys on Page 2, 5-Day Week Packets and the printable 5-Day Score Tracker — is free, with no account, no email, no watermark and no subscription. QuizSpark is a free gift for parents from the PrintSpark family.</p>
         </details>
         <details class="faq">
-          <summary>What do I get for $0.99?</summary>
-          <p class="faq-a">The Founder Pass unlocks: <strong>auto answer keys</strong> for every sheet (Page 2, matched problem-for-problem), <strong>5-Day Week Packets</strong> (5 unique sheets + 5 answer keys printed in one go), a printable <strong>5-Day Score Tracker</strong>, and unlimited “Generate New Sheet” and printing for any name, level (Pre-K–K to Grade 4), operation, problem count and timer, on US Letter or A4.</p>
+          <summary>Do I need to sign up or give an email?</summary>
+          <p class="faq-a">No. There is no signup, no email field and no checkout on QuizSpark. Open the builder and everything — Page 1, the auto answer key, the 5-Day Week Packet and the score tracker — is unlocked from the start. Print as many copies as your family or classroom needs.</p>
         </details>
         <details class="faq">
           <summary>Are the problems really math-checked?</summary>
@@ -938,12 +835,8 @@ table.tr-table{width:100%;border-collapse:separate;border-spacing:0;border:1.5px
           <p class="faq-a">Yes. Every page is laid out for ordinary home printers with generous margins, and the B&amp;W Ink-Saver switch drops all colour for pure black-and-white printing. Choose US Letter (8.5 × 11 in) or A4 (210 × 297 mm). Page 1 prints exactly as previewed, and the answer key prints cleanly as Page 2 with a page break in between — nothing cut off.</p>
         </details>
         <details class="faq">
-          <summary>Is checkout live? What happens after I pay?</summary>
-          <p class="faq-a">Yes — checkout is live. Every $0.99 Founder Pass button opens secure checkout by <strong>Creem</strong>, our Merchant of Record, who collects payment and handles applicable taxes. After payment you return to QuizSpark in Founder mode (?founder=1), where all levels, exact answer keys, 5-day week packets and the score tracker are unlocked.</p>
-        </details>
-        <details class="faq">
           <summary>Can teachers and homeschoolers use it?</summary>
-          <p class="faq-a">Absolutely. Print copies for your own students or children as often as you like, and press “Generate New Sheet” whenever you need a different version for a different child or a fresh day of practice. Unlimited new sheets and printing are included with the Founder Pass.</p>
+          <p class="faq-a">Absolutely. Print copies for your own students or children as often as you like, and press “Generate New Sheet” whenever you need a different version for a different child or a fresh day of practice. Unlimited new sheets and printing are free for everyone.</p>
         </details>
       </div>
     </div>
@@ -952,12 +845,12 @@ table.tr-table{width:100%;border-collapse:separate;border-spacing:0;border:1.5px
   <!-- ============================ CTA BAND ============================ -->
   <section class="cta-band">
     <div class="cta-in">
-      <span class="sec-eyebrow light">Ready in 10 seconds</span>
+      <span class="sec-eyebrow light">Free · no signup · no watermark</span>
       <h2>Give them a 5-minute drill with the answer key already done.</h2>
-      <p>Preview Page 1 free — no email needed. Unlock answer keys, 5-day packets and the score tracker with the $0.99 Founder Pass, once.</p>
+      <p>Build the full drill free — no email needed. Every level, every operation, the auto answer key and the 5-Day Week Packet are unlocked from the first tap.</p>
       <div class="cta-btns">
         <a class="btn btn-coral btn-lg" href="#builder">Build my free drill</a>
-        <button type="button" class="btn btn-light btn-lg js-open-checkout">Get the Founder Pass — $0.99</button>
+        <a class="btn btn-light btn-lg" href="https://printspark.site/" target="_blank" rel="noopener">More from PrintSpark</a>
       </div>
     </div>
   </section>
@@ -1008,73 +901,10 @@ table.tr-table{width:100%;border-collapse:separate;border-spacing:0;border:1.5px
       </nav>
     </div>
     <div class="foot-meta">
-      <p>Checkout is live via Creem (Merchant of Record). The Founder Pass is $0.99 one-time in USD — applicable taxes are added at checkout.</p>
+      <p>QuizSpark is 100% free — no account, no email, no watermark. Unlimited printing for your family or classroom, personal use only.</p>
     </div>
   </div>
 </footer>
-
-<!-- ============================ CHECKOUT MODAL ============================ -->
-<div class="modal-backdrop" id="checkoutBackdrop" hidden>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="coTitle" id="checkoutModal" tabindex="-1">
-    <button type="button" class="modal-close" data-close-checkout aria-label="Close checkout"><span data-ui="x" data-size="18"></span></button>
-
-    <div id="coFormView">
-      <span class="modal-eyebrow">Founder Pass · Early-Bird Launch Price</span>
-      <h2 id="coTitle">Unlock the Founder Pass</h2>
-      <p class="modal-sub" id="coSubtitle">Grade 1 · Addition · 20 problems · 5-minute goal · US Letter</p>
-
-      <div class="demo-note">
-        <span data-ui="info" data-size="18"></span>
-        <div><strong>Checkout link is being connected.</strong> No payment is processed in this window and we never ask for card details. When live checkout is connected (Creem), this button opens secure checkout right away — until then, reserve below for your launch link and a free week-packet coupon.</div>
-      </div>
-
-      <div class="plan-options" role="radiogroup" aria-label="Choose a plan">
-        <label class="plan-opt selected" data-plan="founder">
-          <input type="radio" name="plan" value="founder" checked>
-          <span class="plan-radio" aria-hidden="true"></span>
-          <span class="plan-body">
-            <span class="plan-top"><span class="plan-name">Founder Pass <span class="plan-flag">Early-Bird Launch Price</span></span><span class="plan-price">$0.99<small>one-time · lifetime</small></span></span>
-            <span class="plan-sub">Unlimited math drills · Auto answer keys · 5-Day Week Packets · Score Tracker</span>
-            <span class="plan-perk">Lifetime Unlimited Math Drills · No Subscription</span>
-          </span>
-        </label>
-      </div>
-      <p class="founder-fine"><strong>Founder Pass includes</strong> unlimited new sheets and printing for any name, level (Pre-K–K to Grade 4), operation, problem count (12 · 20 · 30) and timer goal — plus auto answer keys on Page 2, 5-Day Week Packets (5 unique sheets + 5 answer keys), the printable 5-Day Score Tracker, and all current &amp; future printable drill templates, forever. Optional future AI activity packs sold separately. No subscription.</p>
-
-      <form id="coForm" novalidate>
-        <label class="f-label" for="coEmail">Email for your launch link &amp; free week-packet coupon</label>
-        <input class="text-input" type="email" id="coEmail" placeholder="you@example.com" autocomplete="email" inputmode="email" required>
-        <p class="form-err" id="coError" hidden>Please enter a valid email address.</p>
-        <button type="submit" class="btn btn-coral btn-lg co-submit" id="coSubmit">Reserve my Founder Pass &amp; get the free coupon</button>
-        <p class="co-fine">Nothing is charged today. In preview mode this also unlocks the Founder pages for this browser session. We’ll email you once when checkout goes live — no spam.</p>
-        <p class="co-fine">By reserving, you agree to our <button type="button" class="text-link js-open-policy" data-policy="privacy">Privacy Policy</button> and <button type="button" class="text-link js-open-policy" data-policy="terms">Terms of Service</button>.</p>
-      </form>
-    </div>
-
-    <div id="coSuccessView" hidden>
-      <div class="success-ic"><span data-ui="check" data-size="26"></span></div>
-      <span class="modal-eyebrow">Saved · you’re on the list</span>
-      <h2>Your Founder preview is ready!</h2>
-      <p class="success-email" id="coSuccessEmail">you@example.com</p>
-      <p class="modal-sub" id="coSuccessLine">We saved your interest in the Founder Pass ($0.99, one-time). Nothing was charged today.</p>
-      <div class="success-grid">
-        <div class="success-card">
-          <span class="sc-ic"><span data-ui="mail" data-size="18"></span></span>
-          <strong>Launch link</strong>
-          <span>We’ll email you the moment live checkout opens.</span>
-        </div>
-        <div class="success-card">
-          <span class="sc-ic"><span data-ui="ticket" data-size="18"></span></span>
-          <strong>Free week-packet coupon</strong>
-          <span>Your code: <code id="coCoupon">QUIZSPARK-FREE</code></span>
-        </div>
-      </div>
-      <button type="button" class="btn btn-coral btn-lg co-submit" id="openWeekBtn"><span data-ui="spark" data-size="18"></span> Open my 5-Day Week Packet (preview)</button>
-      <button type="button" class="btn btn-navy btn-lg co-submit" data-close-checkout style="margin-top:10px">Back to my drill</button>
-      <p class="co-fine">Preview only — no email was sent and no payment was taken. Your reservation is stored in this browser (localStorage: <code>quizspark_leads</code>).</p>
-    </div>
-  </div>
-</div>
 
 <!-- ============================ PRIVACY POLICY MODAL ============================ -->
 <div class="modal-backdrop" id="privacyBackdrop" hidden>
@@ -1082,30 +912,30 @@ table.tr-table{width:100%;border-collapse:separate;border-spacing:0;border:1.5px
     <button type="button" class="modal-close" data-close-policy aria-label="Close Privacy Policy"><span data-ui="x" data-size="18"></span></button>
     <span class="modal-eyebrow">Legal</span>
     <h2 id="privacyTitle">Privacy Policy</h2>
-    <span class="policy-updated">Last updated: December 24, 2026</span>
+    <span class="policy-updated">Last updated: December 26, 2026</span>
     <div class="policy-body">
-      <p>QuizSpark (“we”, “us”, “our”) provides printable timed math drills and answer keys for children. This Privacy Policy explains what information we collect when you use this website, how we use it, and how you can ask us to delete it.</p>
+      <p>QuizSpark (“we”, “us”, “our”) provides free printable timed math drills and answer keys for children. QuizSpark is part of the PrintSpark family of printable tools for families. This Privacy Policy explains what information we handle when you use this website, how we use it, and how you can ask us about it.</p>
 
-      <h3>1. Information we collect</h3>
+      <h3>1. Information we handle</h3>
       <ul>
-        <li><strong>Reservation email.</strong> While QuizSpark’s live checkout is being connected, the email address you enter in the Founder Pass window is saved only in your own browser (browser localStorage: <code>quizspark_leads</code>, <code>quizspark_last_email</code>). It is not sent to a server. When live checkout opens, the email you provide is used only to send your launch link and free week-packet coupon.</li>
-        <li><strong>Drill details.</strong> The child’s name, level, operation mix, problem count, timer goal, paper size and print options you choose are used only in your browser to generate your preview and printable pages. No account is required. We recommend using a first name only.</li>
-        <li><strong>Payment information (live checkout).</strong> When live checkout is connected, payments are processed by <strong>Creem</strong>, our third-party payment provider and Merchant of Record (MoR). Creem collects and processes your payment and billing details (such as card information and billing address) directly under Creem’s own privacy policy. We do not receive or store your full card number.</li>
-        <li><strong>Cookies and local storage.</strong> QuizSpark uses browser local storage to remember your reservation and last email on your device, and session storage to remember a Founder preview unlocked in the current tab. We do not use advertising or cross-site tracking cookies. You can clear this data at any time from your browser settings.</li>
+        <li><strong>Drill details.</strong> The child’s name, level, operation mix, problem count, timer goal, paper size and print options you choose are used only in your browser to generate your preview and printable pages. They are not sent to a server, and no account is created. We recommend using a first name only.</li>
+        <li><strong>No email, account or payment.</strong> QuizSpark is free and does not ask for an email address, sign-up, or payment details. We do not collect payments on this site.</li>
+        <li><strong>Cookies and local storage.</strong> QuizSpark does not set advertising or tracking cookies and does not save your drill details to local storage — everything lives only in the open page and resets when you close or reload it. You can clear browsing data at any time from your browser settings.</li>
         <li><strong>Hosting logs.</strong> This site is hosted on GitHub Pages. GitHub may process standard technical information (such as IP address and browser type) to deliver and secure the site.</li>
+        <li><strong>External links.</strong> Our sibling tools at printspark.site and our Etsy shop at etsy.com are separate websites with their own privacy policies. Any purchase there is handled by that site (and its payment provider, such as Creem as Merchant of Record) under its own terms.</li>
       </ul>
 
       <h3>2. How we use information</h3>
-      <p>We use the information described above to generate and display your math drills, send the launch link and coupon you asked for, process your purchase through Creem, respond to your support requests, and meet our legal obligations. We do not sell or rent personal information.</p>
+      <p>We use the information described above only to generate and display your math drills and printable pages, keep the site secure, and respond to support requests. We do not sell or rent personal information.</p>
 
       <h3>3. Sharing</h3>
-      <p>We share information only with service providers who help us run QuizSpark — Creem (payments, as Merchant of Record) and GitHub Pages (hosting) — and where required by law.</p>
+      <p>We do not share your drill details with anyone. We rely on GitHub Pages for hosting and share information only where required by law.</p>
 
       <h3>4. Children’s privacy</h3>
-      <p>QuizSpark is designed for parents, teachers and guardians. We do not knowingly collect personal information from children under 13. A child’s first name entered by an adult is used only to personalize the drill page and stays in the browser.</p>
+      <p>QuizSpark is designed for parents, teachers and guardians. We do not knowingly collect personal information from children under 13. A child’s first name entered by an adult is used only to personalize the drill page in the browser.</p>
 
       <h3>5. Data retention and deletion</h3>
-      <p>Reservation data stored in your browser remains on your device until you clear it. To request access to, correction of, or deletion of any personal information you have provided (such as an email address for a launch link), email <a href="mailto:kkrpost87@gmail.com">kkrpost87@gmail.com</a>. We will act on deletion requests within 30 days.</p>
+      <p>We do not store your drill details on our servers. If you have any question or request about information you believe you have provided to us, email <a href="mailto:kkrpost87@gmail.com">kkrpost87@gmail.com</a> and we will respond within 30 days.</p>
 
       <h3>6. Contact</h3>
       <p>Questions about this Privacy Policy or your data: <a href="mailto:kkrpost87@gmail.com">kkrpost87@gmail.com</a>.</p>
@@ -1123,41 +953,35 @@ table.tr-table{width:100%;border-collapse:separate;border-spacing:0;border:1.5px
     <button type="button" class="modal-close" data-close-policy aria-label="Close Terms of Service"><span data-ui="x" data-size="18"></span></button>
     <span class="modal-eyebrow">Legal</span>
     <h2 id="termsTitle">Terms of Service</h2>
-    <span class="policy-updated">Last updated: December 24, 2026</span>
+    <span class="policy-updated">Last updated: December 26, 2026</span>
     <div class="policy-body">
-      <p>By accessing or using QuizSpark (the “Service”), you agree to these Terms of Service. If you do not agree, please do not use the Service.</p>
+      <p>By accessing or using QuizSpark (the “Service”), you agree to these Terms of Service. If you do not agree, please do not use the Service. QuizSpark is part of the PrintSpark family of printable tools for families.</p>
 
       <h3>1. The Service</h3>
-      <p>QuizSpark sells digital, printable timed math drills for children. Every drill is a digital product — print-ready pages generated in your browser, ready to print on US Letter or A4. No physical product is shipped.</p>
+      <p>QuizSpark provides free digital, printable timed math drills for children. Every drill is a digital product — print-ready pages generated in your browser, ready to print on US Letter or A4. No physical product is shipped.</p>
 
-      <h3>2. Founder Pass — what you get</h3>
-      <p>The Founder Pass is a one-time <strong>$0.99</strong> purchase (early-bird launch price, no subscription). It grants you a lifetime, unlimited license to generate and print math drills in QuizSpark: unlimited new sheets across all 5 levels (Pre-K–K to Grade 4), all operations, 12, 20 or 30 problems and 3-minute, 5-minute or no-timer goals, plus auto answer keys on Page 2, 5-Day Week Packets (5 unique sheets + 5 answer keys) and the printable 5-Day Score Tracker, across all current and future printable drill templates. Optional future AI activity packs are sold separately and are not included in the Founder Pass.</p>
+      <h3>2. Free to use</h3>
+      <p>QuizSpark is free to use. There is no account, no subscription and no payment on this site. Every template drill — all 5 levels (Pre-K–K to Grade 4), all operations, 12, 20 or 30 problems, 3-minute, 5-minute or no-timer goals, auto answer keys on Page 2, 5-Day Week Packets (5 unique sheets + 5 answer keys) and the printable 5-Day Score Tracker — is available free of charge. From time to time we may link to sister tools from the PrintSpark family (ChoreSpark, ReadSpark and QuizSpark are free; PrintSpark and SightSpark are paid) and to our Etsy shop; those are separate products offered on their own websites under their own terms and prices.</p>
 
       <h3>3. Personal and classroom use (non-commercial)</h3>
       <p>You may print unlimited copies for your own child or family and for the students in your own classroom, as many times as you like. You may not resell, redistribute, share, publish or sublicense the drills, answer keys, templates or files, or use them for any commercial purpose.</p>
 
-      <h3>4. Payments</h3>
-      <p>Payments are securely processed by <strong>Creem</strong> as our Merchant of Record (MoR). Creem handles your payment method and applicable taxes, and your purchase is also subject to Creem’s terms and policies. Card details are entered only on Creem’s secure checkout and are never requested on this page.</p>
+      <h3>4. Intellectual property</h3>
+      <p>All QuizSpark drill content, layouts, templates and website materials are owned by QuizSpark and are licensed to you free of charge for personal and classroom use, not sold. Your license is subject to these Terms.</p>
 
-      <h3>5. Refunds</h3>
-      <p>Because the drills are digital products delivered instantly, all sales are generally final. However, if you have any problem with your purchase — a payment issue, a page that will not open or print, or anything that is not working as described — email <a href="mailto:kkrpost87@gmail.com">kkrpost87@gmail.com</a> within 14 days of purchase and we will fix the issue or issue a refund.</p>
-
-      <h3>6. Intellectual property</h3>
-      <p>All drill content, layouts, templates and website materials are owned by QuizSpark and are licensed to you, not sold. Your license is subject to these Terms.</p>
-
-      <h3>7. Acceptable use</h3>
+      <h3>5. Acceptable use</h3>
       <p>Do not misuse the Service, interfere with its operation, attempt to copy or reverse engineer the templates for redistribution, or use the Service for unlawful purposes.</p>
 
-      <h3>8. Disclaimer</h3>
+      <h3>6. Disclaimer</h3>
       <p>QuizSpark drills are supplementary educational materials provided “as is”, without warranties of any kind. They are not a substitute for professional teaching or therapy advice. We aim to keep the Service available and accurate but do not guarantee uninterrupted or error-free operation.</p>
 
-      <h3>9. Limitation of liability</h3>
-      <p>To the fullest extent permitted by law, QuizSpark’s total liability arising from your use of the Service is limited to the amount you paid for the Founder Pass.</p>
+      <h3>7. Limitation of liability</h3>
+      <p>To the fullest extent permitted by law, QuizSpark’s total liability arising from your use of the Service is limited to the amount you paid to use it, which is zero. We are not responsible for the content, terms or privacy practices of external sites we link to.</p>
 
-      <h3>10. Changes and governing law</h3>
+      <h3>8. Changes and governing law</h3>
       <p>We may update these Terms from time to time; the updated version takes effect when posted on this page. These Terms are governed by the laws of the Republic of Korea.</p>
 
-      <h3>11. Contact</h3>
+      <h3>9. Contact</h3>
       <p>Questions about these Terms: <a href="mailto:kkrpost87@gmail.com">kkrpost87@gmail.com</a>.</p>
     </div>
     <div class="policy-close-row"><button type="button" class="btn btn-navy" data-close-policy>Close</button></div>
@@ -1240,15 +1064,8 @@ var PAPERS = {
   a4:{ label:'A4', dim:'210 × 297 mm', rule:'210mm 297mm', w:794, h:1123 }
 };
 
-/* Live checkout — Creem payment link for the $0.99 Founder Pass. When set, every
-   $0.99 Founder Pass button sends the visitor straight to secure Creem checkout.
-   After payment Creem returns them to ?founder=1 in Founder mode. */
-var CHECKOUT_CONFIG = { creemUrl: 'https://www.creem.io/product/prod_Dvk6M4sLC5gvBBSB2wf4o?discount_code=QUIZSPARK99' };
-window.CHECKOUT_CONFIG = CHECKOUT_CONFIG;
-var COUPON = 'QUIZSPARK-FREE';
-var LS_KEY = 'quizspark_leads';
-var LS_EMAIL = 'quizspark_last_email';
-var SS_FOUNDER = 'quizspark_founder';
+/* QuizSpark is 100% free — no checkout, no accounts, no email.
+   Every drill, answer key, 5-Day Week Packet and score tracker is unlocked from the start. */
 
 /* ============================================================
    Seeded randomness
@@ -1614,7 +1431,7 @@ function trackerInner(opt){
       '<td><span class="tr-cell"><span class="tr-hint">min</span></span></td>' +
       '<td class="tr-hit"><span class="tr-cell"><i></i></span></td></tr>';
   }
-  return '<div class="wk-top"><span class="wk-brand"><span class="wk-logo">' + uiIcon('spark', 13) + '</span>QuizSpark</span><span class="wk-badge">' + uiIcon('star', 14) + ' Founder Pass</span></div>' +
+  return '<div class="wk-top"><span class="wk-brand"><span class="wk-logo">' + uiIcon('spark', 13) + '</span>QuizSpark</span><span class="wk-badge">' + uiIcon('star', 14) + ' 5-Day Tracker</span></div>' +
     '<div class="wk-heading"><div class="wk-title">My 5-Day Score Tracker</div><p class="wk-sub">' + lv.label + ' · ' + OPS[opt.op].label + ' · ' + opt.count + ' problems · ' + tm.long + '</p></div>' +
     '<div class="wk-fields"><span class="wk-field wk-fname">Name: ' + nameHTML + '</span><span class="wk-field">Week of: <span class="wk-write"></span></span></div>' +
     '<div class="wk-rule"></div>' +
@@ -1625,7 +1442,7 @@ function trackerInner(opt){
       '<div class="tr-box"><span class="tr-box-label">Weekly win</span><span class="tr-line"></span><span class="tr-line"></span><small>one thing I got faster at</small></div>' +
     '</div>' +
     '<div class="tr-stars"><span>Colour a star each day you hit your goal:</span><span class="tr-starrow">☆ ☆ ☆ ☆ ☆</span></div>' +
-    '<div class="wk-foot"><span>Score Tracker · Founder Pass</span><span>' + paper.label + ' · ' + paper.dim + '</span></div>';
+    '<div class="wk-foot"><span>Score Tracker · Free</span><span>' + paper.label + ' · ' + paper.dim + '</span></div>';
 }
 
 function pageAttrs(paper, ink, extraCls){
@@ -1649,14 +1466,10 @@ var printBtn = $('printBtn');
 var levelDesc = $('levelDesc');
 var ansSwitch = $('ansSwitch');
 var ansNote = $('ansNote');
-var ansLock = $('ansLock');
 var inkSwitch = $('inkSwitch');
 var inkNote = $('inkNote');
 var genBtn = $('genBtn');
-var lockedStrip = $('lockedStrip');
-var unlockBanner = $('unlockBanner');
 var unlockLine = $('unlockLine');
-var founderFlag = $('founderFlag');
 var weekPacket = $('weekPacket');
 var weekTitle = $('weekTitle');
 var weekSub = $('weekSub');
@@ -1666,22 +1479,10 @@ var printWeekBtn = $('printWeekBtn');
 var weekRegenBtn = $('weekRegenBtn');
 var pageRule = $('pageRule');
 var printPages = $('printPages');
-var checkoutBackdrop = $('checkoutBackdrop');
 var privacyBackdrop = $('privacyBackdrop');
 var termsBackdrop = $('termsBackdrop');
-var coFormView = $('coFormView');
-var coSuccessView = $('coSuccessView');
-var coForm = $('coForm');
-var coEmail = $('coEmail');
-var coError = $('coError');
-var coSubtitle = $('coSubtitle');
-var coSuccessEmail = $('coSuccessEmail');
-var coSuccessLine = $('coSuccessLine');
-var coCoupon = $('coCoupon');
-var coTitle = $('coTitle');
-var openWeekBtn = $('openWeekBtn');
 
-var state = { name:'Maya', level:'g1', op:'add', count:20, timer:'5', paper:'letter', ink:false, answerKey:false, founder:false, seed:'qsp-maya-01' };
+var state = { name:'Maya', level:'g1', op:'add', count:20, timer:'5', paper:'letter', ink:false, answerKey:true, seed:'qsp-maya-01' };
 
 function currentOpts(){
   return { name:state.name, level:state.level, op:state.op, count:state.count, timer:state.timer, paper:state.paper, ink:state.ink, answerKey:state.answerKey, seed:state.seed };
@@ -1732,42 +1533,10 @@ function fitPacket(){
     if (pg) pg.style.transform = 'scale(' + scale + ')';
   }
 }
-function fitLocked(){
-  if (lockedStrip.hidden) return;
-  var paper = PAPERS[state.paper];
-  var thumbs = lockedStrip.querySelectorAll('.lc-scale');
-  for (var i = 0; i < thumbs.length; i++){
-    var th = thumbs[i];
-    var host = th.parentElement;
-    var w = host.clientWidth, h = host.clientHeight;
-    if (!(w > 0) || !(h > 0)) continue;
-    var scale = Math.max(w / paper.w, h / paper.h);
-    th.style.transform = 'scale(' + scale + ')';
-    th.style.left = ((w - paper.w * scale) / 2) + 'px';
-  }
-}
-
 /* ============================================================
-   Locked thumbnails (free mode)
-   ============================================================ */
-function renderLocked(){
-  if (state.founder) return;
-  var paper = PAPERS[state.paper], st = currentOpts(), paperCls = state.ink ? ' ink' : '';
-  var keyEl = lockedStrip.querySelector('[data-thumb="key"]');
-  var weekEl = lockedStrip.querySelector('[data-thumb="week"]');
-  var trackerEl = lockedStrip.querySelector('[data-thumb="tracker"]');
-  if (keyEl) keyEl.innerHTML = '<div ' + pageAttrs(paper, state.ink, 'wk-key') + '>' + sheetInner(getSheet(), true, st) + '</div>';
-  if (weekEl){ var wk = getWeek(); weekEl.innerHTML = '<div ' + pageAttrs(paper, state.ink, '') + '>' + sheetInner(wk[1], false, Object.assign({}, st, { day:2 })) + '</div>'; }
-  if (trackerEl) trackerEl.innerHTML = '<div ' + pageAttrs(paper, state.ink, '') + '>' + trackerInner(st) + '</div>';
-  fitLocked();
-}
-
-/* ============================================================
-   Week packet (founder)
+   Week packet (free)
    ============================================================ */
 function renderWeek(){
-  if (!state.founder){ weekPacket.hidden = true; return; }
-  weekPacket.hidden = false;
   var paper = PAPERS[state.paper], st = currentOpts(), lv = LEVELS[st.level], op = OPS[st.op], tm = TIMERS[st.timer];
   var nm = cleanName(st.name);
   var title = nm ? poss(nm) + ' 5-Day ' + lv.label + ' ' + op.label + ' Week' : 'My 5-Day ' + lv.label + ' ' + op.label + ' Week';
@@ -1807,13 +1576,13 @@ function refresh(){
 
   var st = currentOpts();
   var sheet = getSheet();
-  var baseCls = (state.ink ? ' ink' : '') + (state.founder ? ' wk-found' : '');
+  var baseCls = (state.ink ? ' ink' : '');
   previewPage.className = 'wkpage' + baseCls;
   previewPage.innerHTML = sheetInner(sheet, false, st);
   previewPage.style.width = paper.w + 'px';
   previewPage.style.height = paper.h + 'px';
 
-  var showKey = state.founder && state.answerKey;
+  var showKey = state.answerKey;
   keyBlock.hidden = !showKey;
   if (showKey){
     keyPage.className = 'wkpage wk-key' + baseCls;
@@ -1845,31 +1614,23 @@ function refresh(){
   levelDesc.textContent = LEVELS[state.level].desc;
 
   /* answer key switch */
-  var akOn = state.founder && state.answerKey;
-  ansSwitch.setAttribute('aria-checked', akOn ? 'true' : 'false');
-  ansSwitch.classList.toggle('locked', !state.founder);
-  ansLock.hidden = state.founder;
-  ansNote.textContent = state.founder
-    ? (state.answerKey ? 'On — prints as Page 2' : 'Off — tap to add Page 2')
-    : 'Founder Pass';
+  ansSwitch.setAttribute('aria-checked', state.answerKey ? 'true' : 'false');
+  ansNote.textContent = state.answerKey ? 'On — prints as Page 2' : 'Off — tap to add Page 2';
   inkSwitch.setAttribute('aria-checked', state.ink ? 'true' : 'false');
   inkNote.textContent = state.ink ? 'Pure black & white · saves ink' : 'Colour accents on · prints crisp';
 
   /* texts */
-  founderFlag.hidden = !state.founder;
-  lockedStrip.hidden = state.founder;
-  unlockBanner.hidden = state.founder;
   var nm = cleanName(state.name);
-  previewLabel.innerHTML = uiIcon('bolt', 13) + ' ' + (state.founder ? (state.answerKey ? 'Founder preview · Page 1 + Answer Key' : 'Founder preview · Page 1') : 'Free preview · Page 1');
+  previewLabel.innerHTML = uiIcon('bolt', 13) + ' ' + (state.answerKey ? 'Page 1 + Answer Key · free' : 'Page 1 · free');
   previewSummary.textContent = (nm || '—') + ' · ' + LEVELS[state.level].label + ' · ' + OPS[state.op].label + ' · ' +
     state.count + ' problems · ' + TIMERS[String(state.timer)].short + ' · ' + paper.label + ' ' + paper.dim + (state.ink ? ' · B&W ink-saver' : '');
-  printBtn.innerHTML = uiIcon('printer', 16) + ' <span>' + (state.founder && state.answerKey ? 'Print Page 1 + Answer Key' : 'Test Print Page 1') + '</span>';
-  unlockLine.textContent = (nm ? poss(nm) : 'Your child’s') + ' drill is ready. The $0.99 Founder Pass (one-time, no subscription) unlocks auto answer keys on Page 2, 5-Day Week Packets (5 unique sheets + 5 answer keys), a printable score tracker and unlimited new sheets across every level and operation, forever.';
+  printBtn.innerHTML = uiIcon('printer', 16) + ' <span>' + (state.answerKey ? 'Print Page 1 + Answer Key' : 'Print Page 1') + '</span>';
+  unlockLine.textContent = (nm ? poss(nm) : 'Your child’s') + ' drill is ready. Auto answer keys on Page 2, 5-Day Week Packets (5 unique sheets + 5 answer keys), a printable score tracker and unlimited new sheets across every level and operation — all free, no signup, no email.';
 
-  if (state.founder) renderWeek(); else renderLocked();
+  renderWeek();
 
   fitPreview();
-  if (state.founder) fitPacket();
+  fitPacket();
 }
 
 /* ============================================================
@@ -1881,7 +1642,7 @@ function buildPrint(mode){
   function wrap(inner, extra){
     return '<div ' + pageAttrs(paper, st.ink, extra) + '>' + inner + '</div>';
   }
-  if (mode === 'week' && state.founder){
+  if (mode === 'week'){
     var sheets = getWeek();
     sheets.forEach(function(sh){
       html += wrap(sheetInner(sh, false, Object.assign({}, st, { day: sh.day })), 'wk-sheet');
@@ -1891,7 +1652,7 @@ function buildPrint(mode){
   } else {
     var sheet = getSheet();
     html += wrap(sheetInner(sheet, false, st), 'wk-sheet');
-    if (state.founder && st.answerKey) html += wrap(sheetInner(sheet, true, st), 'wk-key');
+    if (st.answerKey) html += wrap(sheetInner(sheet, true, st), 'wk-key');
   }
   printPages.innerHTML = html;
   return html;
@@ -1906,31 +1667,9 @@ window.addEventListener('afterprint', function(){
 });
 
 /* ============================================================
-   Local storage (leads + founder preview session)
+   Policy modals
    ============================================================ */
-var memLeads = [];
-function getLeads(){
-  try {
-    var raw = localStorage.getItem(LS_KEY);
-    if (raw){ var arr = JSON.parse(raw); return Array.isArray(arr) ? arr : []; }
-  } catch(e){}
-  return memLeads.slice();
-}
-function saveLeads(arr){
-  memLeads = arr.slice();
-  try { localStorage.setItem(LS_KEY, JSON.stringify(arr)); } catch(e){}
-}
-function getLastEmail(){
-  try { return localStorage.getItem(LS_EMAIL) || ''; } catch(e){ return ''; }
-}
-function setLastEmail(v){
-  try { localStorage.setItem(LS_EMAIL, v); } catch(e){}
-}
-
-/* ============================================================
-   Modals
-   ============================================================ */
-function anyModalOpen(){ return !checkoutBackdrop.hidden || !privacyBackdrop.hidden || !termsBackdrop.hidden; }
+function anyModalOpen(){ return !privacyBackdrop.hidden || !termsBackdrop.hidden; }
 function syncScrollLock(){ document.documentElement.classList.toggle('modal-open', anyModalOpen()); }
 function openBackdrop(bd){ bd.hidden = false; syncScrollLock(); }
 function closeBackdrop(bd){ bd.hidden = true; syncScrollLock(); }
@@ -1944,108 +1683,28 @@ function openPolicy(name){
   try { modal.scrollTop = 0; } catch(e){}
   try { modal.focus({ preventScroll:true }); } catch(e){}
 }
-checkoutBackdrop.addEventListener('mousedown', function(e){ if (e.target === checkoutBackdrop) closeBackdrop(checkoutBackdrop); });
 privacyBackdrop.addEventListener('mousedown', function(e){ if (e.target === privacyBackdrop) closeBackdrop(privacyBackdrop); });
 termsBackdrop.addEventListener('mousedown', function(e){ if (e.target === termsBackdrop) closeBackdrop(termsBackdrop); });
 document.addEventListener('keydown', function(e){
   if (e.key === 'Escape'){
     if (!privacyBackdrop.hidden) closeBackdrop(privacyBackdrop);
     else if (!termsBackdrop.hidden) closeBackdrop(termsBackdrop);
-    else if (!checkoutBackdrop.hidden) closeBackdrop(checkoutBackdrop);
   }
 });
 
-/* ============================================================
-   Checkout / Founder unlock
-   ============================================================ */
-function openCheckout(){
-  if (CHECKOUT_CONFIG.creemUrl){
-    window.location.href = CHECKOUT_CONFIG.creemUrl;
-    return;
-  }
-  var st = currentOpts();
-  coSubtitle.textContent = LEVELS[st.level].label + ' · ' + OPS[st.op].label + ' · ' + st.count + ' problems · ' + TIMERS[String(st.timer)].long + ' · ' + PAPERS[st.paper].label + (st.ink ? ' · B&W' : '');
-  coFormView.hidden = false;
-  coSuccessView.hidden = true;
-  coError.hidden = true;
-  coEmail.value = getLastEmail();
-  openBackdrop(checkoutBackdrop);
-  try { $('checkoutModal').focus({ preventScroll:true }); } catch(e){}
-}
-
-function unlockFounder(reason){
-  state.founder = true;
-  state.answerKey = true;
-  try { sessionStorage.setItem(SS_FOUNDER, reason || '1'); } catch(e){}
-  weekNote.textContent = reason === 'url'
-    ? 'Founder preview mode (?founder=1) — unlocked for this session.'
-    : (reason === 'session' ? 'Founder preview — restored for this browser session.' : 'Founder preview — unlocked for this browser session (preview only, no payment taken).');
-  refresh();
-}
-
 document.addEventListener('click', function(e){
-  var opener = e.target.closest ? e.target.closest('.js-open-checkout') : null;
-  if (opener){
-    e.preventDefault();
-    openCheckout();
-    return;
-  }
   var policyOpener = e.target.closest ? e.target.closest('.js-open-policy') : null;
   if (policyOpener){
     e.preventDefault();
     openPolicy(policyOpener.dataset.policy);
     return;
   }
-  var closer = e.target.closest ? e.target.closest('[data-close-checkout]') : null;
-  if (closer){ closeBackdrop(checkoutBackdrop); return; }
   var policyCloser = e.target.closest ? e.target.closest('[data-close-policy]') : null;
   if (policyCloser){
     if (!privacyBackdrop.hidden) closeBackdrop(privacyBackdrop);
     if (!termsBackdrop.hidden) closeBackdrop(termsBackdrop);
     return;
   }
-});
-
-coForm.addEventListener('submit', function(e){
-  e.preventDefault();
-  var email = coEmail.value.trim();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
-    coError.hidden = false;
-    coEmail.focus();
-    return;
-  }
-  coError.hidden = true;
-  var st = currentOpts();
-  var lead = {
-    email: email,
-    plan: 'Founder Pass',
-    price: '$0.99',
-    child: cleanName(st.name),
-    level: LEVELS[st.level].label,
-    operation: OPS[st.op].label,
-    problems: st.count,
-    timer: TIMERS[String(st.timer)].long,
-    paper: PAPERS[st.paper].label,
-    coupon: COUPON,
-    ts: new Date().toISOString()
-  };
-  var leads = getLeads().filter(function(l){ return String(l.email || '').toLowerCase() !== email.toLowerCase(); });
-  leads.push(lead);
-  saveLeads(leads);
-  setLastEmail(email);
-
-  coSuccessEmail.textContent = email;
-  coSuccessLine.innerHTML = 'We saved your interest in the <strong>Founder Pass</strong> ($0.99, one-time). Nothing was charged today — the Founder pages are unlocked for this browser session as a preview.';
-  coCoupon.textContent = COUPON;
-  coFormView.hidden = true;
-  coSuccessView.hidden = false;
-  try { $('checkoutModal').scrollTop = 0; } catch(err){}
-  unlockFounder('reserved');
-});
-
-openWeekBtn.addEventListener('click', function(){
-  closeBackdrop(checkoutBackdrop);
-  try { weekPacket.scrollIntoView({ behavior:'smooth', block:'start' }); } catch(e){ try { weekPacket.scrollIntoView(); } catch(e2){} }
 });
 
 /* ============================================================
@@ -2075,7 +1734,6 @@ document.querySelectorAll('[data-paper]').forEach(function(b){
   if (b.tagName === 'BUTTON') b.addEventListener('click', function(){ state.paper = b.dataset.paper; refresh(); });
 });
 ansSwitch.addEventListener('click', function(){
-  if (!state.founder){ openCheckout(); return; }
   state.answerKey = !state.answerKey;
   refresh();
 });
@@ -2095,10 +1753,10 @@ weekRegenBtn.addEventListener('click', function(){
 printBtn.addEventListener('click', function(){ printMode('sample'); });
 printWeekBtn.addEventListener('click', function(){ printMode('week'); });
 
-window.addEventListener('resize', function(){ fitPreview(); fitPacket(); fitLocked(); });
+window.addEventListener('resize', function(){ fitPreview(); fitPacket(); });
 if (window.ResizeObserver){
   new ResizeObserver(function(){ fitPreview(); }).observe(previewStage);
-  new ResizeObserver(function(){ fitPacket(); fitLocked(); }).observe(packetList);
+  new ResizeObserver(function(){ fitPacket(); }).observe(packetList);
 } else {
   window.addEventListener('resize', fitPreview);
 }
@@ -2113,7 +1771,6 @@ function hydrate(){
   document.querySelectorAll('[data-ui]').forEach(function(el){
     el.innerHTML = uiIcon(el.dataset.ui, Number(el.dataset.size || 18));
   });
-  coCoupon.textContent = COUPON;
 }
 
 /* ============================================================
@@ -2122,20 +1779,10 @@ function hydrate(){
 hydrate();
 refresh();
 if (document.fonts && document.fonts.ready){
-  document.fonts.ready.then(function(){ fitPreview(); fitPacket(); fitLocked(); });
+  document.fonts.ready.then(function(){ fitPreview(); fitPacket(); });
 }
 window.addEventListener('load', function(){
-  fitPreview(); fitPacket(); fitLocked();
-  var fromUrl = false;
-  try { fromUrl = new URLSearchParams(window.location.search).get('founder') === '1'; } catch(e){}
-  if (fromUrl){
-    unlockFounder('url');
-    setTimeout(function(){ try { weekPacket.scrollIntoView({ block:'start' }); } catch(e){} }, 250);
-  } else {
-    var saved = null;
-    try { saved = sessionStorage.getItem(SS_FOUNDER); } catch(e){}
-    if (saved) unlockFounder('session');
-  }
+  fitPreview(); fitPacket();
 });
 
 /* Public API (for verification and power users) */
