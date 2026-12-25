@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ReadSpark — Turn Any Book Into a 5-Minute Bedtime Talk (Free Preview)</title>
-<meta name="description" content="ReadSpark turns any children’s book into 5 age-appropriate questions, 5 vocabulary flashcards, a 5-minute bedtime chat script and a printable 1-page reading sheet on US Letter or A4. Preview free — unlock unlimited guides with the $0.99 Founder Pass, one time, no subscription.">
+<title>ReadSpark — Turn Any Book Into a 5-Minute Bedtime Talk (100% Free)</title>
+<meta name="description" content="ReadSpark turns any children’s book into 5 age-appropriate questions, 5 vocabulary flashcards, a 5-minute bedtime chat script and a printable 1-page reading sheet on US Letter or A4. 100% free — every age, every focus track and unlimited guides, no signup, no email, no watermark.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
@@ -84,9 +84,8 @@ img{max-width:100%}
 .nav-links a{color:var(--navy-2);text-decoration:none;font-weight:500;font-size:15px}
 .nav-links a:hover{color:var(--coral)}
 .nav-cta{margin-left:auto;display:flex;align-items:center;gap:12px}
-.nav-price{font-size:13.5px;color:var(--muted);font-weight:500;white-space:nowrap}
-.nav-price strong{color:var(--navy)}
-.founder-pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#2F5A43;background:var(--sage-soft);border:1px solid #C9DFCF;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.nav-free{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#2F5A43;background:var(--sage-soft);border:1px solid #C9DFCF;border-radius:999px;padding:5px 11px;white-space:nowrap}
+.nav-free svg{width:12px;height:12px}
 
 /* ============================================================
    Hero
@@ -130,8 +129,8 @@ img{max-width:100%}
 .hv-badge-1{top:30px;right:0;transform:rotate(3deg)}
 .hv-badge-1 svg{color:var(--coral)}
 .hv-badge-2{bottom:22px;left:0;transform:rotate(-3deg);padding:9px 16px}
-.hv-price{font-family:var(--font-display);font-size:26px;font-weight:700;color:var(--coral);line-height:1}
-.hv-price-sub{font-size:10.5px;line-height:1.25;color:var(--muted);font-weight:600}
+.hv-free{font-family:var(--font-display);font-size:26px;font-weight:700;color:#2F5A43;line-height:1}
+.hv-free-sub{font-size:10.5px;line-height:1.25;color:var(--muted);font-weight:600}
 
 /* strip */
 .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper)}
@@ -583,7 +582,7 @@ footer{background:#0E1B2D;color:#C6D1DF;padding:52px 24px 32px}
   .foot-meta{flex-direction:column;align-items:flex-start}
 }
 @media (max-width:420px){
-  .founder-pill{display:none}
+  .nav-free{display:none}
   .hero-visual{min-height:452px}
   .hv-main,.hv-back{width:258px}
   .hv-back{height:410px}
@@ -591,7 +590,7 @@ footer{background:#0E1B2D;color:#C6D1DF;padding:52px 24px 32px}
   .hv-back-2{transform:rotate(-7deg) translate(-18px,14px)}
   .hv-badge-1{font-size:10.5px;padding:6px 9px}
   .hv-badge-2{padding:8px 12px}
-  .hv-price{font-size:22px}
+  .hv-free{font-size:22px}
   .seg button{font-size:12.5px;padding:9px 2px}
   .seg-paper button{font-size:11.5px}
   .seg-paper button small{font-size:10px}
@@ -620,9 +619,8 @@ footer{background:#0E1B2D;color:#C6D1DF;padding:52px 24px 32px}
       <a href="#faq">FAQ</a>
     </nav>
     <div class="nav-cta">
-      <span class="founder-pill" id="founderFlag" hidden><span data-ui="check" data-size="12"></span> Founder preview</span>
-      <span class="nav-price"><strong>$0.99</strong> Founder Pass · one-time</span>
-      <a class="btn btn-coral" href="#generator">Try free preview</a>
+      <span class="nav-free"><span data-ui="gift" data-size="12"></span> 100% free</span>
+      <a class="btn btn-coral" href="#generator">Make my free guide</a>
     </div>
   </div>
 </header>
@@ -633,14 +631,14 @@ footer{background:#0E1B2D;color:#C6D1DF;padding:52px 24px 32px}
     <div class="hero-copy">
       <span class="hero-chip"><span class="dot"><span data-ui="spark" data-size="13"></span></span> Book-to-bedtime guide generator · Ages 3–9</span>
       <h1>Turn any book into a <em>5-minute bedtime talk.</em></h1>
-      <p class="lead">Snap a book cover or tap a sample story, and ReadSpark instantly builds <strong>5 age-appropriate questions, 5 vocabulary flashcards, a 5-minute bedtime chat script and a printable 1-page reading sheet</strong>. Preview free — unlock unlimited guides for <strong>$0.99, once.</strong></p>
+      <p class="lead">Snap a book cover or tap a sample story, and ReadSpark instantly builds <strong>5 age-appropriate questions, 5 vocabulary flashcards, a 5-minute bedtime chat script and a printable 1-page reading sheet</strong>. <strong>Every guide is free</strong> — all ages 3–9, all four focus tracks, unlimited printing, no signup, no email.</p>
       <div class="hero-ctas">
         <a class="btn btn-coral btn-lg" href="#generator">Build my free guide</a>
         <a class="btn btn-ghost btn-lg" href="#how">See how it works</a>
       </div>
       <div class="hero-pills">
-        <span class="pill"><span data-ui="check" data-size="14"></span> $0.99 Founder Pass · one-time</span>
-        <span class="pill"><span data-ui="check" data-size="14"></span> No subscription</span>
+        <span class="pill"><span data-ui="check" data-size="14"></span> 100% free · no paywall</span>
+        <span class="pill"><span data-ui="check" data-size="14"></span> No signup · no email</span>
         <span class="pill"><span data-ui="check" data-size="14"></span> 5 questions + 5 vocab cards</span>
         <span class="pill"><span data-ui="check" data-size="14"></span> US Letter &amp; A4</span>
         <span class="pill"><span data-ui="check" data-size="14"></span> Ages 3–9 (Pre-K to Grade 3)</span>
@@ -669,8 +667,8 @@ footer{background:#0E1B2D;color:#C6D1DF;padding:52px 24px 32px}
       </div>
       <div class="hv-badge hv-badge-1"><span data-ui="printer" data-size="17"></span> 1-page sheet · Letter &amp; A4</div>
       <div class="hv-badge hv-badge-2">
-        <span class="hv-price">$0.99</span>
-        <span class="hv-price-sub">Founder Pass<br>one-time</span>
+        <span class="hv-free">Free</span>
+        <span class="hv-free-sub">Every guide unlocked<br>no signup, no email</span>
       </div>
     </div>
   </section>
@@ -690,7 +688,7 @@ footer{background:#0E1B2D;color:#C6D1DF;padding:52px 24px 32px}
   <section class="section" id="generator">
     <div class="section-in">
       <div class="sec-head">
-        <span class="sec-eyebrow">Free live preview</span>
+        <span class="sec-eyebrow">Free live generator</span>
         <h2>Build tonight’s reading guide</h2>
         <p>Upload a cover or pick a sample story, choose an age and focus — every question, flashcard, chat line and the printable sheet rebuild instantly.</p>
       </div>
@@ -861,13 +859,13 @@ footer{background:#0E1B2D;color:#C6D1DF;padding:52px 24px 32px}
 
       <div class="unlock-banner">
         <div>
-          <span class="ub-eyebrow">Founder Pass · Early-Bird Launch Price</span>
-          <h3>Unlimited bedtime guides — $0.99, once.</h3>
-          <p id="unlockLine">Lifetime unlimited guides · No subscription · US Letter &amp; A4 printable sheets. Every new book becomes a 5-minute conversation.</p>
+          <span class="ub-eyebrow">100% Free · No Signup</span>
+          <h3>Every guide, every age — free, forever.</h3>
+          <p>All four focus tracks, unlimited custom names and US Letter &amp; A4 printable sheets. Every new book becomes a 5-minute conversation — no account, no email, no watermark.</p>
         </div>
         <div class="ub-actions">
-          <button type="button" class="btn btn-coral btn-lg js-open-checkout">Get the Founder Pass — $0.99</button>
-          <span class="ub-alt" id="founderStatus">Early-Bird Launch Price · Lifetime Unlimited Guides · No Subscription</span>
+          <a class="btn btn-coral btn-lg" href="#generator">Build another free guide</a>
+          <span class="ub-alt">Free forever · No paywall · No subscription</span>
         </div>
       </div>
     </div>
@@ -941,16 +939,16 @@ footer{background:#0E1B2D;color:#C6D1DF;padding:52px 24px 32px}
       </div>
       <div class="faq-list">
         <details class="faq" open>
-          <summary>Is ReadSpark a subscription?</summary>
-          <p class="faq-a">No. The Founder Pass is a one-time $0.99 early-bird launch price for lifetime unlimited guide generations — 5 questions, 5 vocabulary flashcards, a 5-minute bedtime chat script and a printable 1-page reading sheet, for every book you read together. There is no recurring charge and nothing to cancel.</p>
+          <summary>Is ReadSpark really free?</summary>
+          <p class="faq-a">Yes. Every ReadSpark guide — all ages 3–4 to 8–9 (Grade 3), all four focus tracks, custom child names and book titles, and US Letter or A4 printable reading sheets — is free, with no account, no email, no watermark and no subscription. ReadSpark is a free gift for parents from the PrintSpark family.</p>
         </details>
         <details class="faq">
-          <summary>What do I get for $0.99?</summary>
-          <p class="faq-a">Unlimited ReadSpark guides across all ages (3–4, 5–6, 7–8, 8–9 Grade 3) and all four focus tracks, with custom child names and book titles, plus US Letter and A4 printable reading sheets. Early-bird founders lock in lifetime access to current and future template guide features.</p>
+          <summary>Do I need to sign up or give an email?</summary>
+          <p class="faq-a">No. There is no signup, no email field and no checkout on ReadSpark. Open the generator, pick a story or type a book title, and the full guide plus printable sheet is ready right away. Print as many copies as your family or classroom needs.</p>
         </details>
         <details class="faq">
           <summary>Does the photo upload read my book automatically?</summary>
-          <p class="faq-a">Not yet. In this static preview, photo upload previews your cover on the page; type the book title and 1–2 lines yourself or tap a sample story for an instant custom guide. Live photo OCR + AI generation launches with a paid backend.</p>
+          <p class="faq-a">Not yet. In this static version, photo upload previews your cover on the page; type the book title and 1–2 lines yourself or tap a sample story for an instant custom guide. Live photo OCR + AI generation is planned for a future update.</p>
         </details>
         <details class="faq">
           <summary>What ages is ReadSpark for?</summary>
@@ -964,10 +962,6 @@ footer{background:#0E1B2D;color:#C6D1DF;padding:52px 24px 32px}
           <summary>Is my child’s name or photo stored?</summary>
           <p class="faq-a">No. Your child’s name, book title, snippet and the photo you select stay in your browser to build the live preview. Nothing is sent to a server in this static preview. We recommend using a first name only.</p>
         </details>
-        <details class="faq">
-          <summary>Is checkout live? What happens after I pay?</summary>
-          <p class="faq-a">Yes — checkout is live. Any $0.99 Founder Pass button opens secure checkout by Creem, our Merchant of Record, who collects payment and handles applicable taxes. After payment you are returned to ReadSpark in Founder mode, where unlimited guides, printable reading sheets, vocabulary cards and 5-minute bedtime chat scripts are unlocked.</p>
-        </details>
       </div>
     </div>
   </section>
@@ -975,12 +969,12 @@ footer{background:#0E1B2D;color:#C6D1DF;padding:52px 24px 32px}
   <!-- ============================ CTA BAND ============================ -->
   <section class="cta-band">
     <div class="cta-in">
-      <span class="sec-eyebrow light">Ready in seconds</span>
+      <span class="sec-eyebrow light">Free · no signup · no watermark</span>
       <h2>Make tonight’s book a conversation they remember.</h2>
-      <p>Preview the full guide free — no email needed. Unlock unlimited bedtime guides with the $0.99 Founder Pass, once.</p>
+      <p>Build the full guide free — no email needed. Every age, every focus track and the printable sheet are unlocked from the first tap.</p>
       <div class="cta-btns">
         <a class="btn btn-coral btn-lg" href="#generator">Build my free guide</a>
-        <button type="button" class="btn btn-light btn-lg js-open-checkout">Get the Founder Pass — $0.99</button>
+        <a class="btn btn-light btn-lg" href="https://printspark.site/" target="_blank" rel="noopener">More from PrintSpark</a>
       </div>
     </div>
   </section>
@@ -1030,92 +1024,10 @@ footer{background:#0E1B2D;color:#C6D1DF;padding:52px 24px 32px}
       </nav>
     </div>
     <div class="foot-meta">
-      <p>Checkout is live via Creem (Merchant of Record). Founder Pass is $0.99 one-time in USD — applicable taxes are added at checkout.</p>
-      <button type="button" class="admin-link" id="adminToggle">Pre-launch admin</button>
+      <p>ReadSpark is 100% free — no account, no email, no watermark. Unlimited printing for your family or classroom, personal use only.</p>
     </div>
   </div>
 </footer>
-
-<!-- ============================ CHECKOUT MODAL ============================ -->
-<div class="modal-backdrop" id="checkoutBackdrop" hidden>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="coTitle" id="checkoutModal" tabindex="-1">
-    <button type="button" class="modal-close" data-close-checkout aria-label="Close checkout"><span data-ui="x" data-size="18"></span></button>
-
-    <div id="coFormView">
-      <span class="modal-eyebrow">Founder Pass · Early-Bird Launch Price</span>
-      <h2 id="coTitle">Unlock unlimited ReadSpark guides</h2>
-      <p class="modal-sub" id="coSubtitle">The Bear Who Lost a Star · Ages 3–4 · Comprehension · US Letter</p>
-
-      <div class="demo-note">
-        <span data-ui="info" data-size="18"></span>
-        <div><strong>Validation mode — pre-launch demo.</strong> No payment is processed and we never ask for card details. When live checkout is connected (Creem), this button opens secure checkout right away — otherwise reserve below for the launch alert and a free first-guide coupon.</div>
-      </div>
-
-      <div class="plan-options" role="radiogroup" aria-label="Choose a plan">
-        <label class="plan-opt selected" data-plan="founder">
-          <input type="radio" name="plan" value="founder" checked>
-          <span class="plan-radio" aria-hidden="true"></span>
-          <span class="plan-body">
-            <span class="plan-top"><span class="plan-name">Founder Pass <span class="plan-flag">Early-Bird Launch Price</span></span><span class="plan-price">$0.99<small>one-time · lifetime</small></span></span>
-            <span class="plan-sub">Unlimited guides · 5 questions, 5 vocabulary flashcards, 5-minute bedtime chat &amp; printable 1-page sheets</span>
-            <span class="plan-perk">Lifetime Unlimited Guides · No Subscription</span>
-          </span>
-        </label>
-      </div>
-      <p class="founder-fine"><strong>Founder Pass includes</strong> unlimited ReadSpark guides for every book you read together — 5 age-appropriate questions, 5 vocabulary flashcards, a 5-minute bedtime chat script and a printable 1-page reading sheet (US Letter or A4), across all ages 3–9 and all four focus tracks. One-time early-bird launch price, no subscription.</p>
-
-      <form id="coForm" novalidate>
-        <label class="f-label" for="coEmail">Email for launch alert &amp; free first-guide coupon</label>
-        <input class="text-input" type="email" id="coEmail" placeholder="you@example.com" autocomplete="email" inputmode="email" required>
-        <p class="form-err" id="coError" hidden>Please enter a valid email address.</p>
-        <button type="submit" class="btn btn-coral btn-lg co-submit" id="coSubmit">Reserve my Founder Pass &amp; get the free coupon</button>
-        <p class="co-fine">Nothing is charged today. We’ll email you once at launch with your checkout link and coupon. No spam.</p>
-        <p class="co-fine">By reserving, you agree to our <button type="button" class="text-link js-open-policy" data-policy="privacy">Privacy Policy</button> and <button type="button" class="text-link js-open-policy" data-policy="terms">Terms of Service</button>.</p>
-      </form>
-    </div>
-
-    <div id="coSuccessView" hidden>
-      <div class="success-ic"><span data-ui="check" data-size="26"></span></div>
-      <span class="modal-eyebrow">Saved · you’re on the list</span>
-      <h2>Your Founder Pass preview is ready!</h2>
-      <p class="success-email" id="coSuccessEmail">you@example.com</p>
-      <p class="modal-sub" id="coSuccessLine">We saved your interest in the <strong>Founder Pass</strong> ($0.99, one-time). Nothing was charged today.</p>
-      <div class="success-grid">
-        <div class="success-card">
-          <span class="sc-ic"><span data-ui="mail" data-size="18"></span></span>
-          <strong>Launch alert</strong>
-          <span>We’ll email you the moment live checkout opens.</span>
-        </div>
-        <div class="success-card">
-          <span class="sc-ic"><span data-ui="ticket" data-size="18"></span></span>
-          <strong>Free first-guide coupon</strong>
-          <span>Your code: <code id="coCoupon">READSPARK-FREE</code></span>
-        </div>
-      </div>
-      <button type="button" class="btn btn-coral btn-lg co-submit" id="openGuideBtn"><span data-ui="spark" data-size="18"></span> Back to my guide (preview unlocked)</button>
-      <button type="button" class="btn btn-navy btn-lg co-submit" data-close-checkout style="margin-top:10px">Close</button>
-      <p class="co-fine">Demo only — no email was sent and no payment was taken. Your reservation is stored in this browser (localStorage: <code>readspark_leads</code>).</p>
-    </div>
-  </div>
-</div>
-
-<!-- ============================ ADMIN MODAL ============================ -->
-<div class="modal-backdrop" id="adminBackdrop" hidden>
-  <div class="modal modal-admin" role="dialog" aria-modal="true" aria-labelledby="adminTitle" tabindex="-1">
-    <button type="button" class="modal-close" data-close-admin aria-label="Close admin"><span data-ui="x" data-size="18"></span></button>
-    <span class="modal-eyebrow">Pre-launch admin</span>
-    <h2 id="adminTitle">Validation leads <span class="count-chip" id="adminCount">0</span></h2>
-    <p class="modal-sub">Every reservation from the checkout modal is stored only in this browser under <code>readspark_leads</code>. Nothing is sent to a server.</p>
-    <div class="admin-actions">
-      <button type="button" class="btn btn-navy btn-sm" id="csvBtn"><span data-ui="download" data-size="15"></span> Export CSV</button>
-      <button type="button" class="btn btn-ghost btn-sm" id="copyEmailsBtn"><span data-ui="copy" data-size="15"></span> Copy emails</button>
-      <button type="button" class="btn btn-ghost btn-sm btn-danger" id="clearLeadsBtn">Clear</button>
-      <span class="admin-toast" id="adminToast" aria-live="polite"></span>
-    </div>
-    <div class="admin-list" id="adminList"></div>
-    <p class="co-fine">Console shortcut: <code>ReadSparkAdmin.exportCsv()</code> · <code>ReadSparkAdmin.getLeads()</code></p>
-  </div>
-</div>
 
 <!-- ============================ PRIVACY POLICY MODAL ============================ -->
 <div class="modal-backdrop" id="privacyBackdrop" hidden>
@@ -1123,31 +1035,31 @@ footer{background:#0E1B2D;color:#C6D1DF;padding:52px 24px 32px}
     <button type="button" class="modal-close" data-close-policy aria-label="Close Privacy Policy"><span data-ui="x" data-size="18"></span></button>
     <span class="modal-eyebrow">Legal</span>
     <h2 id="privacyTitle">Privacy Policy</h2>
-    <span class="policy-updated">Last updated: December 24, 2026</span>
+    <span class="policy-updated">Last updated: December 25, 2026</span>
     <div class="policy-body">
-      <p>ReadSpark (“we”, “us”, “our”) provides book-based reading guides for families — age-appropriate questions, vocabulary flashcards, bedtime chat scripts and printable reading sheets. ReadSpark is part of the PrintSpark family of printable tools for families. This Privacy Policy explains what information we collect when you use this website, how we use it, and how you can ask us to delete it.</p>
+      <p>ReadSpark (“we”, “us”, “our”) provides free book-based reading guides for families — age-appropriate questions, vocabulary flashcards, bedtime chat scripts and printable reading sheets. ReadSpark is part of the PrintSpark family of printable tools for families. This Privacy Policy explains what information we handle when you use this website, how we use it, and how you can ask us about it.</p>
 
-      <h3>1. Information we collect</h3>
+      <h3>1. Information we handle</h3>
       <ul>
-        <li><strong>Pre-launch reservation email.</strong> While ReadSpark is in pre-launch validation mode, the email address you enter is saved only in your own browser (browser localStorage: <code>readspark_leads</code>, <code>readspark_last_email</code>). It is not sent to a server. When live checkout opens, the email you provide is used only to send your launch alert and free first-guide coupon.</li>
-        <li><strong>Guide details.</strong> The book title, snippet, child’s first name, age, focus and paper size you enter are used only in your browser to generate your live guide and printable sheet. No account is required. We recommend using a first name only.</li>
-        <li><strong>Book photos.</strong> A photo you select for the upload preview stays in your browser and is not uploaded to a server in this static preview. Live photo OCR + AI generation is not active yet; if it launches, photos will be processed only to generate your guide and this policy will be updated.</li>
-        <li><strong>Payment information (live checkout).</strong> When live checkout is available, payments are processed by <strong>Creem</strong>, our third-party payment provider and Merchant of Record (MoR). Creem collects and processes your payment and billing details (such as card information and billing address) directly under Creem’s own privacy policy. We do not receive or store your full card number.</li>
-        <li><strong>Cookies and local storage.</strong> ReadSpark uses browser local storage to remember your reservation and email on your device. We do not use advertising or cross-site tracking cookies. You can clear this data at any time from your browser settings.</li>
+        <li><strong>Guide details.</strong> The book title, snippet, child’s first name, age, focus and paper size you enter are used only in your browser to generate your live guide and printable sheet. They are not sent to a server, and no account is created. We recommend using a first name only.</li>
+        <li><strong>Book photos.</strong> A photo you select for the upload preview stays in your browser and is not uploaded to a server. Live photo OCR + AI generation is not active yet; if it launches, photos will be processed only to generate your guide and this policy will be updated.</li>
+        <li><strong>No email, account or payment.</strong> ReadSpark is free and does not ask for an email address, sign-up, or payment details. We do not collect payments on this site.</li>
+        <li><strong>Cookies and local storage.</strong> ReadSpark does not set advertising or tracking cookies and does not save your guide details to local storage — everything lives only in the open page and resets when you close or reload it. You can clear browsing data at any time from your browser settings.</li>
         <li><strong>Hosting logs.</strong> This site is hosted on GitHub Pages. GitHub may process standard technical information (such as IP address and browser type) to deliver and secure the site.</li>
+        <li><strong>External links.</strong> Our sibling tools at printspark.site and our Etsy shop at etsy.com are separate websites with their own privacy policies. Any purchase there is handled by that site (and its payment provider, such as Creem as Merchant of Record) under its own terms.</li>
       </ul>
 
       <h3>2. How we use information</h3>
-      <p>We use the information described above to generate and display your guides and printable sheets, send the launch alert and coupon you asked for, process your purchase through Creem, respond to your support requests, and meet our legal obligations. We do not sell or rent personal information.</p>
+      <p>We use the information described above only to generate and display your guides and printable sheets, keep the site secure, and respond to support requests. We do not sell or rent personal information.</p>
 
       <h3>3. Sharing</h3>
-      <p>We share information only with service providers who help us run ReadSpark — Creem (payments, as Merchant of Record) and GitHub Pages (hosting) — and where required by law.</p>
+      <p>We do not share your guide details with anyone. We rely on GitHub Pages for hosting and share information only where required by law.</p>
 
       <h3>4. Children’s privacy</h3>
-      <p>ReadSpark is designed for parents, teachers and guardians. We do not knowingly collect personal information from children under 13. A child’s first name entered by an adult is used only to personalize the guide and stays in the browser.</p>
+      <p>ReadSpark is designed for parents, teachers and guardians. We do not knowingly collect personal information from children under 13. A child’s first name entered by an adult is used only to personalize the guide in the browser.</p>
 
       <h3>5. Data retention and deletion</h3>
-      <p>Reservation data stored in your browser remains on your device until you clear it. To request access to, correction of, or deletion of any personal information you have provided (such as an email address for launch alerts), email <a href="mailto:kkrpost87@gmail.com">kkrpost87@gmail.com</a>. We will act on deletion requests within 30 days.</p>
+      <p>We do not store your guide details on our servers. If you have any question or request about information you believe you have provided to us, email <a href="mailto:kkrpost87@gmail.com">kkrpost87@gmail.com</a> and we will respond within 30 days.</p>
 
       <h3>6. Contact</h3>
       <p>Questions about this Privacy Policy or your data: <a href="mailto:kkrpost87@gmail.com">kkrpost87@gmail.com</a>.</p>
@@ -1165,41 +1077,35 @@ footer{background:#0E1B2D;color:#C6D1DF;padding:52px 24px 32px}
     <button type="button" class="modal-close" data-close-policy aria-label="Close Terms of Service"><span data-ui="x" data-size="18"></span></button>
     <span class="modal-eyebrow">Legal</span>
     <h2 id="termsTitle">Terms of Service</h2>
-    <span class="policy-updated">Last updated: December 24, 2026</span>
+    <span class="policy-updated">Last updated: December 25, 2026</span>
     <div class="policy-body">
       <p>By accessing or using ReadSpark (the “Service”), you agree to these Terms of Service. If you do not agree, please do not use the Service. ReadSpark is part of the PrintSpark family of printable tools for families.</p>
 
       <h3>1. The Service</h3>
       <p>ReadSpark provides digital, printable reading guides for children’s books: 5 age-appropriate questions, 5 vocabulary flashcards, a 5-minute bedtime chat script and a printable 1-page reading sheet. Every guide is a digital product — pages are generated in your browser and ready to print on US Letter or A4. No physical product is shipped.</p>
 
-      <h3>2. Founder Pass — what you get</h3>
-      <p>The Founder Pass is a one-time <strong>$0.99</strong> purchase (early-bird launch price, no subscription). It grants you a lifetime, unlimited license to generate and print template-based ReadSpark guides: all ages (3–4, 5–6, 7–8, 8–9 Grade 3), all four focus tracks (Comprehension, Vocabulary, Empathy, Critical Thinking), unlimited custom child names and book titles, and printable sheets on US Letter and A4, across all current and future template guide features. Live photo OCR + AI generation is a planned paid-backend feature that is not active in this static preview; its availability and terms will be announced at launch.</p>
+      <h3>2. Free to use</h3>
+      <p>ReadSpark is free to use. There is no account, no subscription and no payment on this site. Every template guide — all ages (3–4, 5–6, 7–8, 8–9 Grade 3), all four focus tracks (Comprehension, Vocabulary, Empathy, Critical Thinking), unlimited custom child names and book titles, and printable sheets on US Letter and A4 — is available free of charge. Live photo OCR + AI generation is a planned feature that is not active in this static version; its availability and terms will be announced later. From time to time we may link to paid sister tools from the PrintSpark family (PrintSpark, SightSpark, QuizSpark) and to our Etsy shop; those are separate products offered on their own websites under their own terms and prices.</p>
 
       <h3>3. Personal and classroom use (non-commercial)</h3>
       <p>You may print unlimited copies for your own child or family and for the students in your own classroom, as many times as you like. You may not resell, redistribute, share, publish or sublicense the guides, templates or files, or use them for any commercial purpose.</p>
 
-      <h3>4. Payments</h3>
-      <p>When live checkout is open, payments are securely processed by <strong>Creem</strong> as our Merchant of Record (MoR). Creem handles your payment method and applicable taxes, and your purchase is also subject to Creem’s terms and policies. During pre-launch validation mode, no payment is taken and no card details are requested.</p>
+      <h3>4. Intellectual property</h3>
+      <p>All ReadSpark guide content, templates, designs and website materials are owned by ReadSpark and are licensed to you free of charge for personal and classroom use, not sold. Your license is subject to these Terms.</p>
 
-      <h3>5. Refunds</h3>
-      <p>Because guides are digital products delivered instantly, all sales are generally final. However, if you have any problem with your purchase — a payment issue, a guide or sheet that will not open or print, or anything that is not working as described — email <a href="mailto:kkrpost87@gmail.com">kkrpost87@gmail.com</a> within 14 days of purchase and we will fix the issue or issue a refund.</p>
-
-      <h3>6. Intellectual property</h3>
-      <p>All ReadSpark guide content, templates, designs and website materials are owned by ReadSpark and are licensed to you, not sold. Your license is subject to these Terms.</p>
-
-      <h3>7. Acceptable use</h3>
+      <h3>5. Acceptable use</h3>
       <p>Do not misuse the Service, interfere with its operation, attempt to copy or reverse engineer the templates for redistribution, or use the Service for unlawful purposes.</p>
 
-      <h3>8. Disclaimer</h3>
+      <h3>6. Disclaimer</h3>
       <p>ReadSpark guides are supplementary educational materials provided “as is”, without warranties of any kind. They are not a substitute for professional teaching, literacy or therapy advice. We aim to keep the Service available and accurate but do not guarantee uninterrupted or error-free operation.</p>
 
-      <h3>9. Limitation of liability</h3>
-      <p>To the fullest extent permitted by law, ReadSpark’s total liability arising from your use of the Service is limited to the amount you paid for the Founder Pass.</p>
+      <h3>7. Limitation of liability</h3>
+      <p>To the fullest extent permitted by law, ReadSpark’s total liability arising from your use of the Service is limited to the amount you paid to use it, which is zero. We are not responsible for the content, terms or privacy practices of external sites we link to.</p>
 
-      <h3>10. Changes and governing law</h3>
+      <h3>8. Changes and governing law</h3>
       <p>We may update these Terms from time to time; the updated version takes effect when posted on this page. These Terms are governed by the laws of the Republic of Korea.</p>
 
-      <h3>11. Contact</h3>
+      <h3>9. Contact</h3>
       <p>Questions about these Terms: <a href="mailto:kkrpost87@gmail.com">kkrpost87@gmail.com</a>.</p>
     </div>
     <div class="policy-close-row"><button type="button" class="btn btn-navy" data-close-policy>Close</button></div>
@@ -1214,15 +1120,9 @@ footer{background:#0E1B2D;color:#C6D1DF;padding:52px 24px 32px}
 'use strict';
 
 /* ============================================================
-   Config — Creem payment link for the $0.99 Founder Pass. When set,
-   every $0.99 Founder Pass button goes straight to secure Creem checkout.
-   After payment Creem returns them to ?founder=1 (Founder mode).
+   ReadSpark is 100% free — no checkout, no accounts, no email.
+   Every guide, age and focus track is unlocked from the start.
    ============================================================ */
-var CHECKOUT_CONFIG = { creemUrl: 'https://www.creem.io/product/prod_4872VYJ2LH2MmAhryIWp1O?discount_code=READSPARK99' };
-window.CHECKOUT_CONFIG = CHECKOUT_CONFIG;
-
-var COUPON = 'READSPARK-FREE';
-var STORAGE = { leads: 'readspark_leads', lastEmail: 'readspark_last_email', founder: 'readspark_founder' };
 
 var $ = function(id){ return document.getElementById(id); };
 var $$ = function(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
@@ -2166,9 +2066,6 @@ function renderGuide(g){
   renderVocab(g);
   renderChat(g);
   renderSheet(g);
-  if (!document.body.classList.contains('founder-on')){
-    $('unlockLine').textContent = 'Lifetime unlimited guides · No subscription · US Letter & A4 printable sheets. ' + (g.childName ? g.childName + '’s' : 'Your') + ' next book is one tap away.';
-  }
 }
 
 function refresh(){
@@ -2318,20 +2215,9 @@ function resetTimer(){
 }
 
 /* ============================================================
-   Modals, leads, founder mode
+   Policy modals
    ============================================================ */
-function getLeads(){
-  try {
-    var raw = localStorage.getItem(STORAGE.leads);
-    var arr = raw ? JSON.parse(raw) : [];
-    return Array.isArray(arr) ? arr : [];
-  } catch(e){ return []; }
-}
-function saveLeads(list){ try { localStorage.setItem(STORAGE.leads, JSON.stringify(list)); } catch(e){} }
-function getLastEmail(){ try { return localStorage.getItem(STORAGE.lastEmail) || ''; } catch(e){ return ''; } }
-function setLastEmail(v){ try { localStorage.setItem(STORAGE.lastEmail, v); } catch(e){} }
-
-var backdropEls = function(){ return [ $('checkoutBackdrop'), $('adminBackdrop'), $('privacyBackdrop'), $('termsBackdrop') ]; };
+var backdropEls = function(){ return [ $('privacyBackdrop'), $('termsBackdrop') ]; };
 function anyModalOpen(){ return backdropEls().some(function(b){ return b && !b.hidden; }); }
 function openBackdrop(el){
   el.hidden = false;
@@ -2343,101 +2229,9 @@ function closeBackdrop(el){
   if (!anyModalOpen()) document.documentElement.classList.remove('modal-open');
 }
 
-function activateFounderMode(message){
-  document.body.classList.add('founder-on');
-  $('founderFlag').hidden = false;
-  $('founderStatus').textContent = message || 'Founder preview active — unlimited guides unlocked. No payment was taken.';
-  $('unlockLine').textContent = 'Founder preview mode is active — unlimited guides unlocked for this demo. Every new book becomes a 5-minute conversation.';
-  try { sessionStorage.setItem(STORAGE.founder, '1'); } catch(e){}
-}
-
-function openCheckout(){
-  if (CHECKOUT_CONFIG.creemUrl){
-    window.location.href = CHECKOUT_CONFIG.creemUrl;
-    return;
-  }
-  var g = currentGuide || buildSampleGuide(SAMPLES[0], state);
-  $('coSubtitle').textContent = g.title + ' · ' + AGE[g.age].label + ' · ' + FOCUS[g.focus].label + ' · ' + PAPER[g.paper].label;
-  $('coFormView').hidden = false;
-  $('coSuccessView').hidden = true;
-  $('coError').hidden = true;
-  $('coEmail').value = getLastEmail();
-  $('coCoupon').textContent = COUPON;
-  openBackdrop($('checkoutBackdrop'));
-}
-
 function openPolicy(which){
   if (which === 'privacy') openBackdrop($('privacyBackdrop'));
   else if (which === 'terms') openBackdrop($('termsBackdrop'));
-}
-
-function openAdmin(){
-  renderAdmin();
-  $('adminToast').textContent = '';
-  openBackdrop($('adminBackdrop'));
-}
-
-var adminToastTimer = null;
-function toast(msg){
-  var el = $('adminToast');
-  el.textContent = msg || '';
-  if (adminToastTimer) clearTimeout(adminToastTimer);
-  if (msg) adminToastTimer = setTimeout(function(){ el.textContent = ''; }, 2400);
-}
-function fmtTs(ts){
-  try {
-    var d = new Date(ts);
-    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' ' + d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
-  } catch(e){ return String(ts || ''); }
-}
-function renderAdmin(){
-  var leads = getLeads();
-  $('adminCount').textContent = String(leads.length);
-  if (!leads.length){
-    $('adminList').innerHTML = '<div class="admin-empty">No reservations yet. Open the $0.99 checkout modal and submit an email to test the flow.</div>';
-    return;
-  }
-  var rows = leads.slice().reverse().map(function(l){
-    var guide = (l.guideTitle || '—') + ' · ' + (l.age || '') + ' · ' + (l.focus || '');
-    return '<div class="admin-row"><span class="ad-email">' + esc(l.email) + '</span>' +
-      '<span>' + esc(l.plan || 'Founder Pass') + ' · ' + esc(l.price || '$0.99') + '</span>' +
-      '<span>' + esc(guide) + '</span>' +
-      '<span>' + esc(fmtTs(l.ts)) + '</span></div>';
-  }).join('');
-  $('adminList').innerHTML = '<div class="admin-row admin-head"><span>Email</span><span>Plan</span><span>Guide</span><span>When</span></div>' + rows;
-}
-function csvCell(v){
-  var s = String(v == null ? '' : v);
-  return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
-}
-function exportCsv(){
-  var leads = getLeads();
-  var headers = ['Email', 'Plan', 'Price', 'Guide Title', 'Child Name', 'Age', 'Focus', 'Paper', 'Coupon', 'Timestamp'];
-  var rows = leads.map(function(l){
-    return [ l.email, l.plan, l.price, l.guideTitle, l.child, l.age, l.focus, l.paper, l.coupon, l.ts ];
-  });
-  var csv = '\uFEFF' + [headers].concat(rows).map(function(r){ return r.map(csvCell).join(','); }).join('\r\n');
-  try {
-    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url;
-    a.download = 'readspark-leads-' + new Date().toISOString().slice(0, 10) + '.csv';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
-  } catch(e){}
-  toast(leads.length ? 'CSV exported (' + leads.length + ' leads)' : 'CSV exported (no leads yet)');
-  return csv;
-}
-function fallbackCopy(text){
-  try {
-    var ta = document.createElement('textarea');
-    ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-999px';
-    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
-    toast('Emails copied');
-  } catch(e){ toast('Copy failed'); }
 }
 
 /* ============================================================
@@ -2573,85 +2367,12 @@ function init(){
   $('timerReset').addEventListener('click', resetTimer);
   paintTimer();
 
-  /* checkout + policy + admin */
-  $('coForm').addEventListener('submit', function(e){
-    e.preventDefault();
-    var email = $('coEmail').value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
-      $('coError').hidden = false;
-      try { $('coEmail').focus(); } catch(err){}
-      return;
-    }
-    $('coError').hidden = true;
-    var g = currentGuide || buildSampleGuide(SAMPLES[0], state);
-    var lead = {
-      email: email,
-      plan: 'Founder Pass',
-      price: '$0.99',
-      guideTitle: g.title,
-      child: g.childName || '',
-      age: AGE[g.age].label,
-      focus: FOCUS[g.focus].label,
-      paper: PAPER[g.paper].label,
-      coupon: COUPON,
-      ts: new Date().toISOString()
-    };
-    var leads = getLeads().filter(function(l){ return String(l.email || '').toLowerCase() !== email.toLowerCase(); });
-    leads.push(lead);
-    saveLeads(leads);
-    setLastEmail(email);
-
-    $('coSuccessEmail').textContent = email;
-    $('coSuccessLine').innerHTML = 'We saved your interest in the <strong>Founder Pass</strong> ($0.99, one-time). Nothing was charged today.';
-    $('coCoupon').textContent = COUPON;
-    $('coFormView').hidden = true;
-    $('coSuccessView').hidden = false;
-    try { $('checkoutModal').scrollTop = 0; } catch(err){}
-    renderAdmin();
-    activateFounderMode('Validation complete — Founder preview unlocked for this session. No payment was taken.');
-  });
-  $('openGuideBtn').addEventListener('click', function(){
-    closeBackdrop($('checkoutBackdrop'));
-    showTab('questions');
-    try { $('guideSummary').scrollIntoView({ block: 'center' }); } catch(e){}
-  });
-  $('adminToggle').addEventListener('click', openAdmin);
-  $('csvBtn').addEventListener('click', exportCsv);
-  $('copyEmailsBtn').addEventListener('click', function(){
-    var emails = getLeads().map(function(l){ return l.email; }).join(', ');
-    if (!emails){ toast('No leads to copy'); return; }
-    if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(emails).then(function(){ toast('Emails copied'); }, function(){ fallbackCopy(emails); });
-    } else fallbackCopy(emails);
-  });
-  var clearArmed = false, clearTimer = null;
-  var clearBtn = $('clearLeadsBtn');
-  clearBtn.addEventListener('click', function(){
-    if (!clearArmed){
-      clearArmed = true;
-      clearBtn.textContent = 'Click again to clear';
-      clearBtn.classList.add('armed');
-      clearTimer = setTimeout(function(){
-        clearArmed = false; clearBtn.textContent = 'Clear'; clearBtn.classList.remove('armed');
-      }, 3000);
-      return;
-    }
-    clearTimeout(clearTimer);
-    clearArmed = false; clearBtn.textContent = 'Clear'; clearBtn.classList.remove('armed');
-    saveLeads([]);
-    renderAdmin();
-    toast('All local leads cleared');
-  });
-
+  /* policy modals */
   document.addEventListener('click', function(e){
     var t = e.target;
     if (!t || !t.closest) return;
-    var co = t.closest('.js-open-checkout');
-    if (co){ e.preventDefault(); openCheckout(); return; }
     var pol = t.closest('.js-open-policy');
     if (pol){ e.preventDefault(); openPolicy(pol.getAttribute('data-policy')); return; }
-    if (t.closest('[data-close-checkout]')){ closeBackdrop($('checkoutBackdrop')); return; }
-    if (t.closest('[data-close-admin]')){ closeBackdrop($('adminBackdrop')); return; }
     if (t.closest('[data-close-policy]')){
       if (!$('privacyBackdrop').hidden) closeBackdrop($('privacyBackdrop'));
       if (!$('termsBackdrop').hidden) closeBackdrop($('termsBackdrop'));
@@ -2663,15 +2384,7 @@ function init(){
     if (e.key !== 'Escape') return;
     if (!$('privacyBackdrop').hidden) closeBackdrop($('privacyBackdrop'));
     else if (!$('termsBackdrop').hidden) closeBackdrop($('termsBackdrop'));
-    else if (!$('adminBackdrop').hidden) closeBackdrop($('adminBackdrop'));
-    else if (!$('checkoutBackdrop').hidden) closeBackdrop($('checkoutBackdrop'));
   });
-
-  window.ReadSparkAdmin = {
-    getLeads: getLeads,
-    exportCsv: exportCsv,
-    clearLeads: function(){ saveLeads([]); renderAdmin(); }
-  };
 
   /* initial render */
   refresh();
@@ -2687,22 +2400,6 @@ function init(){
   window.addEventListener('load', function(){
     if (!$('panel-sheet').hidden){ packSheet(); fitSheet(); }
   });
-
-  /* ?founder=1 — Founder preview mode */
-  try {
-    var params = new URLSearchParams(window.location.search);
-    if (params.get('founder') === '1'){
-      activateFounderMode('Founder preview active (?founder=1) — unlimited guides unlocked for this demo.');
-      showTab('sheet');
-      setTimeout(function(){
-        try { $('generator').scrollIntoView({ block: 'start' }); } catch(e){}
-      }, 140);
-    } else {
-      var saved = null;
-      try { saved = sessionStorage.getItem(STORAGE.founder); } catch(e){}
-      if (saved === '1') activateFounderMode('Founder preview active — unlimited guides unlocked. No payment was taken.');
-    }
-  } catch(e){}
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

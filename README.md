@@ -2,14 +2,14 @@
 
 **20-page printable workbooks · Unlimited generations forever for $0.99 one-time.**
 
-Live site: https://printspark.site/ · ReadSpark: https://printspark.site/read/ · ChoreSpark (free): https://printspark.site/chore/ · SightSpark: https://printspark.site/sight/ · QuizSpark: https://printspark.site/math/
+Live site: https://printspark.site/ · ReadSpark (free): https://printspark.site/read/ · ChoreSpark (free): https://printspark.site/chore/ · SightSpark: https://printspark.site/sight/ · QuizSpark: https://printspark.site/math/
 
 ## Apps in this repo
 
 | App | Path | Price |
 | --- | --- | --- |
 | PrintSpark — 20-page printable workbooks | `/` (`index.html`) | $0.99 Founder Pass |
-| ReadSpark — 1-page reading guides | `/read/` (`read/index.html`) | $0.99 Founder Pass |
+| ReadSpark — 1-page reading guides | `/read/` (`read/index.html`) | 100% free (no checkout) |
 | ChoreSpark — printable chore / sticker boards | `/chore/` (`chore/index.html`, images in `chore/assets/`) | 100% free (no checkout) |
 | SightSpark — phonics & sight word pack builder | `/sight/` (`sight/index.html`) | $0.99 Founder Pass |
 | QuizSpark — 5-minute math drill builder | `/math/` (`math/index.html`) | $0.99 Founder Pass |
@@ -36,7 +36,7 @@ PrintSpark is a working single-page app. Pick a child's name, age, theme, pack t
 ## Checkout & validation mode
 
 - `CHECKOUT_CONFIG = { creemUrl: 'https://www.creem.io/product/prod_39SW5moWkfyzRfxHlHTAYV?discount_code=PRINTSPARK99' }` — live Creem payment link for the $0.99 Founder Pass (Return URL `https://printspark.site/?founder=1`). Every `$0.99 Founder Pass` button opens Creem checkout directly. Creem's minimum product price is $1.00, so the $1.00 product carries a 1% discount code (`PRINTSPARK99`) pre-applied in the link, making checkout $0.99. While empty, the validation modal runs (demo mode).
-- `read/index.html` (ReadSpark) uses `CHECKOUT_CONFIG = { creemUrl: 'https://www.creem.io/product/prod_4872VYJ2LH2MmAhryIWp1O?discount_code=READSPARK99' }` — live Creem payment link for the ReadSpark $0.99 Founder Pass (Return URL `https://printspark.site/read/?founder=1`), same $1.00 list price with a 1% discount code (`READSPARK99`).
+- `read/index.html` (ReadSpark) is 100% free — no checkout link, no paywall, no email form, no admin/leads panel. The old Creem product (`prod_4872VYJ2LH2MmAhryIWp1O`) and discount code (`READSPARK99`) are no longer referenced anywhere on the site.
 - `sight/index.html` (SightSpark) uses `CHECKOUT_CONFIG = { creemUrl: 'https://www.creem.io/product/prod_4RPo5Dy42UQjOKUxbQy12Y?discount_code=SIGHTSPARK99' }` — live Creem payment link for the SightSpark $0.99 Founder Pass (Return URL `https://printspark.site/sight/?founder=1`). Creem's minimum product price is $1.00, so the $1.00 product carries a 1% discount code (`SIGHTSPARK99`) pre-applied in the link, making checkout $0.99.
 - `math/index.html` (QuizSpark) uses `CHECKOUT_CONFIG = { creemUrl: 'https://www.creem.io/product/prod_Dvk6M4sLC5gvBBSB2wf4o?discount_code=QUIZSPARK99' }` — live Creem payment link for the QuizSpark $0.99 Founder Pass (Return URL `https://printspark.site/math/?founder=1`), same $1.00 list price with a 1% discount code (`QUIZSPARK99`).
 - `chore/index.html` (ChoreSpark) is 100% free — no checkout link, no paywall, no email form.
